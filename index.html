@@ -5,100 +5,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hadith Ai.BOT — رفيقك الإيماني الذكي على واتساب | منظمة حديث الإسلامية × UNIRAL</title>
   <meta name="description" content="تحدّث مباشرة مع Hadith Ai.BOT على واتساب (+966 57 068 2492). تلاوات قرآنية كاملة بموجة صوتية، تذكيرات يومية بأذكارك، ومساعد إيماني واعٍ من تطوير UNIRAL لمنظمة حديث الإسلامية." />
-  <meta name="theme-color" content="#030605" />
+  <meta name="theme-color" content="#020403" />
   <link rel="icon" type="image/png" href="/assets/brand/logo-hadith-ai.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/styles.css" />
 
-  <!-- Ultra-lightweight GSAP + ScrollTrigger only (Zero Three.js / WebGL heat) -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
-  <div class="ambient-horizon" aria-hidden="true"></div>
-
-  <div class="circuit-thread" aria-hidden="true">
-    <div class="circuit-thread__fill" id="circuit-fill"></div>
+  <!-- Thin Top Scroll Progress Hairline -->
+  <div class="nav-progress-hairline" aria-hidden="true">
+    <div class="nav-progress-hairline__fill" id="nav-progress"></div>
   </div>
 
-  <!-- Scroll-Aware Dynamic Island Navigation -->
+  <!-- Cinematic Top Atmospheric Veil (Softly dissolves scrolling text above header) -->
+  <div class="top-cinema-veil" aria-hidden="true"></div>
+
+  <!-- Split Floating Cinema Navigation -->
   <header class="nav-shell">
-    <nav class="dynamic-nav" id="dynamic-nav" aria-label="التنقل الرئيسي">
-      <a href="#hero" class="nav-brand">
-        <img src="/assets/brand/logo-hadith-ai.png" alt="شعار Hadith Ai.BOT" width="34" height="34" fetchpriority="high" />
+    <div class="nav-bar-grid">
+      <a href="#hero" class="nav-pill-brand">
+        <img src="/assets/brand/logo-hadith-ai.png" alt="شعار Hadith Ai.BOT" width="30" height="30" fetchpriority="high" />
         <span class="type-mono-ltr gold-gradient-text">Hadith Ai.BOT</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#showcase" data-nav="showcase">التجربة الحيّة</a></li>
-        <li><a href="#features" data-nav="features">المزايا</a></li>
-        <li><a href="#guard" data-nav="guard">درع الحماية</a></li>
-        <li><a href="#connect" data-nav="connect">تواصل مع البوت</a></li>
-        <li><a href="#story" data-nav="story">المنظومة</a></li>
-      </ul>
+      <nav class="nav-pill-center" id="nav-pill-center" aria-label="التنقل الرئيسي">
+        <div class="nav-active-glider" id="nav-glider" aria-hidden="true"></div>
+        <a href="#hero" data-nav="hero" class="active">البداية</a>
+        <a href="#showcase" data-nav="showcase">التجربة الحيّة</a>
+        <a href="#features" data-nav="features">المزايا</a>
+        <a href="#guard" data-nav="guard">الحماية</a>
+        <a href="#connect" data-nav="connect">تواصل الآن</a>
+        <a href="#story" data-nav="story">المنظومة</a>
+      </nav>
 
-      <div class="nav-chapter-pill" id="nav-chapter-pill" aria-live="polite">
-        <span class="wa-pulse-dot"></span>
-        <span id="active-chapter-label">البداية</span>
-      </div>
-
-      <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="btn-gold nav-cta" data-magnetic>
-        <span>راسل البوت الآن</span>
+      <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="btn-gold nav-pill-cta" style="padding:0.58rem 1.25rem; font-size:0.84rem;">
+        <span class="wa-pulse-dot" style="background:#060b08;"></span>
+        <span>راسل البوت</span>
       </a>
-
-      <div class="dynamic-nav__progress" id="nav-progress" aria-hidden="true"></div>
-    </nav>
+    </div>
   </header>
+
+  <!-- Mobile Bottom Cinema Dock -->
+  <nav class="mobile-dock" id="mobile-dock" aria-label="التنقل السريع">
+    <a href="#hero" data-nav="hero" class="active">البداية</a>
+    <a href="#showcase" data-nav="showcase">التجربة</a>
+    <a href="#features" data-nav="features">المزايا</a>
+    <a href="#connect" data-nav="connect">تواصل</a>
+    <a href="#story" data-nav="story">المنظومة</a>
+  </nav>
 
   <main>
     <!-- ================================================================
-         CHAPTER 1: HERO SANCTUARY
+         CHAPTER 1: CINEMA HERO WITH LUMINOUS GOLDEN HORIZON BEAM
          ================================================================ -->
     <section class="hero" id="hero" data-chapter="البداية">
+      <div class="hero-horizon-beam" aria-hidden="true"></div>
+      <div class="hero-horizon-line" aria-hidden="true"></div>
+
       <div class="container hero__grid">
-        <div class="hero__copy">
+        <div class="hero__copy cinema-exit">
           <div class="hero__partners reveal-hero">
             <span class="wa-pulse-dot"></span>
             <img src="/assets/brand/logo-hadith-org.png" alt="شعار منظمة حديث الإسلامية" />
             <span class="sep" aria-hidden="true"></span>
             <img src="/assets/brand/logo-uniral.png" alt="شعار UNIRAL" />
-            <span style="font-size:0.82rem; color:var(--gold-luminous); font-weight:600;">متاح الآن على واتساب</span>
+            <span class="font-display" style="font-size:0.78rem; color:var(--gold-luminous); font-weight:600;">متاح 24/7 على واتساب</span>
           </div>
 
           <h1 class="type-hero reveal-hero">
-            الذكر والتلاوة <span class="highlight-word">والسكينة</span>…<br />
-            في محادثةٍ واحدة على واتساب.
+            <span class="ink-dim">الذكر والتلاوة…</span><br />
+            <span class="gold-gradient-text">وسكينة يومك</span><br />
+            في محادثةٍ واحدة.
           </h1>
 
-          <p class="type-body reveal-hero">
-            <strong>Hadith Ai.BOT</strong> رفيقك الإيماني الذكي على واتساب؛ أرسل له رسالةً واحدةً الآن ليذكّرك بأذكارك في موعدها، ويرسل إليك التلاوات القرآنية كاملةً بموجات صوتية نقية، ويصاحبك في تفاصيل يومك الإيماني بأدبٍ ومسؤولية — مجانًا ودون أي تطبيقات إضافية.
+          <p class="type-body reveal-hero" style="max-width:560px;">
+            <strong>Hadith Ai.BOT</strong> رفيقك الإيماني الذكي على واتساب؛ أرسل له رسالةً واحدةً الآن ليذكّرك بأذكارك في موعدها، ويرسل إليك التلاوات القرآنية كاملةً بموجة صوتية نقية، ويصاحبك في تفاصيل يومك الإيماني بأدبٍ ومسؤولية.
           </p>
 
           <div class="hero__actions reveal-hero">
-            <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AF%D8%A1%20%D9%85%D8%B9%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="btn-gold" data-magnetic>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              <span>ابدأ المحادثة على واتساب</span>
+            <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AF%D8%A1%20%D9%85%D8%B9%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="btn-gold">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>ابدأ المحادثة الآن</span>
             </a>
-            <a href="#showcase" class="btn-glass" data-magnetic>
-              <span>استكشف التجربة الحيّة</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <a href="#showcase" class="btn-glass">
+              <span>شاهد التجربة الحيّة</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
             </a>
           </div>
 
-          <div class="hero__micro reveal-hero">
-            <span>مجاني بالكامل ومتاح 24/7</span>
-            <span>تلاوات كاملة بموجة صوتية</span>
-            <span>رقم البوت الرسمي: <strong class="type-mono-ltr" style="color:var(--gold-luminous);">+966 57 068 2492</strong></span>
+          <div class="hero__stats reveal-hero">
+            <div class="hero-stat">
+              <strong>114 سورة</strong>
+              <span>تلاوات صوتية أصلية</span>
+            </div>
+            <div class="hero-stat">
+              <strong class="type-mono-ltr">24 / 7</strong>
+              <span>تذكيرات يومية دقيقة</span>
+            </div>
+            <div class="hero-stat">
+              <strong class="type-mono-ltr" style="color:var(--gold-luminous);">+966 57 068 2492</strong>
+              <span>رقم البوت الرسمي</span>
+            </div>
           </div>
         </div>
 
         <div class="hero__visual reveal-hero">
-          <div class="hero-stage liquid-glass tilt-3d">
+          <div class="hero-stage cinema-card tilt-3d">
             <div class="hero-stage__frame">
               <picture>
                 <source srcset="/assets/artwork/hero-emblem-3d.webp" type="image/webp" />
@@ -116,8 +135,8 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                 </div>
                 <div>
-                  <strong style="display:block; font-size:0.84rem; color:var(--gold-specular);">تلاوات كاملة بصوت خاشع</strong>
-                  <span style="font-size:0.75rem; color:var(--ink-muted);">المنشاوي • رعد الكردي</span>
+                  <strong class="font-display" style="display:block; font-size:0.82rem; color:var(--gold-specular);">تلاوات كاملة بصوت خاشع</strong>
+                  <span style="font-size:0.74rem; color:var(--ink-subtle);">المنشاوي • رعد الكردي</span>
                 </div>
               </div>
 
@@ -126,8 +145,8 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </div>
                 <div>
-                  <strong style="display:block; font-size:0.84rem; color:var(--gold-specular);">درع Groq Guard</strong>
-                  <span style="font-size:0.75rem; color:var(--ink-muted);">بيئة حوار آمنة وموقّرة</span>
+                  <strong class="font-display" style="display:block; font-size:0.82rem; color:var(--gold-specular);">درع Groq Guard</strong>
+                  <span style="font-size:0.74rem; color:var(--ink-subtle);">بيئة حوار آمنة وموقّرة</span>
                 </div>
               </div>
             </div>
@@ -136,43 +155,21 @@
       </div>
     </section>
 
-    <!-- Quiet Rhythm Marquee -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-item">
-          <span>أذكار الصباح والمساء في موعدها</span><span class="star">✦</span>
-          <span>تلاوات قرآنية كاملة داخل واتساب</span><span class="star">✦</span>
-          <span>تذكيرات يوم الجمعة وسورة الكهف</span><span class="star">✦</span>
-          <span>حماية أخلاقية ذكية Groq Guard</span><span class="star">✦</span>
-          <span>تواصل مباشر على +966 57 068 2492</span><span class="star">✦</span>
-          <span>منظمة حديث الإسلامية × UNIRAL</span><span class="star">✦</span>
-        </div>
-        <div class="marquee-item">
-          <span>أذكار الصباح والمساء في موعدها</span><span class="star">✦</span>
-          <span>تلاوات قرآنية كاملة داخل واتساب</span><span class="star">✦</span>
-          <span>تذكيرات يوم الجمعة وسورة الكهف</span><span class="star">✦</span>
-          <span>حماية أخلاقية ذكية Groq Guard</span><span class="star">✦</span>
-          <span>تواصل مباشر على +966 57 068 2492</span><span class="star">✦</span>
-          <span>منظمة حديث الإسلامية × UNIRAL</span><span class="star">✦</span>
-        </div>
-      </div>
-    </div>
-
     <!-- ================================================================
-         CHAPTER 2: IMMERSIVE SCROLL PORTAL (ROSETTE APERTURE + MANIFESTO)
+         CHAPTER 2: IMMERSIVE CINEMA PORTAL & MANIFESTO
          ================================================================ -->
-    <section class="portal-section" id="portal" data-chapter="بوابة النور">
+    <section class="section-pad" id="portal" data-chapter="بوابة النور">
       <div class="container">
-        <div class="portal-card liquid-glass" id="portal-stage">
+        <div class="portal-card cinema-card" id="portal-stage">
           <div class="portal-card__bg">
             <picture>
               <source srcset="/assets/artwork/portal-rosette.webp" type="image/webp" />
-              <img src="/assets/artwork/portal-rosette.jpg" alt="بوابة الزخرفة الإسلامية الزجاجية المضيئة" id="portal-bg-img" loading="lazy" />
+              <img src="/assets/artwork/portal-rosette.jpg" alt="بوابة الزخرفة الإسلامية الزجاجية المضيئة" loading="lazy" />
             </picture>
           </div>
           <div class="portal-card__vignette" aria-hidden="true"></div>
 
-          <div class="portal-card__content">
+          <div class="portal-card__content cinema-exit">
             <span class="eyebrow">فلسفة الأثر والسكينة</span>
             <p class="manifesto-text" id="manifesto-text">
               <span class="manifesto-word">أصالةُ</span>
@@ -203,13 +200,17 @@
     </section>
 
     <!-- ================================================================
-         CHAPTER 3: 3D iPHONE 16 PRO MAX + ULTRA-CRISP 4K LIVE WHATSAPP UI
+         CHAPTER 3: 3D iPHONE 16 PRO MAX + 4K LIVE WHATSAPP EXPERIENCE
          ================================================================ -->
     <section class="section-pad" id="showcase" data-chapter="التجربة الحيّة">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head cinema-exit">
           <span class="eyebrow">من داخل المحادثة الحقيقية • iPhone 16 Pro Max</span>
-          <h2 class="type-h2">تجربةٌ صُمّمت لتشبه <span class="gold-gradient-text">الطمأنينة</span>، لا ضجيج الإشعارات.</h2>
+          <h2 class="type-h2">
+            <span class="ink-dim">تجربةٌ صُمّمت لتشبه</span>
+            <span class="gold-gradient-text">الطمأنينة</span>،
+            <span class="ink-dim">لا ضجيج الإشعارات.</span>
+          </h2>
           <p class="type-body">
             شاهد كيف يتفاعل معك <strong>Hadith Ai.BOT</strong> بدقة فائقة داخل واتساب؛ بدّل بين الوضع الليلي لجدولة أذكار الصباح، والوضع النهاري لتلاوة سورة الكهف كاملةً بصوت الشيخ المنشاوي.
           </p>
@@ -227,7 +228,7 @@
             </div>
 
             <div class="scenario-panel is-active" id="panel-dark">
-              <div class="liquid-glass tilt-3d" style="padding: 1.75rem;">
+              <div class="cinema-card tilt-3d" style="padding: 1.8rem;">
                 <h3 class="type-h3" style="margin-bottom: 0.7rem; color: var(--gold-specular);">
                   موعدٌ يومي مع الذكر، وفائدةٌ تُغني القلب
                 </h3>
@@ -244,7 +245,7 @@
             </div>
 
             <div class="scenario-panel" id="panel-light">
-              <div class="liquid-glass tilt-3d" style="padding: 1.75rem;">
+              <div class="cinema-card tilt-3d" style="padding: 1.8rem;">
                 <h3 class="type-h3" style="margin-bottom: 0.7rem; color: var(--gold-specular);">
                   القرآن بصوتٍ خاشع، وبطاقة سورة تليق به
                 </h3>
@@ -260,7 +261,7 @@
               </div>
             </div>
 
-            <div class="voice-player liquid-glass" style="margin-top: 1.2rem;">
+            <div class="voice-player cinema-card" style="margin-top: 1.2rem;">
               <div class="voice-player__top">
                 <div class="voice-player__meta">
                   <button class="voice-play-btn" id="vn-play-btn" aria-label="تشغيل معاينة موجة تلاوة سورة الكهف" aria-pressed="false">
@@ -268,8 +269,8 @@
                     <svg id="vn-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                   </button>
                   <div>
-                    <strong style="display:block; font-size:0.95rem; color:var(--gold-specular);">تلاوة سورة الكهف كاملة — الشيخ محمد صديق المنشاوي</strong>
-                    <span style="font-size:0.8rem; color:var(--ink-muted);">رقم السورة: 18 من 114 • مكية • 110 آية</span>
+                    <strong class="font-display" style="display:block; font-size:0.92rem; color:var(--gold-specular);">تلاوة سورة الكهف كاملة — الشيخ محمد صديق المنشاوي</strong>
+                    <span style="font-size:0.8rem; color:var(--ink-subtle);">رقم السورة: 18 من 114 • مكية • 110 آية</span>
                   </div>
                 </div>
                 <span class="type-mono-ltr" id="vn-time" style="font-size:0.82rem; color:var(--gold-luminous);">00:00 / 36:42</span>
@@ -278,7 +279,7 @@
             </div>
           </div>
 
-          <!-- 3D Sculpted iPhone 16 Pro Max (Desert Titanium) Emerging Smoothly on Scroll -->
+          <!-- 3D Sculpted iPhone 16 Pro Max Emerging Smoothly on Scroll -->
           <div class="iphone16-stage-wrap" id="iphone16-stage-wrap">
             <div class="iphone16-aura" aria-hidden="true"></div>
             <div class="iphone16-3d" id="iphone16-3d">
@@ -414,17 +415,20 @@
     </section>
 
     <!-- ================================================================
-         CHAPTER 4: CORE CAPABILITIES LIQUID GLASS BENTO
+         CHAPTER 4: CORNER-BACKLIT CAPABILITIES BENTO
          ================================================================ -->
     <section class="section-pad" id="features" data-chapter="المزايا">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head cinema-exit">
           <span class="eyebrow">منظومة الإمكانات</span>
-          <h2 class="type-h2">تفاصيل هندسية دقيقة، في خدمة <span class="gold-gradient-text">أثرٍ إيمانيٍّ باقٍ</span>.</h2>
+          <h2 class="type-h2">
+            <span class="ink-dim">تفاصيل هندسية دقيقة،</span>
+            في خدمة <span class="gold-gradient-text">أثرٍ إيمانيٍّ باقٍ</span>.
+          </h2>
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card bento-card--wide liquid-glass tilt-3d reveal-3d">
+          <article class="bento-card bento-card--wide cinema-card tilt-3d reveal-3d">
             <div class="bento-card__head">
               <div class="bento-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -444,7 +448,7 @@
             </div>
           </article>
 
-          <article class="bento-card bento-card--tall liquid-glass tilt-3d reveal-3d">
+          <article class="bento-card bento-card--tall cinema-card tilt-3d reveal-3d">
             <div class="bento-card__head">
               <div class="bento-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -464,7 +468,7 @@
             </div>
           </article>
 
-          <article class="bento-card liquid-glass tilt-3d reveal-3d">
+          <article class="bento-card cinema-card tilt-3d reveal-3d">
             <div class="bento-card__head">
               <div class="bento-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
@@ -479,7 +483,7 @@
             </div>
           </article>
 
-          <article class="bento-card liquid-glass tilt-3d reveal-3d">
+          <article class="bento-card cinema-card tilt-3d reveal-3d">
             <div class="bento-card__head">
               <div class="bento-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -494,7 +498,7 @@
             </div>
           </article>
 
-          <article class="bento-card liquid-glass tilt-3d reveal-3d">
+          <article class="bento-card cinema-card tilt-3d reveal-3d">
             <div class="bento-card__head">
               <div class="bento-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -515,18 +519,21 @@
     <!-- ================================================================
          CHAPTER 5: AI BRAIN & GROQ GUARD ETHICAL ARCHITECTURE
          ================================================================ -->
-    <section class="section-pad" id="guard" data-chapter="درع الحماية">
+    <section class="section-pad" id="guard" data-chapter="الحماية">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head cinema-exit">
           <span class="eyebrow">الأمانة الشرعية والدرع الأخلاقي</span>
-          <h2 class="type-h2">ذكاءٌ يعرف حدوده، ويحترم <span class="gold-gradient-text">قدسية المحتوى</span>.</h2>
+          <h2 class="type-h2">
+            <span class="ink-dim">ذكاءٌ يعرف حدوده،</span>
+            ويحترم <span class="gold-gradient-text">قدسية المحتوى</span>.
+          </h2>
           <p class="type-body">
             قبل أن يُكتب حرفٌ واحد، تمرّ كل رسالة عبر طبقة حماية أخلاقية ذكية تميّز بدقة بين الإساءة الصريحة وبين الأسئلة الفقهية والنفسية الحساسة التي تستحق الرفق والاحتواء.
           </p>
         </div>
 
         <div class="guard-layout">
-          <div class="guard-prism-card liquid-glass tilt-3d reveal-3d">
+          <div class="guard-prism-card cinema-card tilt-3d reveal-3d">
             <div class="guard-prism-card__img">
               <picture>
                 <source srcset="/assets/artwork/guard-prism.webp" type="image/webp" />
@@ -534,13 +541,13 @@
               </picture>
             </div>
             <div style="padding: 1.15rem 0.65rem 0.45rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-              <span style="font-size:0.86rem; color:var(--uniral-mint); font-weight:600;">● فحص استباقي فوري قبل كل استجابة</span>
-              <span class="type-mono-ltr" style="font-size:0.78rem; color:var(--ink-muted);">Groq Guard × Hadith Ai-1.5</span>
+              <span class="font-display" style="font-size:0.84rem; color:var(--uniral-mint); font-weight:600;">● فحص استباقي فوري قبل كل استجابة</span>
+              <span class="type-mono-ltr" style="font-size:0.78rem; color:var(--ink-subtle);">Groq Guard × Hadith Ai-1.5</span>
             </div>
           </div>
 
           <div class="pipeline-steps">
-            <div class="pipeline-node liquid-glass reveal-3d">
+            <div class="pipeline-node cinema-card reveal-3d">
               <div class="pipeline-node__badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
@@ -555,14 +562,14 @@
               </div>
             </div>
 
-            <div class="pipeline-node pipeline-node--gold liquid-glass reveal-3d">
+            <div class="pipeline-node pipeline-node--gold cinema-card reveal-3d">
               <div class="pipeline-node__badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </div>
               <div>
                 <h3>
                   <span>٢. المحرك الإيماني السريع</span>
-                  <span class="pill-mini type-mono-ltr" style="color:var(--gold-luminous); border-color:rgba(242,201,107,0.3); background:rgba(242,201,107,0.1);">Hadith Ai-1.5 Flash Pro</span>
+                  <span class="pill-mini type-mono-ltr" style="color:var(--gold-luminous); border-color:rgba(244,200,100,0.3); background:rgba(244,200,100,0.1);">Hadith Ai-1.5 Flash Pro</span>
                 </h3>
                 <p>
                   يولّد استجابات عربية دافئة ومرتّبة بتنسيق واضح للعين، مصحوبة بذكرٍ أو فائدة يومية قريبة من القلب وبسرعة استجابة فائقة.
@@ -570,7 +577,7 @@
               </div>
             </div>
 
-            <div class="pipeline-node liquid-glass reveal-3d">
+            <div class="pipeline-node cinema-card reveal-3d">
               <div class="pipeline-node__badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               </div>
@@ -589,30 +596,33 @@
     <!-- ================================================================
          CHAPTER 6: DIRECT WHATSAPP LAUNCHPAD (+966 57 068 2492)
          ================================================================ -->
-    <section class="section-pad" id="connect" data-chapter="تواصل مع البوت">
+    <section class="section-pad" id="connect" data-chapter="تواصل الآن">
       <div class="container">
-        <div class="section-head section-head--center">
+        <div class="section-head section-head--center cinema-exit">
           <span class="eyebrow">تواصل مباشر وفوري على واتساب</span>
-          <h2 class="type-h2">رسالةٌ واحدة تفصلك عن <span class="gold-gradient-text">البداية</span>.</h2>
+          <h2 class="type-h2">
+            <span class="ink-dim">رسالةٌ واحدة تفصلك عن</span>
+            <span class="gold-gradient-text">البداية</span>.
+          </h2>
           <p class="type-body">
             لا تسجيل ولا خطوات معقدة — احفظ الرقم الرسمي أو اضغط على أي رسالة جاهزة بالأسفل لفتح المحادثة مباشرة مع <strong>Hadith Ai.BOT</strong> على واتساب.
           </p>
         </div>
 
-        <div class="launchpad-card liquid-glass reveal-3d">
+        <div class="launchpad-card cinema-card reveal-3d">
           <div>
             <div class="wa-number-box">
               <div>
-                <span style="display:block; font-size:0.8rem; color:var(--ink-muted); margin-bottom:0.2rem;">الرقم الرسمي للبوت على واتساب</span>
+                <span style="display:block; font-size:0.8rem; color:var(--ink-subtle); margin-bottom:0.2rem;">الرقم الرسمي للبوت على واتساب</span>
                 <span class="wa-number-text type-mono-ltr">+966 57 068 2492</span>
               </div>
-              <button type="button" class="btn-glass" id="copy-phone-btn" style="padding:0.62rem 1.15rem; font-size:0.86rem;">
+              <button type="button" class="btn-glass" id="copy-phone-btn" style="padding:0.6rem 1.15rem; font-size:0.84rem;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span>نسخ الرقم</span>
               </button>
             </div>
 
-            <span style="display:block; font-size:0.86rem; color:var(--gold-luminous); font-weight:600; margin-bottom:0.75rem;">أو ابدأ فورًا برسالة جاهزة بضغطة واحدة:</span>
+            <span class="font-display" style="display:block; font-size:0.86rem; color:var(--gold-luminous); font-weight:600; margin-bottom:0.75rem;">أو ابدأ فورًا برسالة جاهزة بضغطة واحدة:</span>
 
             <div class="prompt-grid">
               <a class="prompt-pill" href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B0%D9%83%D9%91%D8%B1%D9%86%D9%8A%20%D9%83%D9%84%20%D9%8A%D9%88%D9%85%20%D8%A8%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD" target="_blank" rel="noopener noreferrer">
@@ -633,8 +643,8 @@
               </a>
             </div>
 
-            <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="btn-gold" style="width:100%;" data-magnetic>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="btn-gold" style="width:100%;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               <span>افتح المحادثة المباشرة الآن</span>
             </a>
           </div>
@@ -644,8 +654,8 @@
               <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=071410&bgcolor=FFF9EB&data=https%3A%2F%2Fwa.me%2F966570682492" alt="رمز QR لفتح محادثة واتساب مباشرة مع Hadith Ai.BOT" width="172" height="172" loading="lazy" />
             </div>
             <div>
-              <strong style="display:block; color:var(--gold-specular); font-size:0.98rem;">امسح بالكاميرا وابدأ فورًا</strong>
-              <span style="font-size:0.82rem; color:var(--ink-muted);">يفتح محادثة واتساب مع البوت مباشرة على هاتفك</span>
+              <strong class="font-display" style="display:block; color:var(--gold-specular); font-size:0.95rem;">امسح بالكاميرا وابدأ فورًا</strong>
+              <span style="font-size:0.82rem; color:var(--ink-subtle);">يفتح محادثة واتساب مع البوت مباشرة على هاتفك</span>
             </div>
           </div>
         </div>
@@ -657,10 +667,11 @@
          ================================================================ -->
     <section class="section-pad" id="story" data-chapter="المنظومة">
       <div class="container story-grid">
-        <div>
+        <div class="cinema-exit">
           <span class="eyebrow" style="margin-bottom:1rem;">خلف المشروع والرسالة</span>
           <h2 class="type-h2" style="margin-bottom:1.1rem;">
-            حين تلتقي <span class="gold-gradient-text">أصالةُ الأثر</span> بدقةِ الهندسة.
+            <span class="ink-dim">حين تلتقي</span> <span class="gold-gradient-text">أصالةُ الأثر</span>
+            <span class="ink-dim">بدقةِ الهندسة.</span>
           </h2>
           <p class="type-body" style="margin-bottom:1rem;">
             وُلد مشروع <strong>Hadith Ai.BOT</strong> تحت مظلة <strong>منظمة حديث الإسلامية</strong> التي أسسها <strong>طارق صلاح الفارس</strong>، وجرى تطويره وهندسته بواسطة مبادرة <strong>UNIRAL</strong> التقنية، وبالتكامل مع منصة <strong>سراج المنيرة</strong> (<a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer" style="color:var(--gold-luminous); text-decoration:underline;">siraj-munira.com</a>).
@@ -671,14 +682,14 @@
 
           <blockquote class="founder-quote">
             «لم نبنِ بوتًا ليزاحم يومك بمزيدٍ من الرسائل، بل لنزرع في أكثر تطبيقاتك حضورًا لحظةَ سكينةٍ تعيدك إلى المعنى.»
-            <footer style="margin-top:0.6rem; font-size:0.86rem; color:var(--ink-secondary);">
+            <footer style="margin-top:0.6rem; font-size:0.86rem; color:var(--ink-body);">
               — <strong>منظمة حديث الإسلامية</strong> • تأسيس <strong>طارق صلاح الفارس</strong> • تطوير <strong>UNIRAL</strong>
             </footer>
           </blockquote>
         </div>
 
         <div class="trinity-showcase">
-          <div class="brand-pedestal liquid-glass tilt-3d reveal-3d">
+          <div class="brand-pedestal cinema-card tilt-3d reveal-3d">
             <img src="/assets/brand/logo-hadith-org.png" alt="شعار منظمة حديث الإسلامية" class="brand-pedestal__logo" loading="lazy" />
             <div>
               <strong>منظمة حديث</strong>
@@ -686,7 +697,7 @@
             </div>
           </div>
 
-          <div class="brand-pedestal liquid-glass tilt-3d reveal-3d">
+          <div class="brand-pedestal cinema-card tilt-3d reveal-3d">
             <img src="/assets/brand/logo-hadith-ai.png" alt="شعار Hadith Ai.BOT" class="brand-pedestal__logo" loading="lazy" />
             <div>
               <strong class="type-mono-ltr">Hadith Ai.BOT</strong>
@@ -694,7 +705,7 @@
             </div>
           </div>
 
-          <div class="brand-pedestal liquid-glass tilt-3d reveal-3d">
+          <div class="brand-pedestal cinema-card tilt-3d reveal-3d">
             <img src="/assets/brand/logo-uniral.png" alt="شعار UNIRAL" class="brand-pedestal__logo" loading="lazy" />
             <div>
               <strong class="type-mono-ltr">UNIRAL</strong>
@@ -708,27 +719,27 @@
     <!-- ================================================================
          FAQ SECTION
          ================================================================ -->
-    <section class="section-pad" id="faq" data-chapter="الأسئلة الشائعة">
+    <section class="section-pad" id="faq" data-chapter="الأسئلة">
       <div class="container">
-        <div class="section-head section-head--center">
+        <div class="section-head section-head--center cinema-exit">
           <span class="eyebrow">إجابات واضحة</span>
-          <h2 class="type-h2">كل ما يهمّك معرفته قبل البداية.</h2>
+          <h2 class="type-h2"><span class="ink-dim">كل ما يهمّك معرفته</span> قبل البداية.</h2>
         </div>
 
         <div class="faq-list">
-          <div class="faq-item liquid-glass is-open">
+          <div class="faq-item cinema-card is-open">
             <button class="faq-trigger" aria-expanded="true">
               <span>كيف أبدأ التحدث مع Hadith Ai.BOT على واتساب؟</span>
               <span class="plus">+</span>
             </button>
             <div class="faq-body" style="max-height:240px;">
               <div class="faq-body__inner">
-                بكل بساطة اضغط على أي زر «ابدأ المحادثة على واتساب» في الصفحة، أو أرسل رسالة مباشرة إلى الرقم الرسمي <strong class="type-mono-ltr" style="color:var(--gold-luminous);">+966 57 068 2492</strong>؛ وسيستقبلك البوت فورًا دون الحاجة لأي تسجيل أو تطبيقات إضافية.
+                بكل بساطة اضغط على أي زر «ابدأ المحادثة الآن» في الصفحة، أو أرسل رسالة مباشرة إلى الرقم الرسمي <strong class="type-mono-ltr" style="color:var(--gold-luminous);">+966 57 068 2492</strong>؛ وسيستقبلك البوت فورًا دون الحاجة لأي تسجيل أو تطبيقات إضافية.
               </div>
             </div>
           </div>
 
-          <div class="faq-item liquid-glass">
+          <div class="faq-item cinema-card">
             <button class="faq-trigger" aria-expanded="false">
               <span>هل يقدّم Hadith Ai.BOT فتاوى شرعية رسمية؟</span>
               <span class="plus">+</span>
@@ -740,7 +751,7 @@
             </div>
           </div>
 
-          <div class="faq-item liquid-glass">
+          <div class="faq-item cinema-card">
             <button class="faq-trigger" aria-expanded="false">
               <span>كيف تُرسل التلاوات القرآنية داخل واتساب؟</span>
               <span class="plus">+</span>
@@ -752,7 +763,7 @@
             </div>
           </div>
 
-          <div class="faq-item liquid-glass">
+          <div class="faq-item cinema-card">
             <button class="faq-trigger" aria-expanded="false">
               <span>كيف تعمل طبقة الحماية الأخلاقية Groq Guard؟</span>
               <span class="plus">+</span>
@@ -768,24 +779,25 @@
     </section>
 
     <!-- ================================================================
-         CHAPTER 8: LUMINOUS FINALE CTA
+         CHAPTER 8: LUMINOUS CINEMA FINALE
          ================================================================ -->
     <section class="finale-section" id="cta" data-chapter="ابدأ الآن">
       <div class="container">
-        <div class="finale-card liquid-glass reveal-3d">
+        <div class="finale-card cinema-card reveal-3d">
           <p class="type-quran">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
-          <h2 class="type-h2" style="max-width:740px;">
-            اجعل وسط زحام محادثاتك… <span class="gold-gradient-text">مساحةً للذكر والسكينة</span>.
+          <h2 class="type-h2" style="max-width:760px;">
+            <span class="ink-dim">اجعل وسط زحام محادثاتك…</span><br />
+            <span class="gold-gradient-text">مساحةً للذكر والسكينة</span>.
           </h2>
-          <p class="type-body" style="max-width:620px;">
+          <p class="type-body" style="max-width:600px;">
             أرسل رسالتك الأولى الآن إلى <strong>Hadith Ai.BOT</strong>، وابدأ يومك القادم بأذكارك في موعدها وتلاوةٍ خاشعةٍ تصلك حيث أنت.
           </p>
           <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.9rem; margin-top:0.4rem;">
-            <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="btn-gold" data-magnetic>
-              <span class="wa-pulse-dot" style="background:#07100c;"></span>
+            <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="btn-gold">
+              <span class="wa-pulse-dot" style="background:#060b08;"></span>
               <span>راسل Hadith Ai.BOT على واتساب</span>
             </a>
-            <a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer" class="btn-glass" data-magnetic>
+            <a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer" class="btn-glass">
               <span>تصفّح منصة سراج المنيرة</span>
             </a>
           </div>
@@ -794,6 +806,9 @@
     </section>
   </main>
 
+  <!-- ================================================================
+       CINEMA FOOTER WITH MONUMENTAL WATERMARK & SOCIAL SQUARES
+       ================================================================ -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -803,25 +818,47 @@
             <img src="/assets/brand/logo-hadith-org.png" alt="شعار منظمة حديث الإسلامية" loading="lazy" />
             <img src="/assets/brand/logo-uniral.png" alt="شعار UNIRAL" loading="lazy" />
           </div>
-          <p style="font-size:0.92rem; color:var(--ink-secondary); max-width:440px; line-height:1.85;">
+          <p style="font-size:0.92rem; color:var(--ink-body); max-width:440px; line-height:1.85;">
             <strong>Hadith Ai.BOT</strong> — بوت واتساب إسلامي ذكي من تطوير <strong>UNIRAL</strong> لصالح <strong>منظمة حديث الإسلامية</strong> التي أسسها <strong>طارق صلاح الفارس</strong>، وبالارتباط مع منصة <strong>سراج المنيرة</strong>.
           </p>
         </div>
 
         <div>
-          <strong style="display:block; margin-bottom:0.9rem; color:var(--gold-specular); font-size:0.95rem;">المنصات والقنوات الرسمية</strong>
-          <div class="channel-pills">
-            <a class="channel-pill" href="https://wa.me/966570682492" target="_blank" rel="noopener noreferrer">💬 واتساب البوت (+966 57 068 2492)</a>
-            <a class="channel-pill" href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer">🌐 منصة سراج (siraj-munira.com)</a>
-            <a class="channel-pill" href="https://www.youtube.com/@hadith_1" target="_blank" rel="noopener noreferrer">▶ يوتيوب (@hadith_1)</a>
-            <a class="channel-pill" href="https://www.instagram.com/islamic_hadith4" target="_blank" rel="noopener noreferrer">✦ إنستغرام (islamic_hadith4)</a>
-            <a class="channel-pill" href="https://x.com/islamic4_hadith" target="_blank" rel="noopener noreferrer">𝕏 منصة X (islamic4_hadith)</a>
-            <a class="channel-pill" href="https://open.spotify.com/search/Hadith4" target="_blank" rel="noopener noreferrer">🎙 بودكاست Hadith4 (Spotify)</a>
-            <a class="channel-pill" href="https://podcasts.apple.com/search?term=Hadith4" target="_blank" rel="noopener noreferrer">🎧 Apple Podcasts</a>
-            <a class="channel-pill" href="https://www.listennotes.com/search/?q=Hadith4" target="_blank" rel="noopener noreferrer">📡 Listen Notes</a>
+          <strong class="font-display" style="display:block; margin-bottom:0.95rem; color:var(--gold-specular); font-size:0.92rem;">المنصات والقنوات الرسمية</strong>
+          <div class="social-squares">
+            <a class="social-btn" href="https://wa.me/966570682492" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>واتساب البوت</span>
+            </a>
+            <a class="social-btn" href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>منصة سراج</span>
+            </a>
+            <a class="social-btn" href="https://www.youtube.com/@hadith_1" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>يوتيوب</span>
+            </a>
+            <a class="social-btn" href="https://www.instagram.com/islamic_hadith4" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>إنستغرام</span>
+            </a>
+            <a class="social-btn" href="https://x.com/islamic4_hadith" target="_blank" rel="noopener noreferrer">
+              <span>𝕏</span>
+              <span>منصة X</span>
+            </a>
+            <a class="social-btn" href="https://open.spotify.com/search/Hadith4" target="_blank" rel="noopener noreferrer">
+              <span>🎙</span>
+              <span>Spotify</span>
+            </a>
+            <a class="social-btn" href="https://podcasts.apple.com/search?term=Hadith4" target="_blank" rel="noopener noreferrer">
+              <span>🎧</span>
+              <span>Apple Podcasts</span>
+            </a>
           </div>
         </div>
       </div>
+
+      <div class="footer-watermark" aria-hidden="true">HADITH Ai</div>
 
       <div class="footer-bottom">
         <span>Hadith Ai.BOT رفيقٌ ومعينٌ إيمانيٌّ يومي، وليس بديلًا عن الفتوى الشرعية المتخصصة.</span>
