@@ -1,26 +1,23 @@
 /* ==========================================================================
-   Hadith Ai.BOT v2 — Ultra-Luxury Dark-Obsidian × Luminous Liquid Glass
-   3D iPhone 16 Pro Max · Deep Scroll Choreography · 60fps Arabic RTL
+   Hadith Ai.BOT v3 — Cool-Running Ultra-Luxury Obsidian × Liquid Glass
+   Zero WebGL Heat · Native 120Hz Smoothness · 3D iPhone 16 Pro Max · RTL
    ========================================================================== */
 
 :root {
-  --bg-obsidian: #040706;
-  --bg-emerald-midnight: #071410;
-  --bg-mosque-night: #0b1f18;
-  --bg-surface-deep: #0c1713;
+  --bg-obsidian: #030605;
+  --bg-emerald-midnight: #071510;
+  --bg-surface-deep: #0b1612;
 
-  --glass-rim-subtle: rgba(255, 255, 255, 0.09);
+  --glass-rim-subtle: rgba(255, 255, 255, 0.085);
   --glass-inner-caustic:
-    inset 0 1px 0 0 rgba(255, 244, 204, 0.28),
-    inset 0 -1px 0 0 rgba(31, 214, 108, 0.14);
+    inset 0 1px 0 0 rgba(255, 244, 204, 0.25),
+    inset 0 -1px 0 0 rgba(31, 214, 108, 0.12);
 
   --gold-specular: #fff4cc;
   --gold-luminous: #f2c96b;
   --gold-champagne: #dfb154;
-  --gold-antique: #b3812e;
 
   --wa-emerald: #1fd66c;
-  --wa-emerald-deep: #0f4c33;
   --uniral-mint: #5eead4;
 
   --ink-primary: #f7f4ec;
@@ -29,7 +26,6 @@
   --ink-on-gold: #07100c;
 
   --ease-serene: cubic-bezier(0.22, 1, 0.36, 1);
-  --scroll-angle: 225deg;
   --radius-card: 28px;
   --radius-pill: 9999px;
 }
@@ -46,6 +42,7 @@ html {
   background-color: var(--bg-obsidian);
   color: var(--ink-primary);
   font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -56,12 +53,14 @@ html[dir="rtl"] * {
   letter-spacing: 0;
 }
 
+/* Velvet Obsidian-Emerald Sanctuary Backdrop — Zero Pattern, Zero GPU Heat */
 body {
-  background:
-    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(13, 42, 31, 0.78), transparent 64%),
-    radial-gradient(ellipse 55% 40% at 85% 28%, rgba(242, 201, 107, 0.075), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 15% 65%, rgba(31, 214, 108, 0.055), transparent 62%),
-    var(--bg-obsidian);
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 90% 52% at 50% -6%, rgba(16, 56, 41, 0.72) 0%, rgba(7, 21, 16, 0.32) 48%, transparent 74%),
+    radial-gradient(ellipse 52% 38% at 86% 18%, rgba(242, 201, 107, 0.1) 0%, transparent 65%),
+    radial-gradient(ellipse 48% 36% at 14% 48%, rgba(31, 214, 108, 0.065) 0%, transparent 66%),
+    radial-gradient(ellipse 65% 42% at 50% 96%, rgba(242, 201, 107, 0.08) 0%, transparent 70%);
   color: var(--ink-primary);
   overflow-x: clip;
   min-height: 100vh;
@@ -89,38 +88,27 @@ img {
   display: block;
 }
 
-/* ==========================================================================
-   3D WebGL Sanctuary + Subtle Girih Lattice + Circuit Scroll Thread
-   ========================================================================== */
-#gl-canvas {
+/* Subtle Static Top Ambient Sanctuary Glow */
+.ambient-horizon {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.94;
+  background:
+    radial-gradient(circle 540px at 78% 14%, rgba(242, 201, 107, 0.075), transparent 72%),
+    radial-gradient(circle 480px at 18% 72%, rgba(20, 92, 63, 0.11), transparent 74%);
 }
 
-.bg-girih-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.036;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23F2C96B' stroke-width='0.6'%3E%3Cpolygon points='60,4 74,46 116,60 74,74 60,116 46,74 4,60 46,46'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Ccircle cx='60' cy='60' r='56' stroke-dasharray='3 6'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 144px 144px;
-}
-
+/* Minimal Scroll Progress Thread */
 .circuit-thread {
   position: fixed;
   top: 0;
-  inset-inline-end: 18px;
+  inset-inline-end: 14px;
   width: 2px;
   height: 100vh;
   z-index: 25;
   pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgba(242, 201, 107, 0.12) 15%, rgba(242, 201, 107, 0.12) 85%, transparent);
+  background: linear-gradient(to bottom, transparent, rgba(242, 201, 107, 0.1) 15%, rgba(242, 201, 107, 0.1) 85%, transparent);
 }
 
 .circuit-thread__fill {
@@ -129,7 +117,6 @@ img {
   transform-origin: top center;
   transform: scaleY(0);
   background: linear-gradient(to bottom, var(--gold-specular), var(--gold-luminous), var(--wa-emerald));
-  box-shadow: 0 0 14px rgba(242, 201, 107, 0.78);
 }
 
 main,
@@ -139,7 +126,7 @@ footer {
 }
 
 .container {
-  width: min(1240px, 100% - 2.5rem);
+  width: min(1220px, 100% - 2.5rem);
   margin-inline: auto;
 }
 
@@ -157,24 +144,22 @@ footer {
   color: var(--gold-luminous);
   font-size: 0.85rem;
   font-weight: 500;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .type-hero {
-  font-size: clamp(2.4rem, 5.1vw, 4.65rem);
+  font-size: clamp(2.4rem, 5.1vw, 4.6rem);
   font-weight: 700;
   line-height: 1.22;
 }
 
 .type-h2 {
-  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+  font-size: clamp(1.9rem, 3.6vw, 3.15rem);
   font-weight: 700;
   line-height: 1.28;
 }
 
 .type-h3 {
-  font-size: clamp(1.22rem, 1.8vw, 1.56rem);
+  font-size: clamp(1.22rem, 1.8vw, 1.54rem);
   font-weight: 600;
   line-height: 1.42;
 }
@@ -196,7 +181,7 @@ footer {
   font-family: "JetBrains Mono", monospace;
   direction: ltr;
   unicode-bidi: isolate;
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.05em !important;
 }
 
 .gold-gradient-text {
@@ -211,34 +196,31 @@ footer {
   display: inline-block;
   padding-inline: 0.36em;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(242, 201, 107, 0.22), rgba(31, 214, 108, 0.14));
-  border: 1px solid rgba(242, 201, 107, 0.38);
+  background: linear-gradient(135deg, rgba(242, 201, 107, 0.2), rgba(31, 214, 108, 0.12));
+  border: 1px solid rgba(242, 201, 107, 0.36);
   color: var(--gold-specular);
-  box-shadow: 0 0 36px rgba(242, 201, 107, 0.18);
 }
 
 /* ==========================================================================
-   Luminous Liquid Glass & 3D Tilt Cards
+   Lightweight Luxury Liquid Glass (Cool-Running, Zero Thermal Overhead)
    ========================================================================== */
 .liquid-glass {
   position: relative;
   border-radius: var(--radius-card);
   background: linear-gradient(
     145deg,
-    rgba(255, 244, 204, 0.075) 0%,
-    rgba(11, 29, 22, 0.56) 40%,
-    rgba(6, 15, 12, 0.78) 100%
+    rgba(255, 244, 204, 0.065) 0%,
+    rgba(11, 27, 21, 0.72) 42%,
+    rgba(6, 15, 12, 0.88) 100%
   );
-  backdrop-filter: blur(26px) saturate(170%) contrast(106%);
-  -webkit-backdrop-filter: blur(26px) saturate(170%) contrast(106%);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
   border: 1px solid var(--glass-rim-subtle);
   box-shadow:
-    0 26px 68px -18px rgba(0, 0, 0, 0.78),
+    0 22px 54px -18px rgba(0, 0, 0, 0.78),
     var(--glass-inner-caustic);
   overflow: hidden;
-  isolation: isolate;
-  transition: border-color 0.4s ease, box-shadow 0.5s ease;
-  transform-style: preserve-3d;
+  transition: transform 0.4s var(--ease-serene), border-color 0.35s ease, box-shadow 0.4s ease;
 }
 
 .liquid-glass::before {
@@ -248,11 +230,11 @@ footer {
   border-radius: inherit;
   padding: 1px;
   background: linear-gradient(
-    var(--scroll-angle),
-    rgba(255, 244, 204, 0.54) 0%,
-    rgba(242, 201, 107, 0.18) 28%,
+    225deg,
+    rgba(255, 244, 204, 0.46) 0%,
+    rgba(242, 201, 107, 0.16) 28%,
     rgba(255, 255, 255, 0.03) 64%,
-    rgba(31, 214, 108, 0.22) 100%
+    rgba(31, 214, 108, 0.18) 100%
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -267,12 +249,11 @@ footer {
   inset: 0;
   pointer-events: none;
   opacity: var(--glow-o, 0);
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
   background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(242, 201, 107, 0.2),
-    rgba(31, 214, 108, 0.06) 40%,
-    transparent 72%
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(242, 201, 107, 0.15),
+    transparent 70%
   );
   z-index: 1;
 }
@@ -280,8 +261,8 @@ footer {
 .liquid-glass:hover {
   border-color: rgba(242, 201, 107, 0.34);
   box-shadow:
-    0 34px 80px -16px rgba(0, 0, 0, 0.86),
-    0 0 36px -12px rgba(242, 201, 107, 0.22),
+    0 28px 64px -16px rgba(0, 0, 0, 0.85),
+    0 0 28px -12px rgba(242, 201, 107, 0.2),
     var(--glass-inner-caustic);
 }
 
@@ -292,7 +273,7 @@ footer {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  padding: 0.98rem 2.05rem;
+  padding: 0.96rem 2.05rem;
   border-radius: var(--radius-pill);
   border: none;
   cursor: pointer;
@@ -301,30 +282,15 @@ footer {
   color: var(--ink-on-gold);
   background: linear-gradient(135deg, #fff6d4 0%, #f2c96b 48%, #c99234 100%);
   box-shadow:
-    0 14px 36px -6px rgba(242, 201, 107, 0.5),
+    0 12px 30px -6px rgba(242, 201, 107, 0.45),
     inset 0 1px 1px rgba(255, 255, 255, 0.78);
-  transition: transform 0.35s var(--ease-serene), box-shadow 0.35s ease;
+  transition: transform 0.3s var(--ease-serene), box-shadow 0.3s ease;
   overflow: hidden;
-}
-
-.btn-gold::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.52) 50%, transparent 78%);
-  transform: translateX(125%);
-  transition: transform 0.75s var(--ease-serene);
 }
 
 .btn-gold:hover {
   transform: translateY(-2px);
-  box-shadow:
-    0 20px 46px -6px rgba(242, 201, 107, 0.66),
-    inset 0 1px 2px rgba(255, 255, 255, 0.92);
-}
-
-.btn-gold:hover::after {
-  transform: translateX(-125%);
+  box-shadow: 0 18px 40px -6px rgba(242, 201, 107, 0.62);
 }
 
 .btn-glass {
@@ -332,18 +298,15 @@ footer {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 0.94rem 1.85rem;
+  padding: 0.92rem 1.85rem;
   border-radius: var(--radius-pill);
   cursor: pointer;
   font-weight: 600;
   font-size: 0.98rem;
   color: var(--ink-primary);
-  background: rgba(12, 28, 22, 0.62);
+  background: rgba(12, 28, 22, 0.74);
   border: 1px solid rgba(242, 201, 107, 0.28);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: inset 0 1px 0 rgba(255, 244, 204, 0.18);
-  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-serene);
+  transition: background 0.28s ease, border-color 0.28s ease, transform 0.28s var(--ease-serene);
 }
 
 .btn-glass:hover {
@@ -357,15 +320,8 @@ footer {
   height: 9px;
   border-radius: 50%;
   background: var(--wa-emerald);
-  box-shadow: 0 0 0 0 rgba(31, 214, 108, 0.72);
-  animation: waPulse 2.2s infinite;
+  box-shadow: 0 0 8px rgba(31, 214, 108, 0.75);
   flex-shrink: 0;
-}
-
-@keyframes waPulse {
-  0% { box-shadow: 0 0 0 0 rgba(31, 214, 108, 0.72); }
-  70% { box-shadow: 0 0 0 10px rgba(31, 214, 108, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(31, 214, 108, 0); }
 }
 
 /* ==========================================================================
@@ -373,7 +329,7 @@ footer {
    ========================================================================== */
 .nav-shell {
   position: fixed;
-  top: 1.1rem;
+  top: 1rem;
   inset-inline: 0;
   z-index: 100;
   display: flex;
@@ -390,23 +346,20 @@ footer {
   justify-content: space-between;
   gap: 1.2rem;
   width: min(1080px, 100%);
-  padding: 0.58rem 0.9rem;
+  padding: 0.56rem 0.88rem;
   border-radius: var(--radius-pill);
-  background: rgba(6, 16, 12, 0.72);
-  backdrop-filter: blur(26px) saturate(185%);
-  -webkit-backdrop-filter: blur(26px) saturate(185%);
-  border: 1px solid rgba(242, 201, 107, 0.25);
-  box-shadow:
-    0 18px 50px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 244, 204, 0.24);
-  transition: width 0.55s var(--ease-serene), padding 0.45s var(--ease-serene), background 0.4s ease;
+  background: rgba(6, 16, 12, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(242, 201, 107, 0.24);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.58);
+  transition: width 0.45s var(--ease-serene), padding 0.4s var(--ease-serene);
   overflow: hidden;
 }
 
 .dynamic-nav.is-compact {
-  width: min(560px, 100%);
-  padding: 0.46rem 0.75rem;
-  background: rgba(4, 12, 9, 0.88);
+  width: min(550px, 100%);
+  padding: 0.44rem 0.72rem;
 }
 
 .dynamic-nav__progress {
@@ -423,9 +376,9 @@ footer {
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1rem;
   white-space: nowrap;
 }
 
@@ -433,7 +386,6 @@ footer {
   width: 34px;
   height: 34px;
   object-fit: contain;
-  filter: drop-shadow(0 0 10px rgba(242, 201, 107, 0.48));
 }
 
 .nav-links {
@@ -448,7 +400,7 @@ footer {
 }
 
 .nav-links a {
-  padding: 0.42rem 0.85rem;
+  padding: 0.4rem 0.82rem;
   border-radius: var(--radius-pill);
   font-size: 0.88rem;
   font-weight: 500;
@@ -477,27 +429,26 @@ footer {
 }
 
 .nav-cta {
-  padding: 0.54rem 1.2rem;
+  padding: 0.52rem 1.18rem;
   font-size: 0.86rem;
   white-space: nowrap;
 }
 
 /* ==========================================================================
-   Chapter 1: Hero Sanctuary (Zero Clipping, Sculpted 3D Stage)
+   Chapter 1: Hero Sanctuary
    ========================================================================== */
 .hero {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 7.5rem;
-  padding-bottom: 4.5rem;
-  position: relative;
+  padding-top: 7.4rem;
+  padding-bottom: 4.2rem;
 }
 
 .hero__grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.08fr 0.92fr;
   gap: clamp(2rem, 4vw, 4.5rem);
   align-items: center;
 }
@@ -515,9 +466,8 @@ footer {
   gap: 0.85rem;
   padding: 0.42rem 1rem;
   border-radius: var(--radius-pill);
-  background: rgba(8, 21, 16, 0.72);
+  background: rgba(8, 22, 17, 0.82);
   border: 1px solid rgba(242, 201, 107, 0.26);
-  backdrop-filter: blur(18px);
 }
 
 .hero__partners img {
@@ -545,7 +495,7 @@ footer {
   gap: 1.15rem;
   font-size: 0.86rem;
   color: var(--ink-muted);
-  margin-top: 0.25rem;
+  margin-top: 0.2rem;
 }
 
 .hero__micro span {
@@ -560,17 +510,14 @@ footer {
   font-size: 0.76rem;
 }
 
-/* Hero 3D Visual Stage */
 .hero__visual {
   position: relative;
-  perspective: 1400px;
+  perspective: 1200px;
 }
 
 .hero-stage {
-  position: relative;
   border-radius: 32px;
   padding: 0.95rem;
-  transform-style: preserve-3d;
 }
 
 .hero-stage__frame {
@@ -580,19 +527,17 @@ footer {
   aspect-ratio: 16 / 10.5;
   background: #040807;
   border: 1px solid rgba(242, 201, 107, 0.26);
-  box-shadow: 0 32px 84px -20px rgba(0, 0, 0, 0.88);
 }
 
 .hero-stage__frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.03);
-  transition: transform 0.9s var(--ease-serene);
+  transition: transform 0.7s var(--ease-serene);
 }
 
 .hero-stage:hover .hero-stage__frame img {
-  transform: scale(1.08);
+  transform: scale(1.04);
 }
 
 .hero-stage__bar {
@@ -605,7 +550,7 @@ footer {
 .hero-mini-pill {
   padding: 0.75rem 0.95rem;
   border-radius: 18px;
-  background: rgba(6, 16, 12, 0.76);
+  background: rgba(6, 16, 12, 0.84);
   border: 1px solid rgba(242, 201, 107, 0.2);
   display: flex;
   align-items: center;
@@ -633,8 +578,7 @@ footer {
   gap: 0.55rem;
   padding: 0.48rem 0.95rem;
   border-radius: var(--radius-pill);
-  background: rgba(5, 14, 11, 0.82);
-  backdrop-filter: blur(16px);
+  background: rgba(5, 14, 11, 0.88);
   border: 1px solid rgba(31, 214, 108, 0.34);
   font-size: 0.8rem;
   color: var(--gold-specular);
@@ -645,10 +589,9 @@ footer {
    Quiet Rhythm Marquee
    ========================================================================== */
 .marquee-band {
-  padding-block: 1.35rem;
+  padding-block: 1.3rem;
   border-block: 1px solid rgba(242, 201, 107, 0.14);
-  background: rgba(7, 19, 15, 0.48);
-  backdrop-filter: blur(14px);
+  background: rgba(7, 19, 15, 0.52);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
@@ -658,14 +601,14 @@ footer {
   display: flex;
   width: max-content;
   gap: 2.5rem;
-  animation: marqueeRTL 32s linear infinite;
+  animation: marqueeRTL 34s linear infinite;
 }
 
 .marquee-item {
   display: inline-flex;
   align-items: center;
   gap: 2.5rem;
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   font-weight: 500;
   color: var(--ink-secondary);
   white-space: nowrap;
@@ -684,14 +627,12 @@ footer {
    Chapter 2: Immersive Scroll Portal (Rosette Aperture + Manifesto)
    ========================================================================== */
 .portal-section {
-  position: relative;
-  padding-block: clamp(5rem, 10vw, 8.5rem);
-  perspective: 1400px;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
 }
 
 .portal-card {
   position: relative;
-  min-height: 76vh;
+  min-height: 70vh;
   border-radius: 36px;
   display: grid;
   place-items: center;
@@ -712,38 +653,38 @@ footer {
   height: 100%;
   object-fit: cover;
   opacity: 0.44;
-  transform: scale(1.06);
+  transform: scale(1.04);
 }
 
 .portal-card__vignette {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 50%, rgba(4, 7, 6, 0.24) 0%, rgba(4, 7, 6, 0.88) 78%),
-    linear-gradient(to bottom, rgba(4, 7, 6, 0.52), rgba(4, 7, 6, 0.76));
+    radial-gradient(circle at 50% 50%, rgba(4, 7, 6, 0.25) 0%, rgba(4, 7, 6, 0.9) 78%),
+    linear-gradient(to bottom, rgba(4, 7, 6, 0.5), rgba(4, 7, 6, 0.78));
   z-index: 1;
 }
 
 .portal-card__content {
   position: relative;
   z-index: 3;
-  max-width: 840px;
+  max-width: 820px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.45rem;
 }
 
 .manifesto-text {
-  font-size: clamp(1.7rem, 3.6vw, 3.2rem);
+  font-size: clamp(1.68rem, 3.5vw, 3.1rem);
   font-weight: 700;
   line-height: 1.5;
 }
 
 .manifesto-word {
   display: inline-block;
-  opacity: 0.2;
-  transition: opacity 0.4s ease, color 0.4s ease, transform 0.4s ease;
+  opacity: 0.22;
+  transition: opacity 0.35s ease, color 0.35s ease;
   margin-inline-end: 0.22em;
 }
 
@@ -753,14 +694,13 @@ footer {
 
 .manifesto-word.is-gold.is-lit {
   color: var(--gold-luminous);
-  text-shadow: 0 0 30px rgba(242, 201, 107, 0.4);
 }
 
 /* ==========================================================================
-   Chapter 3: TRUE 3D iPhone 16 Pro Max (Desert Titanium) + 4K Live WhatsApp UI
+   Chapter 3: 3D iPhone 16 Pro Max (Desert Titanium) + 4K Live WhatsApp UI
    ========================================================================== */
 .section-pad {
-  padding-block: clamp(4.8rem, 9vw, 8.2rem);
+  padding-block: clamp(4.5rem, 8.5vw, 7.8rem);
 }
 
 .section-head {
@@ -769,7 +709,7 @@ footer {
   align-items: flex-start;
   gap: 0.9rem;
   max-width: 740px;
-  margin-bottom: clamp(2.2rem, 4.5vw, 3.6rem);
+  margin-bottom: clamp(2rem, 4vw, 3.4rem);
 }
 
 .section-head--center {
@@ -789,10 +729,10 @@ footer {
   display: inline-flex;
   padding: 0.36rem;
   border-radius: var(--radius-pill);
-  background: rgba(8, 19, 15, 0.82);
+  background: rgba(8, 19, 15, 0.86);
   border: 1px solid rgba(242, 201, 107, 0.24);
   gap: 0.35rem;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.35rem;
 }
 
 .mode-btn {
@@ -804,7 +744,7 @@ footer {
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.35s var(--ease-serene);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .mode-btn.is-active {
@@ -816,8 +756,8 @@ footer {
 .scenario-panel {
   display: none;
   flex-direction: column;
-  gap: 1.2rem;
-  animation: fadeUp 0.55s var(--ease-serene);
+  gap: 1.15rem;
+  animation: fadeUp 0.45s var(--ease-serene);
 }
 
 .scenario-panel.is-active {
@@ -825,7 +765,7 @@ footer {
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -836,7 +776,7 @@ footer {
 }
 
 .callout-chip {
-  padding: 0.44rem 0.95rem;
+  padding: 0.42rem 0.92rem;
   border-radius: var(--radius-pill);
   background: rgba(255, 244, 204, 0.055);
   border: 1px solid rgba(242, 201, 107, 0.22);
@@ -876,13 +816,13 @@ footer {
   place-items: center;
   background: linear-gradient(135deg, #fff6d4, #f2c96b);
   color: var(--ink-on-gold);
-  box-shadow: 0 8px 26px rgba(242, 201, 107, 0.42);
+  box-shadow: 0 8px 22px rgba(242, 201, 107, 0.38);
   transition: transform 0.25s var(--ease-serene);
   flex-shrink: 0;
 }
 
 .voice-play-btn:hover {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 .waveform-bars {
@@ -897,7 +837,7 @@ footer {
   flex: 1;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.16);
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.18s ease, transform 0.18s ease;
 }
 
 .waveform-bars .bar.is-played {
@@ -905,49 +845,43 @@ footer {
 }
 
 .waveform-bars.is-playing .bar.is-current {
-  transform: scaleY(1.28);
+  transform: scaleY(1.26);
   background: var(--gold-specular);
 }
 
-/* ── 3D iPhone 16 Pro Max Desert Titanium Hardware Stage ── */
+/* ── Cool-Running 3D iPhone 16 Pro Max Desert Titanium Hardware Stage ── */
 .iphone16-stage-wrap {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 670px;
-  perspective: 1600px;
+  min-height: 660px;
+  perspective: 1500px;
 }
 
-/* Rotating Specular Liquid-Gold Aura Halo behind iPhone 16 Pro Max */
+/* Soft Static Golden-Emerald Radial Aura (Zero Spinning Blur GPU Load) */
 .iphone16-aura {
   position: absolute;
-  width: 430px;
-  height: 430px;
+  width: 460px;
+  height: 460px;
   border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(242, 201, 107, 0.34),
-    rgba(31, 214, 108, 0.2),
-    rgba(255, 244, 204, 0.28),
-    rgba(94, 234, 212, 0.16),
-    rgba(242, 201, 107, 0.34)
+  background: radial-gradient(
+    circle,
+    rgba(242, 201, 107, 0.24) 0%,
+    rgba(31, 214, 108, 0.11) 42%,
+    transparent 70%
   );
-  filter: blur(56px);
-  animation: auraSpin 16s linear infinite;
   pointer-events: none;
-  opacity: 0.78;
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: background 0.55s ease;
 }
 
 .iphone16-stage-wrap.is-light-mode .iphone16-aura {
-  opacity: 0.95;
-  transform: scale(1.08);
-}
-
-@keyframes auraSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 204, 0.28) 0%,
+    rgba(242, 201, 107, 0.14) 45%,
+    transparent 72%
+  );
 }
 
 .iphone16-3d {
@@ -955,35 +889,9 @@ footer {
   width: min(334px, 88vw);
   aspect-ratio: 9 / 19.55;
   transform-style: preserve-3d;
-  will-change: transform;
 }
 
-/* Animated Glowing Titanium Rim Light */
-.iphone16-rim-glow {
-  position: absolute;
-  inset: -4px;
-  border-radius: 56px;
-  background: conic-gradient(
-    from var(--rim-angle, 0deg),
-    rgba(255, 244, 204, 0.85) 0deg,
-    rgba(242, 201, 107, 0.22) 70deg,
-    rgba(31, 214, 108, 0.38) 170deg,
-    rgba(255, 244, 204, 0.12) 250deg,
-    rgba(255, 244, 204, 0.85) 360deg
-  );
-  filter: blur(6px);
-  opacity: 0.72;
-  animation: rimSweep 7s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes rimSweep {
-  0% { filter: blur(6px) hue-rotate(0deg); opacity: 0.65; }
-  50% { filter: blur(9px) hue-rotate(8deg); opacity: 0.9; }
-  100% { filter: blur(6px) hue-rotate(0deg); opacity: 0.65; }
-}
-
-/* Desert Titanium Chassis */
+/* Crisp Specular Rim Halo (Lightweight Box Shadow, Zero Infinite Blur Filter) */
 .iphone16-chassis {
   position: relative;
   width: 100%;
@@ -992,28 +900,27 @@ footer {
   padding: 11px;
   background: linear-gradient(
     145deg,
-    #d7c29f 0%,
-    #7f6d52 16%,
+    #e2cca6 0%,
+    #887354 16%,
     #25211a 42%,
     #141310 68%,
-    #9f8967 88%,
-    #e5d3b3 100%
+    #a8906b 88%,
+    #eddcb9 100%
   );
   box-shadow:
-    0 44px 100px -18px rgba(0, 0, 0, 0.92),
-    0 0 42px -10px rgba(242, 201, 107, 0.32),
+    0 36px 86px -18px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 244, 204, 0.32),
+    0 0 42px -8px rgba(242, 201, 107, 0.34),
     inset 0 0 0 1.5px rgba(255, 244, 214, 0.55),
     inset 0 0 0 4px #080909;
   transform-style: preserve-3d;
 }
 
-/* Physical Side Titanium Buttons */
 .hw-btn {
   position: absolute;
   width: 3px;
   border-radius: 3px;
   background: linear-gradient(to bottom, #e4d1b0, #8a7658, #d8c39f);
-  box-shadow: 0 0 6px rgba(242, 201, 107, 0.35);
 }
 
 .hw-btn--action { left: -3px; top: 105px; height: 24px; }
@@ -1022,7 +929,6 @@ footer {
 .hw-btn--power  { right: -3px; top: 158px; height: 68px; }
 .hw-btn--camera { right: -3px; top: 380px; height: 42px; opacity: 0.85; }
 
-/* Ultra-Crisp 4K OLED Screen */
 .iphone16-screen {
   position: relative;
   width: 100%;
@@ -1032,11 +938,10 @@ footer {
   background: #0b141a;
   display: flex;
   flex-direction: column;
-  transition: background 0.55s ease;
+  transition: background 0.45s ease;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
-/* Diagonal Glass Reflection Sweep */
 .iphone16-screen::after {
   content: "";
   position: absolute;
@@ -1045,14 +950,12 @@ footer {
   z-index: 20;
   background: linear-gradient(
     125deg,
-    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.12) 0%,
     rgba(255, 255, 255, 0.02) 26%,
-    transparent 45%,
-    transparent 100%
+    transparent 44%
   );
 }
 
-/* Dynamic Island Hardware Cutout */
 .ios-status-bar {
   position: relative;
   z-index: 15;
@@ -1102,19 +1005,16 @@ footer {
 
 .wa-app.is-active {
   display: flex;
-  animation: fadeUp 0.45s var(--ease-serene);
+  animation: fadeUp 0.4s var(--ease-serene);
 }
 
-/* Dark Theme (Morning Adhkar) */
 .wa-app--dark {
-  background:
-    radial-gradient(circle at 20% 20%, rgba(31, 214, 108, 0.06), transparent 50%),
-    #0b141a;
+  background: #0b141a;
   color: #e9edef;
 }
 
 .wa-app--dark .wa-header {
-  background: rgba(17, 27, 33, 0.94);
+  background: #111b21;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -1134,16 +1034,13 @@ footer {
   border-inline-start: 3px solid #53bdeb;
 }
 
-/* Light Theme (Surah Al-Kahf — Al-Minshawi) */
 .wa-app--light {
-  background:
-    radial-gradient(circle at 80% 15%, rgba(242, 201, 107, 0.14), transparent 52%),
-    #efeae2;
+  background: #efeae2;
   color: #111b21;
 }
 
 .wa-app--light .wa-header {
-  background: rgba(248, 245, 240, 0.96);
+  background: #f8f5f0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   color: #111b21;
 }
@@ -1156,7 +1053,7 @@ footer {
 .wa-app--light .wa-msg-bot {
   background: #ffffff;
   color: #111b21;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
 }
 
 .wa-app--light .wa-quote-reply {
@@ -1203,14 +1100,12 @@ footer {
   border-radius: 99px;
   font-size: 9.5px;
   background: rgba(128, 128, 128, 0.22);
-  opacity: 0.9;
 }
 
 .wa-msg {
   max-width: 90%;
   padding: 8px 10px;
   border-radius: 14px;
-  position: relative;
 }
 
 .wa-msg-user {
@@ -1246,7 +1141,6 @@ footer {
   margin-block: 5px;
 }
 
-/* Native WhatsApp Voice Note Bubble inside Phone */
 .wa-vn-bubble {
   display: flex;
   align-items: center;
@@ -1255,7 +1149,7 @@ footer {
   border-radius: 16px;
   background: #ffffff;
   color: #111b21;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   align-self: flex-end;
   width: 92%;
 }
@@ -1285,7 +1179,6 @@ footer {
   flex: 1;
   border-radius: 99px;
   background: #cbd5d1;
-  transition: background 0.2s ease;
 }
 
 .wa-vn-bars span.is-lit {
@@ -1350,13 +1243,12 @@ footer {
 }
 
 /* ==========================================================================
-   Chapter 4: Capabilities Asymmetric 3D Bento Grid
+   Chapter 4: Capabilities Asymmetric Bento Grid
    ========================================================================== */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 1.35rem;
-  perspective: 1200px;
 }
 
 .bento-card {
@@ -1525,7 +1417,7 @@ footer {
   gap: 1rem;
   padding: 1.15rem 1.4rem;
   border-radius: 20px;
-  background: rgba(4, 12, 9, 0.78);
+  background: rgba(4, 12, 9, 0.82);
   border: 1px solid rgba(242, 201, 107, 0.3);
   margin-bottom: 1.4rem;
 }
@@ -1550,12 +1442,12 @@ footer {
   gap: 0.65rem;
   padding: 0.85rem 1.05rem;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(242, 201, 107, 0.2);
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--ink-primary);
-  transition: all 0.3s var(--ease-serene);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 .prompt-pill:hover {
@@ -1573,7 +1465,7 @@ footer {
   gap: 1rem;
   padding: 1.6rem;
   border-radius: 24px;
-  background: rgba(4, 11, 8, 0.65);
+  background: rgba(4, 11, 8, 0.74);
   border: 1px solid rgba(242, 201, 107, 0.22);
 }
 
@@ -1584,7 +1476,7 @@ footer {
   padding: 12px;
   border-radius: 22px;
   background: #fff9eb;
-  box-shadow: 0 0 42px rgba(242, 201, 107, 0.22);
+  box-shadow: 0 0 30px rgba(242, 201, 107, 0.2);
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -1594,20 +1486,6 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.qr-laser {
-  position: absolute;
-  inset-inline: 10px;
-  height: 2.5px;
-  background: linear-gradient(to right, transparent, var(--wa-emerald), var(--gold-luminous), transparent);
-  box-shadow: 0 0 12px var(--wa-emerald);
-  animation: qrScan 2.8s ease-in-out infinite;
-}
-
-@keyframes qrScan {
-  0%, 100% { top: 12px; }
-  50% { top: calc(100% - 14px); }
 }
 
 /* ==========================================================================
@@ -1635,7 +1513,6 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
-  perspective: 1100px;
 }
 
 .brand-pedestal {
@@ -1655,19 +1532,11 @@ footer {
   width: auto;
   max-width: 120px;
   object-fit: contain;
-  transition: transform 0.45s var(--ease-serene);
+  transition: transform 0.35s var(--ease-serene);
 }
 
 .brand-pedestal:hover .brand-pedestal__logo {
-  transform: translateY(-6px) scale(1.06);
-}
-
-.brand-pedestal--gold .brand-pedestal__logo {
-  filter: drop-shadow(0 0 22px rgba(242, 201, 107, 0.5));
-}
-
-.brand-pedestal--emerald .brand-pedestal__logo {
-  filter: drop-shadow(0 0 22px rgba(31, 214, 108, 0.48));
+  transform: translateY(-5px) scale(1.05);
 }
 
 .brand-pedestal strong {
@@ -1721,7 +1590,7 @@ footer {
   place-items: center;
   border: 1px solid rgba(242, 201, 107, 0.3);
   color: var(--gold-luminous);
-  transition: transform 0.35s var(--ease-serene), background 0.3s ease;
+  transition: transform 0.3s var(--ease-serene), background 0.3s ease;
   flex-shrink: 0;
 }
 
@@ -1733,7 +1602,7 @@ footer {
 .faq-body {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.45s var(--ease-serene);
+  transition: max-height 0.4s var(--ease-serene);
 }
 
 .faq-body__inner {
@@ -1751,23 +1620,23 @@ footer {
 }
 
 .finale-card {
-  padding: clamp(2.6rem, 6vw, 5.2rem) clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(2.6rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.5rem);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.4rem;
   background:
-    radial-gradient(ellipse 80% 75% at 50% 100%, rgba(242, 201, 107, 0.18), transparent 68%),
-    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(31, 214, 108, 0.12), transparent 60%),
-    rgba(8, 21, 16, 0.74);
+    radial-gradient(ellipse 80% 75% at 50% 100%, rgba(242, 201, 107, 0.16), transparent 68%),
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(31, 214, 108, 0.11), transparent 60%),
+    rgba(8, 21, 16, 0.84);
 }
 
 .site-footer {
   padding-top: 3.5rem;
   padding-bottom: 2.5rem;
   border-top: 1px solid rgba(242, 201, 107, 0.14);
-  background: rgba(3, 6, 5, 0.88);
+  background: rgba(3, 6, 5, 0.92);
 }
 
 .footer-grid {
@@ -1807,7 +1676,7 @@ footer {
   border: 1px solid rgba(242, 201, 107, 0.2);
   font-size: 0.88rem;
   color: var(--ink-secondary);
-  transition: all 0.3s ease;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 }
 
 .channel-pill:hover {
@@ -1843,7 +1712,7 @@ footer {
   font-size: 0.9rem;
   font-weight: 600;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.74);
-  transition: transform 0.4s var(--ease-serene);
+  transition: transform 0.35s var(--ease-serene);
   pointer-events: none;
 }
 
@@ -1852,7 +1721,7 @@ footer {
 }
 
 /* ==========================================================================
-   Responsive Design & Reduced Motion
+   Responsive Design & Cool-Running Mobile Overrides
    ========================================================================== */
 @media (max-width: 1024px) {
   .hero__grid,
@@ -1892,9 +1761,16 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  /* Ultra-cool mobile glass: no heavy blur repaints on mobile GPUs */
   .liquid-glass {
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(155deg, rgba(16, 36, 28, 0.92), rgba(7, 16, 12, 0.96));
+  }
+
+  .dynamic-nav {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 }
 
