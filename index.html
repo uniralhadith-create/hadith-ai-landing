@@ -2,580 +2,744 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Hadith Ai.BOT — رفيقك الإسلامي الذكي على واتساب</title>
-  <meta name="description" content="Hadith Ai.BOT — المساعد الإسلامي الذكي على واتساب من منظمة حديث الإسلامية وتطوير UNIRAL. تذكيرات أذكار يومية، تلاوات قرآنية كاملة بصوت المنشاوي، ومساعد معرفي يومي متصل بمنصة سراجا منيرا." />
-  <link rel="icon" href="/assets/brand/logo-hadith-ai.png" type="image/png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hadith Ai.BOT — سكينةُ الذِّكرِ ونورُ التلاوة على واتساب</title>
+  <meta name="description" content="مساعدٌ إسلاميٌّ ذكيٌّ عبر واتساب من منظمة حديث الإسلامية وتطوير UNIRAL: أذكار الصباح، تلاوات القرآن الصوتية الكاملة، تذكير الجمعة، ومجلس مُنير." />
+  <meta name="theme-color" content="#030605" />
+
+  <!-- Preload all 5 Custom Arabic Fonts -->
+  <link rel="preload" href="/assets/fonts/ge-ss-two-bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/fouda.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dg-baysan-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/rawaj-outline.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/kufi-square.woff2" as="font" type="font/woff2" crossorigin />
+
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <div class="top-cinema-veil" aria-hidden="true"></div>
+  <!-- Top Scroll Progress Hairline -->
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-  <header class="nav-shell">
-    <div class="nav-bar-grid">
-      <a href="#hero" class="nav-pill-brand">
-        <img src="/assets/brand/logo-hadith-ai.png" alt="شعار Hadith Ai.BOT" width="26" height="26" />
-        <span class="nav-brand-name">Hadith Ai.BOT</span>
+  <!-- Living Moving Deep-Emerald Ambient Transition Glow (100% GPU Composited) -->
+  <div id="ambient-emerald-glow" aria-hidden="true">
+    <div class="emerald-veil emerald-veil--abyss"></div>
+    <div class="emerald-veil emerald-veil--core"></div>
+    <div class="emerald-veil emerald-veil--gold-breath"></div>
+  </div>
+
+  <!-- Fixed Top-Edge Emerald-Obsidian Optical Veil -->
+  <div class="top-edge-veil" aria-hidden="true"></div>
+
+  <!-- Split Floating Top Glass Header (Zero Mobile Bottom Dock) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-pill" aria-label="Hadith Ai.BOT">
+        <img src="/assets/brand/logo-hadith-ai.png" alt="شعار Hadith Ai.BOT" />
+        <span class="brand-pill-name" dir="ltr">Hadith Ai.BOT</span>
       </a>
 
       <nav class="nav-pill-center" aria-label="التنقل الرئيسي">
-        <a href="#hero" data-nav="hero" class="active">البداية</a>
-        <a href="#showcase" data-nav="showcase">التجربة</a>
+        <a href="#manifesto" data-nav="manifesto">الكلمة</a>
+        <a href="#showcase" data-nav="showcase">التلاوة</a>
         <a href="#muneer-sanctuary" data-nav="muneer-sanctuary">مُنير</a>
-        <a href="#features" data-nav="features">المزايا</a>
-        <a href="#guard" data-nav="guard">الحماية</a>
-        <a href="#story" data-nav="story">المنظومة</a>
+        <a href="#features" data-nav="features">الإتقان</a>
+        <a href="#ecosystem" data-nav="ecosystem">المنظومة</a>
       </nav>
 
-      <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="nav-pill-cta">
-        <span>راسل البوت</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-      </a>
+      <div class="header-cta-wrap">
+        <a href="https://wa.me/966570682492" target="_blank" rel="noopener noreferrer" class="nav-pill-cta">
+          <span>ابدأ على واتساب</span>
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- ACT 1: SURREAL CELESTIAL ECLIPSE HERO -->
-    <section class="hero" id="hero">
-      <div class="eclipse-stage" aria-hidden="true">
-        <div class="eclipse-vertical-beam"></div>
-        <div class="eclipse-arc" id="hero-eclipse-arc"></div>
+    <!-- ====================================================================
+         STATION 1 — بوابة الفجر (HERO + MIHRAB CRESCENT ECLIPSE)
+         ==================================================================== -->
+    <section id="hero" class="hero-sanctuary">
+      <div class="mihrab-eclipse-stage" aria-hidden="true">
+        <div class="eclipse-horizon-bloom"></div>
+        <svg class="mihrab-arch-frame" viewBox="0 0 800 960" fill="none" preserveAspectRatio="xMidYMin slice">
+          <defs>
+            <linearGradient id="mihrabGoldFade" x1="400" y1="40" x2="400" y2="860" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fae3a7" stop-opacity="0.54" />
+              <stop offset="32%" stop-color="#e6ba5c" stop-opacity="0.22" />
+              <stop offset="70%" stop-color="#10b981" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#030605" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M 110 920 L 110 470 C 110 275 238 135 400 58 C 562 135 690 275 690 470 L 690 920" stroke="url(#mihrabGoldFade)" stroke-width="1" />
+          <path d="M 142 900 L 142 478 C 142 302 256 174 400 104 C 544 174 658 302 658 478 L 658 900" stroke="url(#mihrabGoldFade)" stroke-width="0.6" opacity="0.55" />
+        </svg>
+        <div class="eclipse-celestial-disc">
+          <span class="eclipse-crescent-rim"></span>
+          <span class="eclipse-corona-halo"></span>
+        </div>
       </div>
 
-      <div class="container hero-inner">
-        <div class="hero-emblem-ring hero-stagger cinema-exit">
-          <img src="/assets/brand/logo-hadith-ai.png" alt="شعار Hadith Ai.BOT" width="52" height="52" />
-        </div>
-
-        <div class="kufi-tag hero-stagger cinema-exit">
-          <span class="kufi-dot" aria-hidden="true"></span>
-          <span>منظمة حديث الإسلامية • تطوير UNIRAL</span>
-        </div>
-
-        <h1 class="hero-title hero-stagger cinema-exit">
-          <span class="ink-dim">ذكاءٌ يُعينك على</span><br />
-          <span class="accent-word">الذِّكرِ والتلاوة</span>
-          <span> داخل واتساب</span>
-        </h1>
-
-        <p class="hero-sub hero-stagger cinema-exit">
-          تذكيرات يومية لأذكار الصباح والجمعة، تلاوات قرآنية كاملة برسائل صوتية نقية، ومساعد إسلامي يومي يعمل بمحرك
-          <span style="direction:ltr;display:inline-block;font-family:var(--font-mono);font-size:0.9em;color:var(--gold-bright);">Hadith Ai-1.5 Flash Pro</span>
-          — مباشرةً من محادثة واحدة على واتساب.
-        </p>
-
-        <div class="hero-actions hero-stagger cinema-exit">
-          <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            <span>ابدأ المحادثة على واتساب</span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          </a>
-          <a href="#muneer-sanctuary" class="btn-glass">
-            <span>اعبر إلى حضرة مُنير ✨</span>
-          </a>
-        </div>
-
-        <div class="hero-trust-row hero-stagger">
-          <div class="trust-item">
-            <img src="/assets/brand/logo-hadith-org.png" alt="منظمة حديث الإسلامية" />
-            <span>منظمة حديث الإسلامية</span>
+      <div class="hero-content">
+        <div class="scroll-exit-veil" data-top-exit="hero" data-exit-y="-46">
+          <div class="entrance-inner hero-emblem-badge" data-hero-enter>
+            <img src="/assets/brand/logo-hadith-ai.png" alt="شعار Hadith Ai.BOT" />
           </div>
-          <div class="trust-item">
-            <img src="/assets/brand/logo-uniral.png" alt="UNIRAL" />
-            <span>هندسة وتطوير UNIRAL</span>
+        </div>
+
+        <div class="scroll-exit-veil" data-top-exit="hero" data-exit-y="-42">
+          <div class="entrance-inner station-kicker" data-hero-enter>
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>المقام الأوّل · بوابة الفجر — رحلةٌ إيمانيةٌ عبر واتساب</span>
           </div>
-          <a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer" class="trust-item">
-            <span class="kufi-dot" style="background:var(--gold);box-shadow:0 0 8px var(--gold);"></span>
-            <span>متكامل مع منصة سراجا منيرا</span>
-          </a>
+        </div>
+
+        <div class="scroll-exit-veil" data-top-exit="hero" data-exit-y="-38">
+          <h1 class="entrance-inner hero-title" data-hero-enter>
+            سكينةُ الذِّكرِ ونورُ التلاوة
+            <span class="hero-title-accent">رفيقُ يومِكَ على واتساب</span>
+          </h1>
+        </div>
+
+        <div class="scroll-exit-veil" data-top-exit="hero" data-exit-y="-30">
+          <p class="entrance-inner hero-subtitle" data-hero-enter>
+            مساعدٌ إسلاميٌّ ذكيٌّ عبر واتساب يجمعُ لكَ أذكارَ الصباح، وتلاواتِ القرآنِ الصوتية، وتذكيرَ الجمعة، وإرشاداً يومياً منضبطاً في مساحةٍ هادئةٍ وموثوقة.
+          </p>
+        </div>
+
+        <div class="scroll-exit-veil" data-top-exit="hero" data-exit-y="-24">
+          <div class="entrance-inner hero-actions" data-hero-enter>
+            <a href="https://wa.me/966570682492" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <span>ابدأ المحادثة على واتساب</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button type="button" id="portal-jump-btn" class="btn-glass">
+              <span>ادخل عتبة النور — مُنير</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scroll-exit-veil" data-top-exit="hero" data-exit-y="-18">
+          <div class="entrance-inner hero-whatsapp-pill" data-hero-enter>
+            <span class="live-pulse-dot" aria-hidden="true"></span>
+            <span>واتساب الرسمي:</span>
+            <strong dir="ltr">+966 57 068 2492</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 2: LEVITATING iPHONE 16 PRO MAX + REAL AL-MINSHAWI AUDIO -->
-    <section class="showcase-section" id="showcase">
+    <!-- ====================================================================
+         STATION 2 — مقامُ الكلمة والنور (WORD-BY-WORD SCROLL ILLUMINATION)
+         ==================================================================== -->
+    <section id="manifesto" class="manifesto-section" aria-label="مقامُ الكلمة والنور">
+      <div class="manifesto-pin-stage">
+        <div class="station-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>المقام الثاني · مقامُ الكلمة والنور</span>
+        </div>
+
+        <div class="scroll-exit-veil" data-top-exit="section">
+          <p class="manifesto-copy" data-word-reveal="manifesto">
+            في زحامِ الأيامِ وتدافُعِ الرسائل، يفتحُ
+            <span class="hl-gold" dir="ltr">Hadith Ai.BOT</span>
+            نافذةً صافيةً على
+            <span class="hl-emerald">الذِّكرِ</span>
+            والسكينة؛ يحوّلُ محادثاتِ واتساب اليوميةَ إلى واحةٍ
+            <span class="hl-gold">للقرآنِ</span>
+            وتلاواتِهِ الخاشعة، وأذكارِ الصباحِ وفوائدِ
+            <span class="hl-emerald">السُّنة</span>،
+            وإرشادٍ إسلاميٍّ منضبط، ليظلَّ
+            <span class="hl-gold">النورُ</span>
+            رفيقَ يومِكَ في كلّ خطوةٍ، ببساطةٍ وخشوعٍ وطمأنينة.
+          </p>
+        </div>
+
+        <div class="manifesto-progress-track" aria-hidden="true">
+          <div class="manifesto-progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STATION 3 — مقام التلاوة والذِّكر (DESERT TITANIUM IPHONE 16 PRO MAX)
+         ==================================================================== -->
+    <section id="showcase" class="station-section" aria-labelledby="showcase-title">
       <div class="container">
+        <header class="station-header scroll-exit-veil" data-top-exit="section">
+          <div class="station-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>المقام الثالث · السكينة اليومية</span>
+          </div>
+          <h2 id="showcase-title" class="station-title">
+            مقامُ التلاوةِ <span class="station-title-accent">والذِّكر</span>
+          </h2>
+          <p class="station-lead">
+            رفقةٌ يوميةٌ وأسبوعيةٌ تُحيي قلبكَ بالذِّكر والقرآن داخل محادثتكَ المعتادة؛ جرّب الآن تشغيل تلاوة سورة الكهف الحقيقية بصوت الشيخ محمد صديق المنشاوي أو انتقل إلى أذكار الصباح.
+          </p>
+
+          <div class="mode-switcher" role="tablist" aria-label="تبديل عرض المحادثة">
+            <button type="button" class="mode-btn is-active" data-mode="light" role="tab" aria-selected="true">تلاوة سورة الكهف</button>
+            <button type="button" class="mode-btn" data-mode="dark" role="tab" aria-selected="false">أذكار الصباح (ليلي)</button>
+          </div>
+        </header>
+
         <div class="showcase-grid">
-          <div class="showcase-copy">
-            <div class="kufi-tag cinema-exit">01 • تجربة حيّة داخل واتساب</div>
-            <h2 class="cinema-exit">
-              <span class="ink-dim">تلاوةٌ خاشعة،</span><br />
-              <span>وتذكيرٌ في <span class="accent-word">موعده</span></span>
-            </h2>
-            <p class="cinema-exit">
-              اضغط على زر التشغيل داخل الهاتف للاستماع فعليًا إلى تلاوة سورة الكهف بصوت الشيخ محمد صديق المنشاوي، أو بدّل إلى الوضع الليلي لمشاهدة تذكير أذكار الصباح اليومي.
-            </p>
-
-            <div class="mode-switcher" role="tablist" aria-label="اختر مشهد المحادثة">
-              <button type="button" class="mode-btn active" id="btn-mode-light" data-mode="light" role="tab" aria-selected="true">سورة الكهف • المنشاوي</button>
-              <button type="button" class="mode-btn" id="btn-mode-dark" data-mode="dark" role="tab" aria-selected="false">أذكار الصباح • الوضع الليلي</button>
-            </div>
-
-            <div class="showcase-highlights">
-              <div class="highlight-row">
-                <span class="highlight-num">٠١</span>
-                <div>
-                  <strong>تلاوات كاملة كرسائل صوتية أصلية</strong>
-                  <span>اطلب أي سورة بصوت الشيخ محمد صديق المنشاوي أو الشيخ رعد الكردي وتصلك فورًا مع بطاقة السورة.</span>
-                </div>
-              </div>
-              <div class="highlight-row">
-                <span class="highlight-num">٠٢</span>
-                <div>
-                  <strong>تذكير يومي بأذكار الصباح 8:00 صباحًا</strong>
-                  <span>جدولة ذكية بتوقيت مصر مع فائدة لطيفة من السنة النبوية في كل رسالة.</span>
-                </div>
-              </div>
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:12px;">
-              <a href="https://wa.me/966570682492?text=%D8%A7%D8%A8%D8%B9%D8%AA%20%D9%84%D9%8A%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                <span>اطلب سورة الكهف الآن</span>
-              </a>
-              <a href="#muneer-sanctuary" class="btn-glass" id="portal-jump-btn">
-                <span>اعبر إلى مُنير ↓</span>
-              </a>
-            </div>
+          <!-- Right Side Notes -->
+          <div class="showcase-side-col">
+            <article class="showcase-note-card">
+              <span class="showcase-note-tag">رسائل واتساب الصوتية</span>
+              <h3>تلاوات قرآنية صوتية كاملة</h3>
+              <p>استمع إلى تلاوات قرآنية كاملة تصلك مباشرةً كرسائل صوتية داخل واتساب، ومنها سورة الكهف كاملةً بصوت الشيخ محمد صديق المنشاوي والشيخ رعد الكردي.</p>
+            </article>
+            <article class="showcase-note-card">
+              <span class="showcase-note-tag">أسبوعياً · كل جمعة</span>
+              <h3>تذكير يوم الجمعة وسُننه</h3>
+              <p>تذكيرٌ لطيفٌ بفضل يوم الجمعة وسُننه المباركة، يُعينكَ على اغتنام ساعاته بالصلاة على النبي ﷺ وقراءة سورة الكهف.</p>
+            </article>
           </div>
 
-          <div class="iphone16-stage">
-            <div class="iphone16-halo" aria-hidden="true"></div>
-            <div class="iphone16-chassis" id="iphone16-device">
-              <span class="iphone16-antenna tl" aria-hidden="true"></span>
-              <span class="iphone16-antenna tr" aria-hidden="true"></span>
-              <span class="iphone16-antenna bl" aria-hidden="true"></span>
-              <span class="iphone16-antenna br" aria-hidden="true"></span>
-              <span class="hw-btn hw-action" aria-hidden="true"></span>
-              <span class="hw-btn hw-vol-up" aria-hidden="true"></span>
-              <span class="hw-btn hw-vol-dn" aria-hidden="true"></span>
-              <span class="hw-btn hw-power" aria-hidden="true"></span>
-              <span class="hw-btn hw-camera" aria-hidden="true"></span>
+          <!-- Center Desert Titanium iPhone 16 Pro Max -->
+          <div id="device-stage" class="iphone16-stage">
+            <div class="iphone-scroll-rig">
+              <div class="iphone-float-idle">
+                <div class="iphone16-chassis" id="iphone16-device">
+                  <div class="iphone16-bezel">
+                    <div class="iphone16-screen theme-light" id="iphone16-screen">
+                      <div class="iphone-specular-sheen" aria-hidden="true"></div>
 
-              <div class="iphone16-bezel">
-                <div class="iphone16-screen theme-light" id="iphone16-screen">
-                  <div class="iphone16-glass-sheen" aria-hidden="true"></div>
-
-                  <div class="ios-status-bar">
-                    <span id="ios-clock">4:14</span>
-                    <div class="dynamic-island" aria-hidden="true">
-                      <span class="di-camera-lens"></span>
-                    </div>
-                    <div class="ios-icons" aria-hidden="true">
-                      <svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor"><rect x="0" y="6" width="2.5" height="4" rx="0.8"/><rect x="4" y="4" width="2.5" height="6" rx="0.8"/><rect x="8" y="2" width="2.5" height="8" rx="0.8"/><rect x="12" y="0" width="2.5" height="10" rx="0.8"/></svg>
-                      <span style="font-size:0.68rem;">5G</span>
-                      <svg width="22" height="11" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="3" stroke="currentColor" stroke-width="1.3"/><rect x="3" y="3" width="13" height="6" rx="1.5" fill="currentColor"/><path d="M22 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                    </div>
-                  </div>
-
-                  <div class="wa-header">
-                    <div class="wa-contact">
-                      <img src="/assets/brand/logo-hadith-ai.png" alt="HadithAi.bot" class="wa-avatar" />
-                      <div>
-                        <div class="wa-name">HadithAi.bot</div>
-                        <div class="wa-status">متصل الآن • منظمة حديث</div>
-                      </div>
-                    </div>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.65" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  </div>
-
-                  <div class="wa-body">
-                    <div class="wa-panel active" id="wa-panel-light">
-                      <div class="wa-bubble user">
-                        ابعت لي سورة الكهف بصوت المنشاوي
-                        <div class="wa-meta">4:12 م ✓✓</div>
+                      <div class="ios-status-bar">
+                        <span id="ios-clock">4:14</span>
+                        <div class="dynamic-island" aria-hidden="true">
+                          <span class="dynamic-island-lens"></span>
+                        </div>
+                        <span>5G · 100%</span>
                       </div>
 
-                      <div class="wa-bubble bot">
-                        بإذن الله، جاري إرسال تلاوة <strong>سورة الكهف كاملة</strong> بصوت الشيخ <strong>محمد صديق المنشاوي</strong> — ربنا يجعلها نورًا ليومك وبركة في أسبوعك.
-                        <div class="wa-meta">4:12 م</div>
+                      <div class="wa-header">
+                        <div class="wa-contact">
+                          <img src="/assets/brand/logo-hadith-ai.png" alt="Hadith Ai.BOT" class="wa-avatar" />
+                          <div>
+                            <div class="wa-contact-name" dir="ltr">Hadith Ai.BOT ✓</div>
+                            <div class="wa-contact-sub">متصل الآن · منظمة حديث الإسلامية</div>
+                          </div>
+                        </div>
+                        <span style="font-size:0.75rem;opacity:0.65;">واتساب</span>
                       </div>
 
-                      <div class="wa-voice-card">
-                        <button type="button" class="wa-play-btn" id="minshawi-play-btn" aria-label="تشغيل تلاوة سورة الكهف بصوت المنشاوي">
-                          <svg id="minshawi-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-                          <svg id="minshawi-icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-                        </button>
-                        <div class="wa-wave-col">
-                          <div class="wa-wave-bars" id="minshawi-wave" title="اضغط للتقديم أو التأخير"></div>
-                          <div class="wa-voice-foot">
-                            <span id="minshawi-time">00:00 / 36:42</span>
-                            <button type="button" class="wa-speed-btn" id="minshawi-speed">1x</button>
+                      <div class="wa-chat-body">
+                        <!-- Light Mode Panel: Real Al-Minshawi Surah Al-Kahf Audio -->
+                        <div class="wa-panel is-visible" id="wa-panel-light">
+                          <span class="wa-date-pill">الجمعة</span>
+                          <div class="wa-bubble wa-bubble--out">
+                            أرسل لي سورة الكهف كاملة بصوت الشيخ المنشاوي
+                            <span class="wa-meta-time">4:13 م ✓✓</span>
+                          </div>
+                          <div class="wa-bubble wa-bubble--in">
+                            <strong>سورة الكهف كاملة (١١٠ آيات · مكية · ١٨/١١٤)</strong>
+                            <div style="opacity:0.78;margin-top:2px;">بصوت الشيخ محمد صديق المنشاوي — تلاوة خاشعة</div>
+
+                            <div class="wa-voice-card">
+                              <button type="button" class="wa-play-btn" id="minshawi-play-btn" aria-label="تشغيل تلاوة سورة الكهف بصوت الشيخ محمد صديق المنشاوي">
+                                <svg id="minshawi-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg>
+                                <svg id="minshawi-icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+                              </button>
+                              <div class="wa-voice-mid">
+                                <div class="wa-wave-bars" id="minshawi-wave" title="اضغط للتقديم أو التأخير"></div>
+                                <div class="wa-voice-foot">
+                                  <span id="minshawi-time" dir="ltr">00:00 / 36:42</span>
+                                  <button type="button" class="wa-speed-btn" id="minshawi-speed" dir="ltr">1x</button>
+                                </div>
+                              </div>
+                            </div>
+                            <span class="wa-meta-time">4:14 م</span>
+                          </div>
+                        </div>
+
+                        <!-- Dark Mode Panel: Morning Adhkar 8:00 AM Egypt Time -->
+                        <div class="wa-panel" id="wa-panel-dark">
+                          <span class="wa-date-pill">اليوم · 8:00 ص بتوقيت مصر</span>
+                          <div class="wa-bubble wa-bubble--in">
+                            <strong>أذكار الصباح المباركة</strong>
+                            <p style="margin:6px 0 0;">«أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ...»</p>
+                            <p style="margin:6px 0 0;opacity:0.86;"><strong>فائدة من السُّنة:</strong> المحافظة على أذكار الصباح حصنٌ للمسلم وطمأنينةٌ لقلبه طوال يومه.</p>
+                            <span class="wa-meta-time">8:00 ص</span>
+                          </div>
+                          <div class="wa-bubble wa-bubble--out">
+                            جزاكم الله خيراً، ذكّرني بسنن الجمعة أيضاً
+                            <span class="wa-meta-time">8:02 ص ✓✓</span>
                           </div>
                         </div>
                       </div>
 
-                      <div class="wa-bubble bot">
-                        <strong>تلاوة سورة كاملة — سُورَةُ الكَهْفِ</strong><br />
-                        • رقم السورة: 18 من 114 • مكية • 110 آية<br />
-                        • القارئ: الشيخ محمد صديق المنشاوي
-                        <div class="wa-surah-box">﴿ وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ ﴾</div>
-                        <span style="font-size:0.72rem;opacity:0.78;">منظمة حديث الإسلامية | سراجا منيرا</span>
-                        <div class="wa-meta">4:13 م</div>
-                      </div>
-                    </div>
-
-                    <div class="wa-panel" id="wa-panel-dark">
-                      <div class="wa-bubble user">
-                        شوف عايزك تفكرني كل يوم الساعة 8 بتوقيت مصر الصبح بأذكار الصباح تمام؟
-                        <div class="wa-meta">12:16 ص ✓✓</div>
-                      </div>
-
-                      <div class="wa-bubble bot">
-                        تمام يا صديقي، اتفقنا 🤍<br /><br />
-                        • <strong>التذكير:</strong> أذكار الصباح<br />
-                        • <strong>الموعد:</strong> كل يوم الساعة 8:00 صباحًا بتوقيت مصر<br />
-                        • <strong>التكرار:</strong> يومي<br /><br />
-                        وأول تذكير هيوصلك بكرة الصبح بإذن الله، هيكون معاه تذكرة لطيفة تفتكرك بفضل المداومة عليها.<br /><br />
-                        <span style="opacity:0.84;">من باب الفائدة: أذكار الصباح تُقال بعد صلاة الفجر إلى طلوع الشمس، ومن فاته وقتها يقولها بعد ذلك بنية القضاء.</span>
-                        <div class="wa-meta">12:16 ص</div>
+                      <div class="wa-input-bar">
+                        <div class="wa-input-pill">اكتب رسالتك إلى Hadith Ai.BOT…</div>
                       </div>
                     </div>
                   </div>
-
-                  <div class="wa-input-bar">
-                    <div class="wa-input-pill">اكتب رسالة إلى HadithAi.bot...</div>
-                  </div>
-                  <div class="ios-home-indicator" aria-hidden="true"></div>
                 </div>
               </div>
+              <div class="iphone-ground-shadow" aria-hidden="true"></div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ACT 3: SURREAL RIFT PORTAL + "مُنير" SANCTUARY -->
-    <section class="muneer-section" id="muneer-sanctuary">
-      <div class="muneer-rift-line" id="muneer-rift-line" aria-hidden="true"></div>
-      <div class="muneer-veil-left" id="muneer-veil-left" aria-hidden="true"></div>
-      <div class="muneer-veil-right" id="muneer-veil-right" aria-hidden="true"></div>
-      <div class="muneer-mist a" id="muneer-mist-a" aria-hidden="true"></div>
-      <div class="muneer-mist b" id="muneer-mist-b" aria-hidden="true"></div>
-      <div class="muneer-halo-orb" id="muneer-halo-orb" aria-hidden="true"></div>
-      <div class="muneer-watermark" id="muneer-watermark" aria-hidden="true">مُنير</div>
-
-      <div class="container">
-        <div class="muneer-stage" id="muneer-shake-stage">
-          <div class="kufi-tag">
-            <span class="kufi-dot" aria-hidden="true"></span>
-            <span>02 • عتبة النور • دليلك التعريفي الذكي</span>
-          </div>
-
-          <div class="muneer-heading-wrap">
-            <h2 class="muneer-title-base">كلُّ سؤالٍ يبدأُ بنور.</h2>
-            <div class="muneer-title-glow" id="muneer-title-glow" aria-hidden="true">كلُّ سؤالٍ يبدأُ بنور.</div>
-          </div>
-
-          <p class="muneer-subtitle">تحدّث مع «مُنير» ليشرح لك كل ما يخص Hadith Ai.BOT قبل أن تراسله على واتساب.</p>
-
-          <div class="muneer-chamber" id="muneer-chamber">
-            <div class="muneer-chamber-head">
-              <div class="muneer-identity">
-                <div class="muneer-orb">
-                  <img src="/assets/brand/logo-hadith-ai.png" alt="مُنير" />
-                </div>
-                <div>
-                  <div class="muneer-id-name">مُنير</div>
-                  <div class="muneer-id-role">مرشد الصفحة التعريفية • متصل عبر Groq</div>
-                </div>
-              </div>
-              <button type="button" class="muneer-replay-btn" id="muneer-replay-btn">
-                <span>إعادة العبور ✨</span>
-              </button>
-            </div>
-
-            <div class="muneer-messages-stage" id="muneer-messages-stage" aria-live="polite">
-              <div class="muneer-msg is-bot">
-                أهلاً بك في رحاب <strong>Hadith Ai.BOT</strong> 🤍 أنا <strong>مُنير</strong>، دليلك هنا للتعريف بالبوت ومزاياه وطريقة التواصل معه على واتساب. اسألني ما شئت بإيجاز!
-              </div>
-            </div>
-
-            <div class="muneer-chips" id="muneer-chips">
-              <button type="button" class="muneer-chip" data-prompt="ما هو Hadith Ai.BOT ومن أسّسه؟">ما هو Hadith Ai.BOT؟</button>
-              <button type="button" class="muneer-chip" data-prompt="كيف أبدأ المحادثة مع البوت على واتساب؟">كيف أراسله على واتساب؟</button>
-              <button type="button" class="muneer-chip" data-prompt="ما هي أبرز مزايا التلاوات والأذكار اليومية؟">مزايا التلاوات والأذكار</button>
-            </div>
-
-            <form class="muneer-form" id="muneer-form">
-              <input type="text" class="muneer-input" id="muneer-input" placeholder="اسأل مُنير عن البوت، التلاوات، أو أذكار الصباح..." autocomplete="off" maxlength="320" required />
-              <button type="submit" class="muneer-send-btn" id="muneer-send-btn">إرسال</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT 4: SURREAL FLOATING MONOLITH GALLERY (ZERO-JITTER PARALLAX) -->
-    <section class="section-pad" id="features">
-      <div class="container">
-        <div class="section-head cinema-exit">
-          <div class="kufi-tag">03 • منظومة الإمكانات</div>
-          <h2><span class="ink-dim">تفاصيلٌ هندسية دقيقة</span><br />لخدمة <span class="accent-word">يوميّاتك</span> الإيمانية</h2>
-          <p>ست قدرات متكاملة تنساب أمامك بسلاسة لتجعل تجربتك مع Hadith Ai.BOT هادئة وموثوقة على مدار الساعة.</p>
-        </div>
-
-        <div class="gallery-columns" id="features-gallery">
-          <div class="gallery-col" id="gallery-col-right">
-            <article class="monolith-card">
-              <div>
-                <div class="card-top-bar">
-                  <div class="card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                  </div>
-                  <span class="card-index">٠١</span>
-                </div>
-                <div class="card-body">
-                  <h3>تذكيرات الأذكار الذكية</h3>
-                  <p>اضبط موعد أذكار الصباح والمساء ويوم الجمعة بتوقيت بلدك، لتصلك الرسائل منسّقةً مع فوائد نبوية لطيفة.</p>
-                </div>
-              </div>
-              <a href="https://wa.me/966570682492?text=%D9%81%D9%83%D8%B1%D9%86%D9%8A%20%D9%83%D9%84%20%D9%8A%D9%88%D9%85%20%D8%A8%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD" target="_blank" rel="noopener noreferrer" class="card-link">جرّب في واتساب ←</a>
+          <!-- Left Side Notes -->
+          <div class="showcase-side-col">
+            <article class="showcase-note-card">
+              <span class="showcase-note-tag">يومياً · 8:00 صباحاً بتوقيت مصر</span>
+              <h3>أذكار الصباح وفائدة السُّنة</h3>
+              <p>استهلَّ صباحكَ بأذكار الصباح المأثورة في تمام الثامنة صباحاً بتوقيت مصر، مصحوبةً بفائدةٍ مختصرةٍ من السُّنة النبوية تُنير يومكَ.</p>
             </article>
-
-            <article class="monolith-card">
-              <div>
-                <div class="card-top-bar">
-                  <div class="card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>
-                  </div>
-                  <span class="card-index">٠٣</span>
-                </div>
-                <div class="card-body">
-                  <h3>مساعد إسلامي يومي</h3>
-                  <p>يعمل بمحرك Hadith Ai-1.5 Flash Pro لإجابة استفساراتك اليومية بوضوح ولطف، مع التنبيه بأنه لا يُغني عن المفتي المتخصص.</p>
-                </div>
-              </div>
-              <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D9%8A%D9%88%D9%85%D9%8A" target="_blank" rel="noopener noreferrer" class="card-link">ابدأ سؤالاً ←</a>
-            </article>
-
-            <article class="monolith-card">
-              <div>
-                <div class="card-top-bar">
-                  <div class="card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                  </div>
-                  <span class="card-index">٠٥</span>
-                </div>
-                <div class="card-body">
-                  <h3>مجموعات العائلة والأصدقاء</h3>
-                  <p>يدعم العمل داخل مجموعات واتساب بموافقة المشرفين لنشر التذكيرات الإيمانية وتلاوات الجمعة بأسلوب راقٍ.</p>
-                </div>
-              </div>
-              <a href="https://wa.me/966570682492?text=%D9%83%D9%8A%D9%81%20%D8%A3%D8%B6%D9%8A%D9%81%20%D8%A7%D9%84%D8%A8%D9%88%D8%AA%20%D9%84%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%D8%9F" target="_blank" rel="noopener noreferrer" class="card-link">تواصل للمجموعات ←</a>
-            </article>
-          </div>
-
-          <div class="gallery-col gallery-col-offset" id="gallery-col-left">
-            <article class="monolith-card">
-              <div>
-                <div class="card-top-bar">
-                  <div class="card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                  </div>
-                  <span class="card-index">٠٢</span>
-                </div>
-                <div class="card-body">
-                  <h3>تلاوات قرآنية كاملة</h3>
-                  <p>استلم أي سورة كرسالة صوتية أصلية داخل واتساب بصوت الشيخ محمد صديق المنشاوي أو الشيخ رعد الكردي.</p>
-                </div>
-              </div>
-              <a href="https://wa.me/966570682492?text=%D8%A7%D8%A8%D8%B9%D8%AA%20%D9%84%D9%8A%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A" target="_blank" rel="noopener noreferrer" class="card-link">اطلب تلاوة الآن ←</a>
-            </article>
-
-            <article class="monolith-card">
-              <div>
-                <div class="card-top-bar">
-                  <div class="card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  </div>
-                  <span class="card-index">٠٤</span>
-                </div>
-                <div class="card-body">
-                  <h3>حماية أخلاقية عبر Groq Guard</h3>
-                  <p>طبقة فحص مسبقة تمنع الإساءات الصريحة وتتعامل باحترام وهدوء مع الأسئلة الفقهية والنفسية الحساسة.</p>
-                </div>
-              </div>
-              <a href="#guard" class="card-link">استكشف درع الحماية ←</a>
-            </article>
-
-            <article class="monolith-card">
-              <div>
-                <div class="card-top-bar">
-                  <div class="card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                  </div>
-                  <span class="card-index">٠٦</span>
-                </div>
-                <div class="card-body">
-                  <h3>تكامل مع منصة سراجا منيرا</h3>
-                  <p>جسر مباشر يربط تجربتك في واتساب بالمحتوى القرآني والمعرفي لمنصة سراجا منيرا في منظومة واحدة مترابطة.</p>
-                </div>
-              </div>
-              <a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer" class="card-link">زيارة سراجا منيرا ←</a>
+            <article class="showcase-note-card">
+              <span class="showcase-note-tag">الشيخ المنشاوي · الشيخ رعد الكردي</span>
+              <h3>تجربة استماع نقية ومباشرة</h3>
+              <p>اضغط زر التشغيل داخل الهاتف الآن للاستماع الفعلي إلى تلاوة سورة الكهف مع التحكم في سرعة التشغيل والتقديم.</p>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 5: GUARD PRISM SHOWCASE -->
-    <section class="section-pad" id="guard">
+    <!-- ====================================================================
+         STATION 4 — عتبة النور — مجلس مُنير (#muneer-sanctuary)
+         ==================================================================== -->
+    <section id="muneer-sanctuary" class="muneer-sanctuary" dir="rtl" aria-labelledby="muneer-verse">
+      <div class="muneer-watermark" aria-hidden="true">مُنير</div>
+
+      <div class="muneer-portal-stage" aria-hidden="true">
+        <div class="muneer-veil muneer-veil--right"></div>
+        <div class="muneer-veil muneer-veil--left"></div>
+        <div class="muneer-mist muneer-mist--emerald"></div>
+        <div class="muneer-mist muneer-mist--amber"></div>
+        <div class="muneer-horizon-rift"></div>
+      </div>
+
+      <div class="muneer-tremor-stage">
+        <header class="muneer-header">
+          <div class="station-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>المقام الرابع · عتبة النور — مجلس مُنير</span>
+          </div>
+          <h2 id="muneer-verse" class="muneer-verse">كلُّ سؤالٍ يبدأُ بنور.</h2>
+          <p class="muneer-subtitle">
+            رفيقُكَ الإسلاميُّ اليوميُّ للإجابة السريعة عن تساؤلاتكَ العامة في الأذكار والآداب والعبادات اليومية، بأسلوبٍ هادئٍ ومنضبط عبر نموذج <span dir="ltr">Hadith Ai-1.5 Flash Pro</span>.
+          </p>
+        </header>
+
+        <div class="muneer-chamber" id="muneer-chamber" data-state="idle">
+          <div class="muneer-chamber-head">
+            <div class="muneer-identity">
+              <span class="muneer-aura" aria-hidden="true"></span>
+              <div class="muneer-identity-text">
+                <strong>مُنير — مجلس البيان</strong>
+                <span class="muneer-status-label" id="muneer-status-label">حاضرٌ للبيان</span>
+              </div>
+            </div>
+            <div class="muneer-head-actions">
+              <span class="muneer-badge">مجلسٌ حيّ</span>
+              <button type="button" class="muneer-replay-btn" id="muneer-replay-btn">إعادة العتبة</button>
+            </div>
+          </div>
+
+          <div class="muneer-stage">
+            <div class="muneer-messages" id="muneer-messages-stage" aria-live="polite">
+              <article class="muneer-msg muneer-msg--bot">
+                <p>السلامُ عليكَ ورحمةُ الله؛ أهلًا بكَ في مجلس مُنير. اسأل عمّا يشغل يومكَ في الأذكار والآداب والعبادات اليومية، ورسائلُ المجلس تتلاشى برفقٍ في النور لتبقى المساحة صافية.</p>
+              </article>
+            </div>
+
+            <div class="muneer-dissolve-layer" aria-hidden="true">
+              <span class="muneer-dissolve-mist"></span>
+              <span class="muneer-spark"></span>
+              <span class="muneer-spark"></span>
+              <span class="muneer-spark"></span>
+              <span class="muneer-spark"></span>
+              <span class="muneer-spark"></span>
+              <span class="muneer-spark"></span>
+            </div>
+          </div>
+
+          <div class="muneer-chips" role="group" aria-label="أسئلة مقترحة">
+            <button type="button" class="muneer-chip" data-prompt="ما فضل أذكار الصباح؟">ما فضل أذكار الصباح؟</button>
+            <button type="button" class="muneer-chip" data-prompt="ذكّرني بسنن يوم الجمعة وآدابه">ذكّرني بسنن يوم الجمعة</button>
+            <button type="button" class="muneer-chip" data-prompt="ما آداب الدعاء وأوقات الإجابة؟">آداب الدعاء وأوقات الإجابة</button>
+          </div>
+
+          <form class="muneer-pill-form" id="muneer-form" autocomplete="off">
+            <input
+              type="text"
+              class="muneer-pill-input"
+              id="muneer-input"
+              name="query"
+              placeholder="اكتب سؤالك لمُنير…"
+              aria-label="اكتب سؤالك لمُنير"
+              maxlength="240"
+            />
+            <button type="submit" class="muneer-pill-send" id="muneer-send-btn" aria-label="إرسال السؤال">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 12L4 4l3.2 8L4 20l16-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <p class="scholarly-disclaimer">
+          <strong>تنبيهٌ مهم:</strong> يقدّم <span dir="ltr">Hadith Ai.BOT</span> إرشاداً إسلامياً يومياً ومعلوماتٍ عامةً مُعينة، وليس بديلاً عن المفتين المعتمدين وأهل العلم المتخصصين في النوازل والفتاوى الشرعية الخاصة.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STATION 5 — مقام الإتقان (ZERO-JITTER MONOLITH GALLERY ٠١–٠٦)
+         ==================================================================== -->
+    <section id="features" class="station-section" aria-labelledby="features-heading">
       <div class="container">
+        <header class="station-header scroll-exit-veil" data-top-exit="section">
+          <div class="station-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>المقام الخامس · مقام الإتقان</span>
+          </div>
+          <h2 id="features-heading" class="station-title">
+            ست ركائز مصممة لتكون <span class="station-title-accent">رفيقك الإسلامي اليومي</span>
+          </h2>
+          <p class="station-lead">
+            صُمّم البوت ليعمل بسلاسةٍ تامة داخل بيئة واتساب التي تستخدمها كل يوم، سواءٌ في محادثتكَ الخاصة أو داخل مجموعاتكَ المباركة.
+          </p>
+        </header>
+
+        <div class="monolith-gallery">
+          <!-- Column 1 (٠١، ٠٣، ٠٥) -->
+          <div class="monolith-col monolith-col--lead">
+            <article class="monolith-card">
+              <div class="monolith-card__backlight" aria-hidden="true"></div>
+              <div class="monolith-card__sheen" aria-hidden="true"></div>
+              <span class="monolith-card__watermark" aria-hidden="true">٠١</span>
+              <div class="monolith-card__top">
+                <div class="monolith-card__index-wrap">
+                  <span class="monolith-card__index">٠١</span>
+                  <span class="monolith-card__tag">القرآن الكريم صوتاً</span>
+                </div>
+                <svg class="monolith-card__ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <rect x="8" y="8" width="20" height="20" stroke="currentColor" stroke-width="0.9" />
+                  <rect x="8" y="8" width="20" height="20" transform="rotate(45 18 18)" stroke="currentColor" stroke-width="0.9" />
+                  <circle cx="18" cy="18" r="2.2" stroke="currentColor" stroke-width="0.9" />
+                </svg>
+              </div>
+              <div class="monolith-card__body">
+                <h3 class="monolith-card__title">تلاوات قرآنية صوتية كاملة</h3>
+                <p class="monolith-card__desc">استقبل تلاواتٍ خاشعةً كاملةً كرسائل صوتية داخل واتساب، ومنها سورة الكهف كاملةً بصوت الشيخ محمد صديق المنشاوي والشيخ رعد الكردي.</p>
+              </div>
+              <footer class="monolith-card__footer">
+                <span class="monolith-card__spec">رسائل صوتية نقية داخل واتساب</span>
+                <span class="monolith-card__badge">تلاوة كاملة</span>
+              </footer>
+            </article>
+
+            <article class="monolith-card">
+              <div class="monolith-card__backlight" aria-hidden="true"></div>
+              <div class="monolith-card__sheen" aria-hidden="true"></div>
+              <span class="monolith-card__watermark" aria-hidden="true">٠٣</span>
+              <div class="monolith-card__top">
+                <div class="monolith-card__index-wrap">
+                  <span class="monolith-card__index">٠٣</span>
+                  <span class="monolith-card__tag">الذكاء المنضبط</span>
+                </div>
+                <svg class="monolith-card__ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M9 30V17C9 11.5 13.5 7.5 18 5C22.5 7.5 27 11.5 27 17V30" stroke="currentColor" stroke-width="0.9" />
+                  <path d="M13.5 30V18.5C13.5 14.8 15.8 12.2 18 10.5C20.2 12.2 22.5 14.8 22.5 18.5V30" stroke="currentColor" stroke-width="0.75" opacity="0.65" />
+                  <line x1="6" y1="30" x2="30" y2="30" stroke="currentColor" stroke-width="0.9" />
+                </svg>
+              </div>
+              <div class="monolith-card__body">
+                <h3 class="monolith-card__title">مُعين يومي بنموذج Hadith Ai-1.5 Flash Pro</h3>
+                <p class="monolith-card__desc">إجابات سريعة وهادئة عن الأذكار والآداب والعبادات اليومية، مع التأكيد الواضح أنه مُعينٌ يوميٌّ وليس بديلاً عن المفتين المعتمدين.</p>
+              </div>
+              <footer class="monolith-card__footer">
+                <span class="monolith-card__spec">بيانٌ هادئ وإرشادٌ منضبط</span>
+                <span class="monolith-card__badge">ذكاء موثوق</span>
+              </footer>
+            </article>
+
+            <article class="monolith-card">
+              <div class="monolith-card__backlight" aria-hidden="true"></div>
+              <div class="monolith-card__sheen" aria-hidden="true"></div>
+              <span class="monolith-card__watermark" aria-hidden="true">٠٥</span>
+              <div class="monolith-card__top">
+                <div class="monolith-card__index-wrap">
+                  <span class="monolith-card__index">٠٥</span>
+                  <span class="monolith-card__tag">الصحبة والمجموعات</span>
+                </div>
+                <svg class="monolith-card__ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <polygon points="18,4 32,18 18,32 4,18" stroke="currentColor" stroke-width="0.9" />
+                  <polygon points="18,10 26,18 18,26 10,18" stroke="currentColor" stroke-width="0.75" opacity="0.65" />
+                  <circle cx="18" cy="18" r="1.8" fill="currentColor" />
+                </svg>
+              </div>
+              <div class="monolith-card__body">
+                <h3 class="monolith-card__title">دعم المجموعات بموافقة المشرف</h3>
+                <p class="monolith-card__desc">استفد من البوت داخل مجموعات العائلة والصحبة وطلبة العلم، مع اشتراط موافقة مشرف المجموعة لضمان التنظيم والانضباط الكامل.</p>
+              </div>
+              <footer class="monolith-card__footer">
+                <span class="monolith-card__spec">انضباطٌ وخصوصية للمجموعات</span>
+                <span class="monolith-card__badge">دعم المجموعات</span>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Column 2 (٠٢، ٠٤، ٠٦ — Offset Parallax) -->
+          <div class="monolith-col monolith-col--offset">
+            <article class="monolith-card">
+              <div class="monolith-card__backlight" aria-hidden="true"></div>
+              <div class="monolith-card__sheen" aria-hidden="true"></div>
+              <span class="monolith-card__watermark" aria-hidden="true">٠٢</span>
+              <div class="monolith-card__top">
+                <div class="monolith-card__index-wrap">
+                  <span class="monolith-card__index">٠٢</span>
+                  <span class="monolith-card__tag">موعد الفجر والصباح</span>
+                </div>
+                <svg class="monolith-card__ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.9" />
+                  <circle cx="18" cy="18" r="5.5" stroke="currentColor" stroke-width="0.75" opacity="0.7" />
+                </svg>
+              </div>
+              <div class="monolith-card__body">
+                <h3 class="monolith-card__title">أذكار الصباح وفائدة السُّنة</h3>
+                <p class="monolith-card__desc">تذكير يومي منتظم بأذكار الصباح المأثورة في تمام الثامنة صباحاً بتوقيت مصر، مصحوباً بفائدةٍ مختصرةٍ من السُّنة النبوية.</p>
+              </div>
+              <footer class="monolith-card__footer">
+                <span class="monolith-card__spec">8:00 صباحاً بتوقيت مصر</span>
+                <span class="monolith-card__badge">وردٌ يومي</span>
+              </footer>
+            </article>
+
+            <article class="monolith-card">
+              <div class="monolith-card__backlight" aria-hidden="true"></div>
+              <div class="monolith-card__sheen" aria-hidden="true"></div>
+              <span class="monolith-card__watermark" aria-hidden="true">٠٤</span>
+              <div class="monolith-card__top">
+                <div class="monolith-card__index-wrap">
+                  <span class="monolith-card__index">٠٤</span>
+                  <span class="monolith-card__tag">نفحات الجمعة</span>
+                </div>
+                <svg class="monolith-card__ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M18 5L22 14L31 18L22 22L18 31L14 22L5 18L14 14Z" stroke="currentColor" stroke-width="0.9" />
+                </svg>
+              </div>
+              <div class="monolith-card__body">
+                <h3 class="monolith-card__title">تذكير يوم الجمعة المبارك</h3>
+                <p class="monolith-card__desc">حضورٌ أسبوعيٌّ لطيفٌ يذكّركَ بفضل يوم الجمعة، والإكثار من الصلاة على النبي ﷺ، واغتنام قراءة سورة الكهف.</p>
+              </div>
+              <footer class="monolith-card__footer">
+                <span class="monolith-card__spec">كل جمعة بانتظام وهدوء</span>
+                <span class="monolith-card__badge">سُنة أسبوعية</span>
+              </footer>
+            </article>
+
+            <article class="monolith-card">
+              <div class="monolith-card__backlight" aria-hidden="true"></div>
+              <div class="monolith-card__sheen" aria-hidden="true"></div>
+              <span class="monolith-card__watermark" aria-hidden="true">٠٦</span>
+              <div class="monolith-card__top">
+                <div class="monolith-card__index-wrap">
+                  <span class="monolith-card__index">٠٦</span>
+                  <span class="monolith-card__tag">بساطةٌ بلا تشتّت</span>
+                </div>
+                <svg class="monolith-card__ornament" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="22" height="22" rx="6" stroke="currentColor" stroke-width="0.9" />
+                  <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="0.9" />
+                </svg>
+              </div>
+              <div class="monolith-card__body">
+                <h3 class="monolith-card__title">تجربة خفيفة داخل واتساب</h3>
+                <p class="monolith-card__desc">لا حاجة لتحميل تطبيقات جديدة أو إنشاء حسابات معقّدة؛ تواصل مباشر مع الرقم الرسمي <span dir="ltr">+966 57 068 2492</span> في ثوانٍ.</p>
+              </div>
+              <footer class="monolith-card__footer">
+                <span class="monolith-card__spec">تواصل فوري داخل واتساب</span>
+                <span class="monolith-card__badge">وصول مباشر</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STATION 6 — درع الحماية والمنظومة (GROQ GUARD + ECOSYSTEM)
+         ==================================================================== -->
+    <section id="ecosystem" class="station-section" aria-labelledby="ecosystem-title">
+      <div class="container">
+        <header class="station-header scroll-exit-veil" data-top-exit="section">
+          <div class="station-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>المقام السادس · درع الحماية والمنظومة</span>
+          </div>
+          <h2 id="ecosystem-title" class="station-title">
+            أمانٌ أخلاقيٌّ <span class="station-title-accent">وتكاملٌ معرفي</span>
+          </h2>
+          <p class="station-lead">
+            لأن الكلمة الشرعية أمانة، بُنيت المنظومة على طبقة حمايةٍ أخلاقيةٍ مسبقة وتكاملٍ مباشرٍ مع مشاريعنا الإسلامية.
+          </p>
+        </header>
+
         <div class="guard-showcase">
-          <div class="guard-visual-frame">
+          <div>
+            <span class="showcase-note-tag">حوكمة استباقية · Groq Guard</span>
+            <h3 class="station-title" style="font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:0.85rem;">
+              فحصٌ أخلاقيٌّ استباقي قبل كل إجابة
+            </h3>
+            <p class="station-lead">
+              تمرُّ التفاعلات عبر طبقة حمايةٍ ومراجعةٍ أخلاقيةٍ مسبقة باستخدام <span dir="ltr">Groq Guard</span>؛ لضمان سلامة الحوار، وصونِ الذوق العام، والالتزام بالضوابط الشرعية والأخلاقية.
+            </p>
+            <ul class="guard-list">
+              <li><span class="guard-check">✓</span><span>مراجعة أخلاقية فورية للرسائل قبل المعالجة لضمان نقاء الحوار.</span></li>
+              <li><span class="guard-check">✓</span><span>التزامٌ كامل بالضوابط الشرعية وتنبيهٌ صريح بالرجوع للمفتين المعتمدين في النوازل.</span></li>
+              <li><span class="guard-check">✓</span><span>بنية سحابية مستقرة صُممت بعناية من فريق UNIRAL لمنظمة حديث الإسلامية.</span></li>
+            </ul>
+          </div>
+          <div class="guard-prism-media">
             <img src="/assets/artwork/guard-prism.webp" alt="درع الحماية الأخلاقية Groq Guard" loading="lazy" />
           </div>
-          <div class="guard-copy">
-            <div class="kufi-tag">04 • Groq Guard • حماية أخلاقية ذكية</div>
-            <h2><span class="ink-dim">أمانٌ مسبق</span> <span class="accent-word">قبل كل كلمة</span></h2>
-            <p>
-              كل رسالة تمر عبر منشور بلوري رقمي يفحص النوايا بذكاء: يصدّ الإساءات الصريحة فورًا، بينما يتعامل باحترام ولطف مع الأسئلة الفقهية والنفسية الحساسة دون تسرّع.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;">
-              <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                <span>جرّب المحادثة الآمنة</span>
-              </a>
-              <a href="#muneer-sanctuary" class="btn-glass">
-                <span>اسأل مُنير عن الحماية</span>
-              </a>
+        </div>
+
+        <div class="eco-grid">
+          <article class="eco-card">
+            <div class="eco-logo-row">
+              <img src="/assets/brand/logo-hadith-ai.png" alt="منصة سراجا منيرا" />
+              <h3>سراجا منيرا</h3>
             </div>
-          </div>
+            <p>يتكامل <span dir="ltr">Hadith Ai.BOT</span> مع منصة <strong>سراجا منيرا</strong> لتوسيع رحلتكَ الإيمانية والمعرفية عبر الويب بكل يسرٍ وتناغم.</p>
+            <a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer" class="eco-link">زيارة سراجا منيرا ←</a>
+          </article>
+
+          <article class="eco-card">
+            <div class="eco-logo-row">
+              <img src="/assets/brand/logo-hadith-org.png" alt="منظمة حديث الإسلامية" />
+              <h3>منظمة حديث الإسلامية</h3>
+            </div>
+            <p>أحد مشاريع <strong>منظمة حديث الإسلامية</strong> التي أسّسها <strong>طارق صلاح الفارس</strong> لخدمة المحتوى الإسلامي الرقمي بأعلى معايير الإتقان.</p>
+            <span class="eco-link" style="opacity:0.75;">تأسيس: طارق صلاح الفارس</span>
+          </article>
+
+          <article class="eco-card">
+            <div class="eco-logo-row">
+              <img src="/assets/brand/logo-uniral.png" alt="UNIRAL" />
+              <h3 dir="ltr">UNIRAL</h3>
+            </div>
+            <p>طُوّر البوت وهُندست واجهته ومنظومته السحابية بواسطة <strong>UNIRAL</strong> لتقديم تجربة إسلامية رقمية عصرية وموثوقة.</p>
+            <span class="eco-link" style="opacity:0.75;">التطوير والهندسة الرقمية</span>
+          </article>
+        </div>
+
+        <div class="social-strip" aria-label="قنوات منظمة حديث الإسلامية">
+          <a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer" class="social-pill">سراجا منيرا</a>
+          <a href="https://www.youtube.com/@hadith_1" target="_blank" rel="noopener noreferrer" class="social-pill">يوتيوب</a>
+          <a href="https://www.instagram.com/islamic_hadith4" target="_blank" rel="noopener noreferrer" class="social-pill">إنستغرام</a>
+          <a href="https://x.com/islamic4_hadith" target="_blank" rel="noopener noreferrer" class="social-pill">منصة X</a>
+          <a href="https://open.spotify.com/search/Hadith4" target="_blank" rel="noopener noreferrer" class="social-pill">سبوتيفاي</a>
         </div>
       </div>
     </section>
 
-    <!-- ACT 6: ECOSYSTEM & FOUNDER -->
-    <section class="section-pad" id="story">
-      <div class="container">
-        <div class="section-head cinema-exit">
-          <div class="kufi-tag">05 • المنظومة والمؤسس</div>
-          <h2><span class="ink-dim">رؤيةٌ تقنية</span> <span class="accent-word">بأثرٍ مستدام</span></h2>
-          <p>مشروعٌ إسلامي رقمي من تأسيس <strong>طارق صلاح الفارس</strong>، يجمع بين الإشراف المعرفي لمنظمة حديث الإسلامية والهندسة التقنية لمبادرة UNIRAL.</p>
-        </div>
-
-        <div class="ecosystem-grid">
-          <div class="eco-card">
-            <div class="eco-logo-box"><img src="/assets/brand/logo-hadith-org.png" alt="منظمة حديث الإسلامية" /></div>
-            <h3>منظمة حديث الإسلامية</h3>
-            <p>الجهة الحاضنة والمُشرفة على الرسالة العلمية والدعوية للبوت، ومؤسِّسة بودكاست Hadith4 ومنصة سراجا منيرا.</p>
-          </div>
-          <div class="eco-card">
-            <div class="eco-logo-box"><img src="/assets/brand/logo-uniral.png" alt="UNIRAL" /></div>
-            <h3>تطوير UNIRAL</h3>
-            <p>الذراع التقني المسؤول عن هندسة البنية الخلفية، سرعة الاستجابة، وطبقات الحماية الأخلاقية عالية الدقة.</p>
-          </div>
-          <div class="eco-card">
-            <div class="eco-logo-box"><img src="/assets/brand/logo-hadith-ai.png" alt="Hadith Ai.BOT" /></div>
-            <h3>طارق صلاح الفارس</h3>
-            <p>مؤسس منظمة حديث الإسلامية ومطلق رؤية Hadith Ai.BOT لتسخير الذكاء الاصطناعي في خدمة الذِّكر والقرآن.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT 7: DIRECT WHATSAPP CONNECT & QR -->
-    <section class="section-pad" id="connect">
+    <!-- ====================================================================
+         STATION 7 — باب الوصل (DIRECT WHATSAPP + QR + FAQ)
+         ==================================================================== -->
+    <section id="connect" class="station-section" aria-labelledby="connect-title">
       <div class="container">
         <div class="connect-panel">
           <div>
-            <div class="kufi-tag">06 • تواصل مباشر على واتساب</div>
-            <h2>رسالةٌ واحدة تفصلك عن <span class="accent-word">رفيقك الذكي</span></h2>
-            <p>احفظ الرقم الرسمي أو امسح رمز الاستجابة السريعة وابدأ فورًا بطلب أذكار الصباح أو تلاوة سورة الكهف.</p>
+            <div class="station-kicker" style="margin-bottom:1rem;">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>المقام السابع · باب الوصل</span>
+            </div>
+            <h2 id="connect-title" class="station-title" style="margin-bottom:0.9rem;">
+              اجعل الذِّكرَ والقرآنَ <span class="station-title-accent">أقربَ إليكَ كلّ يوم</span>
+            </h2>
+            <p class="station-lead">
+              ابدأ محادثتكَ الآن مع <span dir="ltr">Hadith Ai.BOT</span> على واتساب، واستقبل أذكار الصباح، وتذكير الجمعة، وتلاوات القرآن الصوتية في مكانٍ واحد.
+            </p>
             <div class="connect-actions">
-              <a href="https://wa.me/966570682492?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20Hadith%20Ai.BOT" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                <span>افتح محادثة واتساب</span>
+              <a href="https://wa.me/966570682492" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <span>تواصل عبر واتساب الآن</span>
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
               </a>
-              <button type="button" class="btn-glass" id="copy-phone-btn">
-                <span style="direction:ltr;font-family:var(--font-mono);">+966 57 068 2492</span>
-                <span>• نسخ الرقم</span>
+              <button type="button" id="copy-phone-btn" class="btn-glass">
+                <span>نسخ الرقم: <span dir="ltr">+966 57 068 2492</span></span>
               </button>
+              <a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer" class="btn-glass">
+                <span>استكشف منصة سراجا منيرا</span>
+              </a>
             </div>
           </div>
 
           <div class="qr-card">
-            <div id="qr-container" aria-label="رمز QR للتواصل مع البوت"></div>
-            <span>+966 57 068 2492</span>
+            <div id="qr-container" aria-label="رمز الاستجابة السريعة للتواصل عبر واتساب"></div>
+            <span class="qr-caption">امسح الرمز لفتح المحادثة مباشرةً</span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ACT 8: FAQ -->
-    <section class="section-pad" id="faq">
-      <div class="container">
-        <div class="section-head cinema-exit">
-          <div class="kufi-tag">07 • أسئلة شائعة</div>
-          <h2>إجاباتٌ واضحة <span class="ink-dim">بإيجاز</span></h2>
-        </div>
-
-        <div class="faq-list">
-          <div class="faq-item">
-            <button type="button" class="faq-trigger">
-              <span>هل أحتاج لتثبيت تطبيق إضافي لاستخدام Hadith Ai.BOT؟</span>
+        <div class="faq-list" aria-label="الأسئلة الشائعة">
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>كيف أبدأ استخدام Hadith Ai.BOT على واتساب؟</span>
               <span class="faq-plus">+</span>
             </button>
-            <div class="faq-body"><div class="faq-body-inner">لا إطلاقًا؛ يعمل البوت مباشرةً داخل تطبيق واتساب العادي عبر مراسلة الرقم الرسمي +966 57 068 2492.</div></div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger">
-              <span>هل يغني البوت عن سؤال العلماء والمفتين في الفتاوى الخاصة؟</span>
+            <div class="faq-answer">اضغط على زر «تواصل عبر واتساب الآن» أو امسح رمز QR لفتح المحادثة المباشرة مع الرقم الرسمي <span dir="ltr">+966 57 068 2492</span>، ثم أرسل سؤالك أو اطلب التلاوة التي ترغب بها فوراً.</div>
+          </article>
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>متى تصل أذكار الصباح وتذكير يوم الجمعة؟</span>
               <span class="faq-plus">+</span>
             </button>
-            <div class="faq-body"><div class="faq-body-inner">لا، Hadith Ai.BOT مساعد إسلامي يومي للتذكير والتلاوات والمعلومات العامة، ولا يُعد بديلًا عن أهل العلم والمفتين المتخصصين في الفتاوى الشرعية الدقيقة.</div></div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger">
-              <span>كيف أطلب تلاوة سورة كاملة أو أضبط تذكيرًا يوميًا؟</span>
+            <div class="faq-answer">تصلك أذكار الصباح يومياً في تمام الساعة 8:00 صباحاً بتوقيت مصر مصحوبةً بفائدةٍ مختصرة من السُّنة النبوية، كما يصلك تذكير أسبوعي لطيف بفضل يوم الجمعة وسورة الكهف.</div>
+          </article>
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>هل يغني البوت عن سؤال العلماء والمفتين؟</span>
               <span class="faq-plus">+</span>
             </button>
-            <div class="faq-body"><div class="faq-body-inner">اكتب طلبك بطبيعتك العادية في المحادثة — مثل «ابعت لي سورة الكهف بصوت المنشاوي» أو «فكرني بأذكار الصباح الساعة 8 صباحًا بتوقيت مصر» — وسيتولى البوت الباقي تلقائيًا.</div></div>
-          </div>
+            <div class="faq-answer">لا؛ يقدّم البوت إرشاداً إسلامياً يومياً ومعلوماتٍ عامةً مُعينة عبر نموذج <span dir="ltr">Hadith Ai-1.5 Flash Pro</span>، وليس بديلاً عن المفتين المعتمدين وأهل العلم المتخصصين في النوازل والفتاوى الخاصة.</div>
+          </article>
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>هل يمكن الاستفادة من البوت داخل مجموعات واتساب؟</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">نعم، يدعم البوت المجموعات المباركة مثل مجموعات العائلة والصحبة وطلبة العلم، مع اشتراط موافقة مشرف المجموعة لضمان التنظيم والانضباط.</div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-socials">
-        <a href="https://wa.me/966570682492" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@hadith_1" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
-        </a>
-        <a href="https://www.instagram.com/islamic_hadith4" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-        <a href="https://x.com/islamic4_hadith" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="X">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="سراجا منيرا">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </a>
+    <div class="footer-watermark" aria-hidden="true">حديث</div>
+    <div class="container footer-inner">
+      <div class="footer-identity">
+        <span dir="ltr">Hadith Ai.BOT</span> — أحد مشاريع منظمة حديث الإسلامية (تأسيس طارق صلاح الفارس) · تطوير <span dir="ltr">UNIRAL</span>
       </div>
-
-      <div class="footer-links-row">
-        <a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer">منصة سراجا منيرا</a>
-        <a href="https://open.spotify.com/search/Hadith4" target="_blank" rel="noopener noreferrer">بودكاست Hadith4</a>
-        <a href="https://wa.me/966570682492" target="_blank" rel="noopener noreferrer">واتساب البوت الرسمي</a>
+      <div class="footer-links">
+        <a href="https://wa.me/966570682492" target="_blank" rel="noopener noreferrer">واتساب الرسمي (<span dir="ltr">+966 57 068 2492</span>)</a>
+        <a href="https://www.siraj-munira.com" target="_blank" rel="noopener noreferrer">سراجا منيرا</a>
+        <a href="#muneer-sanctuary">مجلس مُنير</a>
       </div>
-
-      <p class="footer-credit">© منظمة حديث الإسلامية • تطوير UNIRAL • تأسيس طارق صلاح الفارس</p>
-      <div class="footer-watermark" aria-hidden="true">حديث</div>
+      <p class="footer-note">
+        مُعينٌ إسلاميٌّ يوميٌّ يعمل بنموذج <span dir="ltr">Hadith Ai-1.5 Flash Pro</span> مع فحص <span dir="ltr">Groq Guard</span>، ولا يُغني عن الرجوع إلى أهل العلم والمفتين المعتمدين.
+      </p>
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="/app.js"></script>
+  <!-- Lightweight CDN Libraries (GSAP + ScrollTrigger + QRCode) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="/app.js" defer></script>
 </body>
 </html>
