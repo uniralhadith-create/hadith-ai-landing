@@ -216,13 +216,13 @@
         { opacity: 1, y: 0 },
         {
           opacity: 0,
-          y: -26,
+          y: -22,
           ease: 'none',
           immediateRender: false,
           scrollTrigger: {
             trigger: wrapper,
-            start: 'top 18%',
-            end: 'top -8%',
+            start: 'bottom 22%',
+            end: 'bottom -2%',
             scrub: 0.45,
             invalidateOnRefresh: true,
           },
@@ -230,25 +230,21 @@
       );
     });
 
-    // C) Word-by-Word Scroll Illumination (#manifesto)
+    // C) Word-by-Word Scroll Illumination (#manifesto — Native CSS Sticky, Zero Pin-Spacing Shift)
     const manifestoSection = document.getElementById('manifesto');
     const manifestoText = document.querySelector('[data-word-reveal="manifesto"]');
     const progressFill = document.querySelector('.manifesto-progress-fill');
 
     if (manifestoSection && manifestoText) {
       const words = splitElementByArabicWords(manifestoText);
-      const scrollDistance = () =>
-        Math.max(window.innerHeight * (isMobile ? 1.05 : 1.45), words.length * (isMobile ? 18 : 24));
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: manifestoSection,
-          start: 'top top',
-          end: () => `+=${scrollDistance()}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.6,
-          anticipatePin: 1,
+          start: 'top 35%',
+          end: 'bottom 92%',
+          pin: false,
+          scrub: 0.55,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             if (progressFill) gsap.set(progressFill, { scaleX: self.progress });
@@ -341,25 +337,32 @@
       }
     }
 
-    // Gentle staggered reveal for monolith cards, guard, eco cards
+    // Gentle reveal for monolith cards, guard, eco cards (guaranteed visible)
     gsap.utils.toArray('.monolith-card, .guard-showcase, .eco-card, .connect-panel').forEach((card) => {
-      gsap.from(card, {
-        y: 28,
-        opacity: 0,
-        duration: 0.72,
-        ease: 'power2.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 88%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        card,
+        { y: 24, opacity: 0.01 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.68,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 92%',
+            once: true,
+          },
+        }
+      );
     });
 
+    const refreshAll = () => ScrollTrigger.refresh();
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => ScrollTrigger.refresh());
+      document.fonts.ready.then(refreshAll);
     }
+    window.addEventListener('load', refreshAll);
+    setTimeout(refreshAll, 500);
   }
 
   /* ------------------------------------------------------------------------
@@ -542,14 +545,27 @@
         .to(chamber, { autoAlpha: 1, y: 0, duration: 0.82, ease: 'power3.out' }, 0.78);
     }
 
-    if (!reducedMotion && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-      ScrollTrigger.create({
-        trigger: root,
-        start: 'top 76%',
-        pin: false,
-        once: true,
-        onEnter: () => playMuneerPortal(false),
-      });
+    if (!reducedMotion && typeof gsap !== 'undefined') {
+      let portalPlayed = false;
+      const triggerOnce = () => {
+        if (portalPlayed) return;
+        portalPlayed = true;
+        playMuneerPortal(false);
+      };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              io.disconnect();
+              triggerOnce();
+            }
+          },
+          { threshold: 0.16 }
+        );
+        io.observe(root);
+      } else {
+        triggerOnce();
+      }
     } else if (portalStage) {
       portalStage.style.display = 'none';
     }
