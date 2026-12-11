@@ -5,24 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hadith Ai.BOT — رفيقك الإيماني الذكي على واتساب | منظمة حديث الإسلامية × UNIRAL</title>
   <meta name="description" content="تحدّث مباشرة مع Hadith Ai.BOT على واتساب (+966 57 068 2492). تلاوات قرآنية كاملة بموجة صوتية، تذكيرات يومية بأذكارك، ومساعد إيماني واعٍ من تطوير UNIRAL لمنظمة حديث الإسلامية." />
-  <meta name="theme-color" content="#040706" />
+  <meta name="theme-color" content="#030605" />
   <link rel="icon" type="image/png" href="/assets/brand/logo-hadith-ai.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/styles.css" />
 
+  <!-- Ultra-lightweight GSAP + ScrollTrigger only (Zero Three.js / WebGL heat) -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
-  <canvas id="gl-canvas" aria-hidden="true"></canvas>
-  <div class="bg-girih-overlay" aria-hidden="true"></div>
+  <div class="ambient-horizon" aria-hidden="true"></div>
 
   <div class="circuit-thread" aria-hidden="true">
     <div class="circuit-thread__fill" id="circuit-fill"></div>
@@ -99,7 +97,6 @@
           </div>
         </div>
 
-        <!-- Sculpted 3D Emblem Stage (Zero Clipping) -->
         <div class="hero__visual reveal-hero">
           <div class="hero-stage liquid-glass tilt-3d">
             <div class="hero-stage__frame">
@@ -219,7 +216,6 @@
         </div>
 
         <div class="showcase-grid">
-          <!-- Controls & Narrative Side -->
           <div>
             <div class="mode-switcher" role="tablist" aria-label="اختر سيناريو المحادثة">
               <button class="mode-btn is-active" role="tab" aria-selected="true" data-mode="dark" id="tab-dark">
@@ -264,7 +260,6 @@
               </div>
             </div>
 
-            <!-- Synchronized Interactive Voice-Note Waveform Player -->
             <div class="voice-player liquid-glass" style="margin-top: 1.2rem;">
               <div class="voice-player__top">
                 <div class="voice-player__meta">
@@ -283,12 +278,10 @@
             </div>
           </div>
 
-          <!-- 3D Sculpted iPhone 16 Pro Max (Desert Titanium) Emerging on Scroll -->
+          <!-- 3D Sculpted iPhone 16 Pro Max (Desert Titanium) Emerging Smoothly on Scroll -->
           <div class="iphone16-stage-wrap" id="iphone16-stage-wrap">
             <div class="iphone16-aura" aria-hidden="true"></div>
             <div class="iphone16-3d" id="iphone16-3d">
-              <div class="iphone16-rim-glow" aria-hidden="true"></div>
-
               <div class="iphone16-chassis">
                 <span class="hw-btn hw-btn--action" aria-hidden="true"></span>
                 <span class="hw-btn hw-btn--vol-up" aria-hidden="true"></span>
@@ -297,7 +290,6 @@
                 <span class="hw-btn hw-btn--camera" aria-hidden="true"></span>
 
                 <div class="iphone16-screen" id="iphone16-screen">
-                  <!-- iOS 18 Status Bar + Dynamic Island -->
                   <div class="ios-status-bar" id="ios-status-bar">
                     <span>12:16</span>
                     <div class="dynamic-island-pill" aria-hidden="true">
@@ -309,7 +301,7 @@
                     </span>
                   </div>
 
-                  <!-- 4K LIVE WHATSAPP CHAT 1: DARK MODE (MORNING ADHKAR) -->
+                  <!-- 4K LIVE WHATSAPP CHAT 1: DARK MODE -->
                   <div class="wa-app wa-app--dark is-active" id="wa-screen-dark">
                     <div class="wa-header">
                       <div class="wa-header__id">
@@ -355,7 +347,7 @@
                     </div>
                   </div>
 
-                  <!-- 4K LIVE WHATSAPP CHAT 2: LIGHT MODE (SURAH AL-KAHF) -->
+                  <!-- 4K LIVE WHATSAPP CHAT 2: LIGHT MODE -->
                   <div class="wa-app wa-app--light" id="wa-screen-light">
                     <div class="wa-header">
                       <div class="wa-header__id">
@@ -384,7 +376,6 @@
                         <span class="wa-time">4:12 م</span>
                       </div>
 
-                      <!-- Interactive Native Voice Note Bubble -->
                       <div class="wa-vn-bubble">
                         <img src="/assets/brand/logo-hadith-ai.png" alt="" class="wa-avatar" style="width:28px; height:28px;" />
                         <button type="button" class="wa-vn-play" id="phone-vn-play" aria-label="تشغيل التلاوة داخل الهاتف">▶</button>
@@ -423,7 +414,7 @@
     </section>
 
     <!-- ================================================================
-         CHAPTER 4: CORE CAPABILITIES 3D LIQUID GLASS BENTO
+         CHAPTER 4: CORE CAPABILITIES LIQUID GLASS BENTO
          ================================================================ -->
     <section class="section-pad" id="features" data-chapter="المزايا">
       <div class="container">
@@ -648,10 +639,8 @@
             </a>
           </div>
 
-          <!-- Instant Scannable WhatsApp Chat QR -->
           <div class="qr-panel">
             <div class="qr-frame">
-              <div class="qr-laser" aria-hidden="true"></div>
               <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=071410&bgcolor=FFF9EB&data=https%3A%2F%2Fwa.me%2F966570682492" alt="رمز QR لفتح محادثة واتساب مباشرة مع Hadith Ai.BOT" width="172" height="172" loading="lazy" />
             </div>
             <div>
@@ -664,7 +653,7 @@
     </section>
 
     <!-- ================================================================
-         CHAPTER 7: FOUNDER & OFFICIAL BRAND TRINITY (HADITH + BOT + UNIRAL)
+         CHAPTER 7: FOUNDER & OFFICIAL BRAND TRINITY
          ================================================================ -->
     <section class="section-pad" id="story" data-chapter="المنظومة">
       <div class="container story-grid">
@@ -688,9 +677,8 @@
           </blockquote>
         </div>
 
-        <!-- 3 Sculpted Liquid Glass Brand Pedestals with Official Transparent Logos -->
         <div class="trinity-showcase">
-          <div class="brand-pedestal brand-pedestal--gold liquid-glass tilt-3d reveal-3d">
+          <div class="brand-pedestal liquid-glass tilt-3d reveal-3d">
             <img src="/assets/brand/logo-hadith-org.png" alt="شعار منظمة حديث الإسلامية" class="brand-pedestal__logo" loading="lazy" />
             <div>
               <strong>منظمة حديث</strong>
@@ -698,7 +686,7 @@
             </div>
           </div>
 
-          <div class="brand-pedestal brand-pedestal--gold liquid-glass tilt-3d reveal-3d">
+          <div class="brand-pedestal liquid-glass tilt-3d reveal-3d">
             <img src="/assets/brand/logo-hadith-ai.png" alt="شعار Hadith Ai.BOT" class="brand-pedestal__logo" loading="lazy" />
             <div>
               <strong class="type-mono-ltr">Hadith Ai.BOT</strong>
@@ -706,7 +694,7 @@
             </div>
           </div>
 
-          <div class="brand-pedestal brand-pedestal--emerald liquid-glass tilt-3d reveal-3d">
+          <div class="brand-pedestal liquid-glass tilt-3d reveal-3d">
             <img src="/assets/brand/logo-uniral.png" alt="شعار UNIRAL" class="brand-pedestal__logo" loading="lazy" />
             <div>
               <strong class="type-mono-ltr">UNIRAL</strong>
@@ -806,9 +794,6 @@
     </section>
   </main>
 
-  <!-- ================================================================
-       OFFICIAL CHANNELS FOOTER
-       ================================================================ -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
