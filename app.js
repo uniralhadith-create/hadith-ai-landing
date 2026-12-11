@@ -1,517 +1,763 @@
 /* ==========================================================================
-   Hadith Ai.BOT — V8 Silky-Smooth Surreal Scroll & Interactive Engine
-   Zero-Jitter | Zero-WebGL | Scrubbed Eclipse & Dual-Column Parallax
+   HADITH AI.BOT — V9 SURREAL ISLAMIC DIGITAL JOURNEY CONTROLLER
+   - Living GPU-Composited Emerald Ambient Glow Choreography
+   - Zero-Conflict Hero Entrance & Velvety Top-Edge Melt
+   - Arabic-Safe Word-by-Word Scroll Illumination (#manifesto)
+   - Desert Titanium iPhone 16 Pro Max Levitation + Real Al-Minshawi Audio
+   - Surreal Emerald-Gold Muneer Portal + Ephemeral 2-Message Groq Chat
+   - Zero-Jitter Dual-Column Parallax Monolith Gallery + QR + FAQ
    ========================================================================== */
 (function () {
   'use strict';
 
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isDesktop = window.matchMedia && window.matchMedia('(min-width: 821px)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. Toast */
-  const toastEl = document.getElementById('toast');
+  /* ------------------------------------------------------------------------
+     UTILITIES (Toast + Format Time)
+     ------------------------------------------------------------------------ */
   let toastTimer = null;
   function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-shown');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => el.classList.remove('is-shown'), 2600);
   }
 
-  /* 2. Scroll Progress & Active Top Nav */
-  const progressBar = document.getElementById('scroll-progress');
-  const navLinks = Array.from(document.querySelectorAll('.nav-pill-center a[data-nav]'));
-  const navSections = navLinks
-    .map((a) => ({ link: a, el: document.getElementById(a.getAttribute('data-nav')) }))
-    .filter((item) => item.el);
-
-  function onScrollUpdate() {
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
-    if (progressBar) progressBar.style.transform = `scaleX(${pct})`;
-
-    const probe = window.scrollY + window.innerHeight * 0.36;
-    let active = navSections[0];
-    for (const s of navSections) {
-      if (s.el.offsetTop <= probe) active = s;
-    }
-    if (active) {
-      navLinks.forEach((l) => l.classList.toggle('active', l === active.link));
-    }
-  }
-  window.addEventListener('scroll', onScrollUpdate, { passive: true });
-  onScrollUpdate();
-
-  /* 3. iPhone 16 Pro Max Mode Switcher + Real Al-Minshawi Audio */
-  const screenEl = document.getElementById('iphone16-screen');
-  const clockEl = document.getElementById('ios-clock');
-  const panelLight = document.getElementById('wa-panel-light');
-  const panelDark = document.getElementById('wa-panel-dark');
-  const modeBtns = document.querySelectorAll('.mode-btn[data-mode]');
-
-  modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-mode');
-      modeBtns.forEach((b) => {
-        const isAct = b === btn;
-        b.classList.toggle('active', isAct);
-        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
-      });
-      if (screenEl) {
-        screenEl.classList.toggle('theme-light', mode === 'light');
-        screenEl.classList.toggle('theme-dark', mode === 'dark');
-      }
-      if (panelLight) panelLight.classList.toggle('active', mode === 'light');
-      if (panelDark) panelDark.classList.toggle('active', mode === 'dark');
-      if (clockEl) clockEl.textContent = mode === 'light' ? '4:14' : '12:16';
-    });
-  });
-
-  const AUDIO_SOURCES = [
-    'https://server10.mp3quran.net/minsh/018.mp3',
-    'https://download.quranicaudio.com/quran/muhammad_siddeeq_al-minshaawee/018.mp3',
-  ];
-  let sourceIndex = 0;
-  const audio = new Audio();
-  audio.preload = 'none';
-  audio.src = AUDIO_SOURCES[0];
-
-  const playBtn = document.getElementById('minshawi-play-btn');
-  const iconPlay = document.getElementById('minshawi-icon-play');
-  const iconPause = document.getElementById('minshawi-icon-pause');
-  const timeEl = document.getElementById('minshawi-time');
-  const speedBtn = document.getElementById('minshawi-speed');
-  const waveEl = document.getElementById('minshawi-wave');
-
-  const BAR_HEIGHTS = [30, 52, 74, 44, 88, 62, 36, 80, 96, 54, 40, 72, 90, 58, 42, 82, 98, 64, 46, 76, 86, 50, 38, 68, 92, 60, 44, 78, 52, 36];
-  const barEls = [];
-  if (waveEl) {
-    BAR_HEIGHTS.forEach((h, idx) => {
-      const b = document.createElement('span');
-      b.className = 'wa-bar';
-      b.style.height = `${h}%`;
-      b.addEventListener('click', () => {
-        if (audio.duration && isFinite(audio.duration)) {
-          audio.currentTime = (idx / BAR_HEIGHTS.length) * audio.duration;
-        }
-      });
-      waveEl.appendChild(b);
-      barEls.push(b);
-    });
-  }
-
-  function fmtTime(sec) {
-    if (!sec || !isFinite(sec)) return '00:00';
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '00:00';
     const m = Math.floor(sec / 60);
     const s = Math.floor(sec % 60);
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
-  function syncPlayState(playing) {
-    if (playBtn) playBtn.classList.toggle('is-playing', playing);
-    if (iconPlay) iconPlay.style.display = playing ? 'none' : 'block';
-    if (iconPause) iconPause.style.display = playing ? 'block' : 'none';
-  }
-
-  audio.addEventListener('error', () => {
-    if (sourceIndex + 1 < AUDIO_SOURCES.length) {
-      sourceIndex += 1;
-      audio.src = AUDIO_SOURCES[sourceIndex];
-      audio.load();
-      audio.play().catch(() => {});
-    } else {
-      syncPlayState(false);
-      showToast('تعذّر تحميل التلاوة حاليًا — تأكد من الاتصال بالإنترنت');
+  /* ------------------------------------------------------------------------
+     1. ARABIC-SAFE WORD SPLITTER (NEVER SPLITS CHARACTERS / LIGATURES)
+     ------------------------------------------------------------------------ */
+  function splitElementByArabicWords(container) {
+    if (!container || container.dataset.wordsSplit === 'true') {
+      return Array.from(container ? container.querySelectorAll('.word-unit') : []);
     }
-  });
 
-  audio.addEventListener('timeupdate', () => {
-    const dur = audio.duration && isFinite(audio.duration) ? audio.duration : 2202;
-    const ratio = Math.min(1, audio.currentTime / dur);
-    const activeCount = Math.floor(ratio * barEls.length);
-    barEls.forEach((b, i) => b.classList.toggle('played', i <= activeCount));
-    if (timeEl) timeEl.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(dur)}`;
-  });
+    const rawText = container.textContent.replace(/\s+/g, ' ').trim();
+    container.setAttribute('aria-label', rawText);
 
-  audio.addEventListener('ended', () => syncPlayState(false));
+    const wordSpans = [];
+    function walkAndWrap(node, highlightType) {
+      const children = Array.from(node.childNodes);
+      children.forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const text = child.nodeValue;
+          if (!text || !text.trim()) return;
 
-  if (playBtn) {
-    playBtn.addEventListener('click', () => {
-      if (audio.paused) {
-        if (timeEl && audio.currentTime === 0) timeEl.textContent = 'جاري التحميل...';
-        audio.play()
-          .then(() => syncPlayState(true))
-          .catch(() => {
-            syncPlayState(false);
-            showToast('اضغط مرة أخرى لتشغيل التلاوة');
+          const frag = document.createDocumentFragment();
+          const tokens = text.split(/(\s+)/);
+          tokens.forEach((token) => {
+            if (!token) return;
+            if (/^\s+$/.test(token)) {
+              frag.appendChild(document.createTextNode(' '));
+            } else {
+              const span = document.createElement('span');
+              span.className = 'word-unit';
+              if (highlightType === 'gold') span.classList.add('word-unit--gold');
+              if (highlightType === 'emerald') span.classList.add('word-unit--emerald');
+              span.setAttribute('aria-hidden', 'true');
+              span.textContent = token;
+              frag.appendChild(span);
+              wordSpans.push(span);
+            }
           });
-      } else {
-        audio.pause();
-        syncPlayState(false);
-      }
-    });
+          child.parentNode.replaceChild(frag, child);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          const nextHL = child.classList.contains('hl-gold')
+            ? 'gold'
+            : child.classList.contains('hl-emerald')
+              ? 'emerald'
+              : highlightType;
+          walkAndWrap(child, nextHL);
+        }
+      });
+    }
+
+    walkAndWrap(container, null);
+    container.dataset.wordsSplit = 'true';
+    return wordSpans;
   }
 
-  const SPEEDS = [1, 1.5, 2];
-  let speedIdx = 0;
-  if (speedBtn) {
-    speedBtn.addEventListener('click', () => {
-      speedIdx = (speedIdx + 1) % SPEEDS.length;
-      audio.playbackRate = SPEEDS[speedIdx];
-      speedBtn.textContent = `${SPEEDS[speedIdx]}x`;
-    });
-  }
+  /* ------------------------------------------------------------------------
+     2. GSAP SCROLL CHOREOGRAPHY (GLOW + TOP-EDGE MELT + WORD REVEAL + IPHONE)
+     ------------------------------------------------------------------------ */
+  function initGsapJourney() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+      // Fallback: make manifesto words readable if GSAP CDN unavailable
+      document.querySelectorAll('.word-unit').forEach((w) => { w.style.opacity = '1'; });
+      return;
+    }
 
-  /* 4. Surreal Scrubbed GSAP Choreography (Zero Jitter!) */
-  let playMuneerPortal = function () {};
-  if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
 
-    if (!reducedMotion) {
-      // Hero Staggered Silk Entrance
-      gsap.from('.hero-stagger', {
+    // Scroll Progress Bar
+    const progressEl = document.getElementById('scroll-progress');
+    if (progressEl) {
+      gsap.to(progressEl, {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.body,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.25,
+        },
+      });
+    }
+
+    // Active Nav Highlight
+    document.querySelectorAll('.nav-pill-center a[data-nav]').forEach((link) => {
+      const target = document.getElementById(link.dataset.nav);
+      if (!target) return;
+      ScrollTrigger.create({
+        trigger: target,
+        start: 'top 52%',
+        end: 'bottom 48%',
+        onEnter: () => setActiveNav(link),
+        onEnterBack: () => setActiveNav(link),
+      });
+    });
+
+    function setActiveNav(activeLink) {
+      document.querySelectorAll('.nav-pill-center a[data-nav]').forEach((a) => {
+        a.classList.toggle('is-active', a === activeLink);
+      });
+    }
+
+    if (reducedMotion) return;
+
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+
+    // A) Living Moving Deep-Emerald Ambient Glow across chapters
+    const abyss = document.querySelector('.emerald-veil--abyss');
+    const core = document.querySelector('.emerald-veil--core');
+    const gold = document.querySelector('.emerald-veil--gold-breath');
+    if (abyss && core && gold) {
+      gsap.set(abyss, { xPercent: -50, yPercent: -28, scale: 1.08, force3D: true });
+      gsap.set(core, { xPercent: -50, yPercent: -34, scale: 0.92, force3D: true });
+      gsap.set(gold, { xPercent: -50, yPercent: -58, scale: 0.85, force3D: true });
+
+      const auraTl = gsap.timeline({
+        defaults: { ease: 'sine.inOut', force3D: true },
+        scrollTrigger: {
+          trigger: document.body,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1.6,
+        },
+      });
+
+      auraTl
+        .to(abyss, { xPercent: -28, yPercent: -54, scale: 1.22 }, 0)
+        .to(core, { xPercent: -22, yPercent: -60, scale: 1.14 }, 0)
+        .to(gold, { xPercent: -70, yPercent: -40, scale: 0.96 }, 0)
+        .to(abyss, { xPercent: -72, yPercent: -44, scale: 1.16 }, 1)
+        .to(core, { xPercent: -76, yPercent: -48, scale: 1.24 }, 1)
+        .to(gold, { xPercent: -32, yPercent: -58, scale: 1.08 }, 1)
+        .to(abyss, { xPercent: -50, yPercent: -52, scale: 1.28 }, 2)
+        .to(core, { xPercent: -44, yPercent: -42, scale: 1.06 }, 2)
+        .to(gold, { xPercent: -56, yPercent: -56, scale: 1.12 }, 2)
+        .to(abyss, { xPercent: -50, yPercent: -24, scale: 1.18 }, 3)
+        .to(core, { xPercent: -50, yPercent: -30, scale: 1.16 }, 3)
+        .to(gold, { xPercent: -50, yPercent: -38, scale: 1.2 }, 3);
+    }
+
+    // B) Zero-Conflict Hero Entrance (Inner ONLY) & Top-Edge Melt (Outer ONLY)
+    const heroInner = gsap.utils.toArray('#hero [data-hero-enter]');
+    if (heroInner.length) {
+      gsap.fromTo(
+        heroInner,
+        { opacity: 0, y: 26 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.92,
+          stagger: 0.11,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        }
+      );
+    }
+
+    const heroSection = document.getElementById('hero');
+    gsap.utils.toArray('[data-top-exit="hero"]').forEach((wrapper) => {
+      const exitY = Number(wrapper.dataset.exitY || -36);
+      gsap.fromTo(
+        wrapper,
+        { opacity: 1, y: 0, scale: 1 },
+        {
+          opacity: 0,
+          y: exitY,
+          scale: 0.985,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom 34%',
+            scrub: 0.48,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
+
+    gsap.utils.toArray('[data-top-exit="section"]').forEach((wrapper) => {
+      if (wrapper.closest('#manifesto')) return;
+      gsap.fromTo(
+        wrapper,
+        { opacity: 1, y: 0 },
+        {
+          opacity: 0,
+          y: -26,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: wrapper,
+            start: 'top 18%',
+            end: 'top -8%',
+            scrub: 0.45,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
+
+    // C) Word-by-Word Scroll Illumination (#manifesto)
+    const manifestoSection = document.getElementById('manifesto');
+    const manifestoText = document.querySelector('[data-word-reveal="manifesto"]');
+    const progressFill = document.querySelector('.manifesto-progress-fill');
+
+    if (manifestoSection && manifestoText) {
+      const words = splitElementByArabicWords(manifestoText);
+      const scrollDistance = () =>
+        Math.max(window.innerHeight * (isMobile ? 1.05 : 1.45), words.length * (isMobile ? 18 : 24));
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: manifestoSection,
+          start: 'top top',
+          end: () => `+=${scrollDistance()}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.6,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (progressFill) gsap.set(progressFill, { scaleX: self.progress });
+          },
+        },
+      });
+
+      tl.fromTo(
+        words,
+        { opacity: 0.16 },
+        { opacity: 1, duration: 0.9, stagger: 0.18, ease: 'none' },
+        0
+      );
+
+      words.forEach((word, idx) => {
+        if (word.classList.contains('word-unit--gold') || word.classList.contains('word-unit--emerald')) {
+          tl.to(word, { '--glow-strength': 1, duration: 0.9, ease: 'power1.out' }, idx * 0.18 + 0.12);
+        }
+      });
+    }
+
+    // D) Desert Titanium iPhone 16 Pro Max Two-Layer Levitation
+    const deviceStage = document.getElementById('device-stage');
+    const scrollRig = document.querySelector('.iphone-scroll-rig');
+    const floatIdle = document.querySelector('.iphone-float-idle');
+    const shadow = document.querySelector('.iphone-ground-shadow');
+    const sheen = document.querySelector('.iphone-specular-sheen');
+
+    if (deviceStage && scrollRig && floatIdle) {
+      const idleTl = gsap.timeline({ repeat: -1, yoyo: true });
+      idleTl.to(floatIdle, { y: isMobile ? -6 : -10, duration: 3.2, ease: 'sine.inOut' }, 0);
+      if (shadow) {
+        idleTl.to(shadow, { scaleX: 0.86, opacity: 0.36, duration: 3.2, ease: 'sine.inOut' }, 0);
+      }
+
+      const scrubTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: deviceStage,
+          start: 'top 86%',
+          end: 'bottom 14%',
+          scrub: 0.75,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      scrubTl
+        .fromTo(
+          scrollRig,
+          { y: isMobile ? 24 : 44, rotateX: isMobile ? 4 : 9, rotateY: isMobile ? -3 : -8, scale: 0.95 },
+          { y: 0, rotateX: 0, rotateY: 0, scale: 1.01, ease: 'none', duration: 0.5 }
+        )
+        .to(scrollRig, {
+          y: isMobile ? -20 : -42,
+          rotateX: isMobile ? -3 : -6,
+          rotateY: isMobile ? 3 : 6,
+          scale: 0.98,
+          ease: 'none',
+          duration: 0.5,
+        });
+
+      if (sheen) {
+        scrubTl.fromTo(sheen, { xPercent: -55, opacity: 0.3 }, { xPercent: 75, opacity: 0.82, ease: 'none', duration: 1 }, 0);
+      }
+    }
+
+    // E) Zero-Jitter Dual-Column Parallax on Monolith Feature Cards (Desktop)
+    if (!isMobile) {
+      const leadCol = document.querySelector('.monolith-col--lead');
+      const offsetCol = document.querySelector('.monolith-col--offset');
+      const featuresEl = document.getElementById('features');
+      if (leadCol && offsetCol && featuresEl) {
+        gsap.fromTo(
+          leadCol,
+          { y: 18 },
+          {
+            y: -18,
+            ease: 'none',
+            scrollTrigger: { trigger: featuresEl, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+          }
+        );
+        gsap.fromTo(
+          offsetCol,
+          { y: -14 },
+          {
+            y: 26,
+            ease: 'none',
+            scrollTrigger: { trigger: featuresEl, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+          }
+        );
+      }
+    }
+
+    // Gentle staggered reveal for monolith cards, guard, eco cards
+    gsap.utils.toArray('.monolith-card, .guard-showcase, .eco-card, .connect-panel').forEach((card) => {
+      gsap.from(card, {
         y: 28,
         opacity: 0,
-        duration: 0.9,
-        stagger: 0.09,
-        ease: 'power3.out',
+        duration: 0.72,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 88%',
+          once: true,
+        },
       });
+    });
 
-      // Surreal Celestial Eclipse Arc Scrubbed Expansion on Scroll
-      const eclipseArc = document.getElementById('hero-eclipse-arc');
-      if (eclipseArc) {
-        gsap.to(eclipseArc, {
-          scale: 1.18,
-          yPercent: -10,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1,
-          },
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. IPHONE MODE SWITCHER & REAL PLAYABLE AL-MINSHAWI SURAH AL-KAHF AUDIO
+     ------------------------------------------------------------------------ */
+  function initShowcaseAudio() {
+    const screen = document.getElementById('iphone16-screen');
+    const panelLight = document.getElementById('wa-panel-light');
+    const panelDark = document.getElementById('wa-panel-dark');
+    const clock = document.getElementById('ios-clock');
+
+    document.querySelectorAll('.mode-btn[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn[data-mode]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
         });
+        if (screen) {
+          screen.classList.toggle('theme-light', mode === 'light');
+          screen.classList.toggle('theme-dark', mode === 'dark');
+        }
+        if (panelLight) panelLight.classList.toggle('is-visible', mode === 'light');
+        if (panelDark) panelDark.classList.toggle('is-visible', mode === 'dark');
+        if (clock) clock.textContent = mode === 'light' ? '4:14' : '8:02';
+      });
+    });
+
+    // Audio player
+    const playBtn = document.getElementById('minshawi-play-btn');
+    const iconPlay = document.getElementById('minshawi-icon-play');
+    const iconPause = document.getElementById('minshawi-icon-pause');
+    const waveWrap = document.getElementById('minshawi-wave');
+    const timeLabel = document.getElementById('minshawi-time');
+    const speedBtn = document.getElementById('minshawi-speed');
+    if (!playBtn || !waveWrap) return;
+
+    const SOURCES = [
+      'https://server10.mp3quran.net/minsh/018.mp3',
+      'https://download.quranicaudio.com/quran/muhammad_siddeeq_al-minshaawee/018.mp3',
+    ];
+    let srcIdx = 0;
+    const audio = new Audio();
+    audio.preload = 'none';
+    audio.src = SOURCES[0];
+
+    const BAR_HEIGHTS = [30, 52, 74, 46, 88, 62, 40, 95, 70, 50, 82, 60, 36, 90, 68, 44, 78, 96, 56, 42, 84, 66, 48, 76, 58, 92, 64, 46, 72, 38];
+    const bars = BAR_HEIGHTS.map((h, i) => {
+      const bar = document.createElement('span');
+      bar.className = 'wa-wave-bar';
+      bar.style.height = `${h}%`;
+      bar.dataset.idx = String(i);
+      waveWrap.appendChild(bar);
+      return bar;
+    });
+
+    function syncIcons(playing) {
+      if (iconPlay) iconPlay.style.display = playing ? 'none' : 'block';
+      if (iconPause) iconPause.style.display = playing ? 'block' : 'none';
+    }
+
+    function syncProgress() {
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 2202;
+      const pct = Math.min(1, audio.currentTime / dur);
+      const playedCount = Math.round(pct * bars.length);
+      bars.forEach((b, i) => b.classList.toggle('is-played', i < playedCount));
+      if (timeLabel) timeLabel.textContent = `${formatTime(audio.currentTime)} / ${formatTime(dur)}`;
+    }
+
+    audio.addEventListener('timeupdate', syncProgress);
+    audio.addEventListener('ended', () => syncIcons(false));
+    audio.addEventListener('error', () => {
+      if (srcIdx + 1 < SOURCES.length) {
+        srcIdx += 1;
+        audio.src = SOURCES[srcIdx];
+        audio.play().catch(() => {});
+      }
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => syncIcons(true)).catch(() => {
+          showToast('تعذّر تشغيل التلاوة تلقائياً — حاول مرة أخرى');
+        });
+      } else {
+        audio.pause();
+        syncIcons(false);
+      }
+    });
+
+    waveWrap.addEventListener('click', (e) => {
+      const rect = waveWrap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 2202;
+      audio.currentTime = ratio * dur;
+      syncProgress();
+    });
+
+    const SPEEDS = [1, 1.5, 2];
+    let speedIdx = 0;
+    if (speedBtn) {
+      speedBtn.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % SPEEDS.length;
+        audio.playbackRate = SPEEDS[speedIdx];
+        speedBtn.textContent = `${SPEEDS[speedIdx]}x`;
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     4. SURREAL EMERALD-GOLD MUNEER PORTAL & EPHEMERAL 2-MESSAGE GROQ CHAT
+     ------------------------------------------------------------------------ */
+  function initMuneerSanctuary() {
+    const root = document.getElementById('muneer-sanctuary');
+    if (!root) return;
+
+    const portalStage = root.querySelector('.muneer-portal-stage');
+    const rift = root.querySelector('.muneer-horizon-rift');
+    const veilRight = root.querySelector('.muneer-veil--right');
+    const veilLeft = root.querySelector('.muneer-veil--left');
+    const mistEmerald = root.querySelector('.muneer-mist--emerald');
+    const mistAmber = root.querySelector('.muneer-mist--amber');
+    const tremorStage = root.querySelector('.muneer-tremor-stage');
+    const watermark = root.querySelector('.muneer-watermark');
+    const header = root.querySelector('.muneer-header');
+    const chamber = document.getElementById('muneer-chamber');
+
+    function playMuneerPortal(fromButton) {
+      if (reducedMotion || typeof gsap === 'undefined') {
+        if (portalStage) portalStage.style.display = 'none';
+        return;
       }
 
-      // Top-edge creative text dissolve when scrolling past header
-      gsap.utils.toArray('.cinema-exit').forEach((el) => {
-        gsap.to(el, {
-          opacity: 0.08,
-          y: -24,
-          scale: 0.96,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 14%',
-            end: 'top -14%',
-            scrub: 0.45,
-          },
-        });
+      if (portalStage) portalStage.style.display = 'block';
+      gsap.killTweensOf([rift, veilRight, veilLeft, mistEmerald, mistAmber, tremorStage, watermark, header, chamber]);
+
+      gsap.set(rift, { opacity: 0, scaleX: 0 });
+      gsap.set(veilRight, { xPercent: 0, opacity: 0.94 });
+      gsap.set(veilLeft, { xPercent: 0, opacity: 0.94 });
+      gsap.set([mistEmerald, mistAmber], { opacity: 0, scale: 0.7, x: 0 });
+      gsap.set([header, chamber], { autoAlpha: 0, y: 24 });
+      gsap.set(watermark, { autoAlpha: 0, scale: 1.06 });
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        onComplete: () => {
+          if (portalStage) portalStage.style.display = 'none';
+          gsap.set([rift, veilRight, veilLeft, mistEmerald, mistAmber, tremorStage, watermark, header, chamber], {
+            clearProps: 'willChange',
+          });
+          gsap.set(tremorStage, { clearProps: 'transform' });
+        },
       });
 
-      // iPhone 16 Pro Max Smooth Scrubbed Levitation (Zero Jitter)
-      const phoneEl = document.getElementById('iphone16-device');
-      if (phoneEl) {
-        gsap.fromTo(
-          phoneEl,
-          { y: 56, scale: 0.94 },
+      tl.to(rift, { opacity: 1, scaleX: 1, duration: 0.42, ease: 'expo.out' }, 0)
+        .to(
+          tremorStage,
           {
-            y: 0,
-            scale: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '#showcase',
-              start: 'top 85%',
-              end: 'center center',
-              scrub: 0.85,
+            keyframes: [
+              { x: 2.2, y: -1.3, duration: 0.06 },
+              { x: -1.8, y: 1.2, duration: 0.07 },
+              { x: 1.1, y: -0.6, duration: 0.08 },
+              { x: 0, y: 0, duration: 0.09 },
+            ],
+            ease: 'sine.inOut',
+            onStart: () => {
+              if (fromButton && navigator.vibrate) navigator.vibrate([12, 22, 10]);
             },
-          }
-        );
-      }
-
-      // Surreal Rift Portal & Muneer Sanctuary Choreography
-      const riftLine = document.getElementById('muneer-rift-line');
-      const veilL = document.getElementById('muneer-veil-left');
-      const veilR = document.getElementById('muneer-veil-right');
-      const mistA = document.getElementById('muneer-mist-a');
-      const mistB = document.getElementById('muneer-mist-b');
-      const haloOrb = document.getElementById('muneer-halo-orb');
-      const shakeStage = document.getElementById('muneer-shake-stage');
-      const titleGlow = document.getElementById('muneer-title-glow');
-      const watermark = document.getElementById('muneer-watermark');
-      const chamber = document.getElementById('muneer-chamber');
-
-      let portalPlayed = false;
-      playMuneerPortal = function (forceFull) {
-        if (portalPlayed && !forceFull) {
-          gsap.fromTo(titleGlow, { opacity: 0.25 }, { opacity: 0.78, duration: 0.5, yoyo: true, repeat: 1, ease: 'power2.inOut' });
-          return;
-        }
-        portalPlayed = true;
-        if (forceFull && navigator.vibrate) {
-          try { navigator.vibrate([12, 20, 10]); } catch (_) {}
-        }
-
-        [veilL, veilR, mistA, mistB].forEach((el) => { if (el) el.style.visibility = 'visible'; });
-
-        const tl = gsap.timeline({
-          onComplete: () => {
-            [veilL, veilR, mistA, mistB].forEach((el) => { if (el) el.style.visibility = 'hidden'; });
           },
-        });
+          0.18
+        )
+        .fromTo(mistEmerald, { opacity: 0, scale: 0.72, x: 0 }, { opacity: 0.95, scale: 1.28, x: -70, duration: 0.95, ease: 'power2.out' }, 0.22)
+        .fromTo(mistAmber, { opacity: 0, scale: 0.68, x: 0 }, { opacity: 0.85, scale: 1.24, x: 75, duration: 1.0, ease: 'power2.out' }, 0.26)
+        .to([mistEmerald, mistAmber, rift], { opacity: 0, duration: 0.45, ease: 'power1.in' }, 0.92)
+        .to(veilRight, { xPercent: 106, opacity: 0.15, duration: 0.84, ease: 'power3.inOut' }, 0.26)
+        .to(veilLeft, { xPercent: -106, opacity: 0.15, duration: 0.84, ease: 'power3.inOut' }, 0.26)
+        .to(watermark, { autoAlpha: 1, scale: 1, duration: 0.9, ease: 'power2.out' }, 0.46)
+        .to(header, { autoAlpha: 1, y: 0, duration: 0.68 }, 0.54)
+        .to(chamber, { autoAlpha: 1, y: 0, duration: 0.82, ease: 'power3.out' }, 0.78);
+    }
 
-        // 1. Silver-Gold Light Slit Splits Horizon
-        tl.fromTo(riftLine, { scaleX: 0, opacity: 0.3 }, { scaleX: 1, opacity: 1, duration: 0.28, ease: 'power2.out' }, 0);
-
-        // 2. Refined Damped Micro-Tremor
-        tl.to(shakeStage, { x: -5, y: 2, duration: 0.055, ease: 'none' }, 0.14)
-          .to(shakeStage, { x: 4.5, y: -2, duration: 0.055, ease: 'none' })
-          .to(shakeStage, { x: -3, y: 1.5, duration: 0.055, ease: 'none' })
-          .to(shakeStage, { x: 2, y: -1, duration: 0.055, ease: 'none' })
-          .to(shakeStage, { x: 0, y: 0, duration: 0.07, ease: 'power2.out' });
-
-        // 3. Parting Silk Veils + Volumetric Mist Clouds
-        tl.fromTo(veilL, { xPercent: 0, opacity: 0.92 }, { xPercent: -102, opacity: 0, duration: 1.05, ease: 'power3.inOut' }, 0.18)
-          .fromTo(veilR, { xPercent: 0, opacity: 0.92 }, { xPercent: 102, opacity: 0, duration: 1.05, ease: 'power3.inOut' }, 0.18)
-          .fromTo(mistA, { xPercent: 32, opacity: 0 }, { xPercent: -32, opacity: 0.85, duration: 0.65, ease: 'power2.inOut' }, 0.22)
-          .to(mistA, { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0.86)
-          .fromTo(mistB, { xPercent: 40, opacity: 0 }, { xPercent: -36, opacity: 0.78, duration: 0.72, ease: 'power2.inOut' }, 0.3)
-          .to(mistB, { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0.96);
-
-        // 4. Surreal Lunar-Gold Halo & Deep Letter Radiance
-        tl.fromTo(haloOrb, { scale: 0.76, opacity: 0 }, { scale: 1.04, opacity: 0.95, duration: 0.8, ease: 'expo.out' }, 0.44)
-          .to(haloOrb, { scale: 1, opacity: 0.72, duration: 0.6, ease: 'power2.out' }, 1.2)
-          .fromTo(titleGlow, { opacity: 0 }, { opacity: 1, duration: 0.55, ease: 'power2.out' }, 0.52)
-          .to(titleGlow, { opacity: 0.42, duration: 0.8, ease: 'power2.inOut' }, 1.1)
-          .fromTo(watermark, { opacity: 0.05, scale: 0.96 }, { opacity: 0.2, scale: 1, duration: 0.75, ease: 'power2.out' }, 0.52)
-          .to(watermark, { opacity: 0.1, duration: 0.7, ease: 'power2.out' }, 1.25);
-
-        // 5. Sanctuary Chamber Rise
-        tl.fromTo(chamber, { y: 28, opacity: 0.45 }, { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out' }, 0.72);
-      };
-
+    if (!reducedMotion && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       ScrollTrigger.create({
-        trigger: '#muneer-sanctuary',
-        start: 'top 74%',
+        trigger: root,
+        start: 'top 76%',
+        pin: false,
+        once: true,
         onEnter: () => playMuneerPortal(false),
-        onEnterBack: () => playMuneerPortal(false),
       });
+    } else if (portalStage) {
+      portalStage.style.display = 'none';
+    }
 
-      // Zero-Jitter Surreal Floating Monolith Gallery (Dual-Column Scrubbed Parallax on Desktop)
-      if (isDesktop) {
-        const colLeft = document.getElementById('gallery-col-left');
-        const colRight = document.getElementById('gallery-col-right');
-        if (colLeft && colRight) {
-          gsap.to(colLeft, {
-            y: -48,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '#features-gallery',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1,
-            },
-          });
-          gsap.to(colRight, {
-            y: 28,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '#features-gallery',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1,
-            },
-          });
-        }
-      }
+    const replayBtn = document.getElementById('muneer-replay-btn');
+    if (replayBtn) replayBtn.addEventListener('click', () => playMuneerPortal(true));
 
-      gsap.utils.toArray('.monolith-card').forEach((card) => {
-        gsap.from(card, {
-          y: 36,
-          opacity: 0,
-          duration: 0.75,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: card, start: 'top 86%', once: true },
-        });
-      });
-
-      gsap.utils.toArray('.guard-showcase, .eco-card, .connect-panel').forEach((el) => {
-        gsap.from(el, {
-          y: 30,
-          opacity: 0,
-          duration: 0.75,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
-        });
+    const jumpBtn = document.getElementById('portal-jump-btn');
+    if (jumpBtn) {
+      jumpBtn.addEventListener('click', () => {
+        root.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => playMuneerPortal(true), 520);
       });
     }
-  }
 
-  const replayBtn = document.getElementById('muneer-replay-btn');
-  if (replayBtn) replayBtn.addEventListener('click', () => playMuneerPortal(true));
+    // Ephemeral 2-Message Poetic Chat Controller
+    const messagesEl = document.getElementById('muneer-messages-stage');
+    const dissolveMist = root.querySelector('.muneer-dissolve-mist');
+    const sparks = Array.from(root.querySelectorAll('.muneer-spark'));
+    const form = document.getElementById('muneer-form');
+    const input = document.getElementById('muneer-input');
+    const statusLabel = document.getElementById('muneer-status-label');
+    const chatHistory = [];
+    const MAX_VISIBLE = 2;
 
-  const portalJumpBtn = document.getElementById('portal-jump-btn');
-  if (portalJumpBtn) {
-    portalJumpBtn.addEventListener('click', () => {
-      setTimeout(() => playMuneerPortal(true), 420);
-    });
-  }
+    function dissolveOldest(node) {
+      if (!node) return;
+      if (reducedMotion || typeof gsap === 'undefined') {
+        node.remove();
+        return;
+      }
+      const stageRect = messagesEl.parentElement.getBoundingClientRect();
+      const msgRect = node.getBoundingClientRect();
+      const originTop = msgRect.top - stageRect.top;
+      const originLeft = msgRect.left - stageRect.left;
 
-  /* 5. Muneer Ephemeral 2-Message AI Chat */
-  const stageEl = document.getElementById('muneer-messages-stage');
-  const formEl = document.getElementById('muneer-form');
-  const inputEl = document.getElementById('muneer-input');
-  const sendBtn = document.getElementById('muneer-send-btn');
-  const chipBtns = document.querySelectorAll('.muneer-chip[data-prompt]');
+      if (dissolveMist) {
+        gsap.set(dissolveMist, {
+          visibility: 'visible',
+          left: originLeft + msgRect.width * 0.5 - 120,
+          top: originTop - 10,
+          scale: 0.8,
+          opacity: 0,
+        });
+      }
 
-  const MAX_VISIBLE = 2;
-  const chatHistory = [];
-  let isSending = false;
+      const tl = gsap.timeline({
+        onComplete: () => {
+          node.remove();
+          gsap.set([dissolveMist, ...sparks], { visibility: 'hidden', clearProps: 'transform,opacity' });
+        },
+      });
 
-  function spawnGoldSparks() {
-    if (!stageEl || reducedMotion) return;
-    for (let i = 0; i < 6; i++) {
-      const sp = document.createElement('span');
-      sp.className = 'muneer-spark';
-      sp.style.left = `${18 + i * 13}%`;
-      stageEl.appendChild(sp);
-      if (window.gsap) {
-        window.gsap.fromTo(
-          sp,
-          { opacity: 0.95, y: 0, x: 0, scale: 1 },
+      tl.to(node, { y: -26, scale: 0.985, opacity: 0, duration: 0.5, ease: 'power2.in' }, 0);
+      if (dissolveMist) {
+        tl.to(
+          dissolveMist,
           {
-            opacity: 0,
-            y: -(30 + Math.random() * 26),
-            x: (Math.random() - 0.5) * 24,
-            scale: 0.25,
-            duration: 0.65,
-            ease: 'power2.out',
-            onComplete: () => sp.remove(),
-          }
+            keyframes: [
+              { opacity: 0.85, y: -12, scale: 1.08, duration: 0.26 },
+              { opacity: 0, y: -34, scale: 1.24, duration: 0.34 },
+            ],
+            ease: 'sine.out',
+          },
+          0.06
         );
-      } else {
-        setTimeout(() => sp.remove(), 650);
       }
-    }
-  }
 
-  function appendEphemeralMessage(role, text) {
-    if (!stageEl) return null;
-    const activeMsgs = Array.from(stageEl.querySelectorAll('.muneer-msg:not(.is-dissolving):not(.muneer-typing)'));
+      sparks.forEach((spark, i) => {
+        const startX = originLeft + msgRect.width * (0.14 + i * 0.14);
+        const startY = originTop + msgRect.height * 0.5;
+        const driftX = (i % 2 === 0 ? 1 : -1) * (8 + i * 3);
+        const riseY = -(32 + (i % 3) * 12);
 
-    while (activeMsgs.length >= MAX_VISIBLE) {
-      const oldest = activeMsgs.shift();
-      oldest.classList.add('is-dissolving');
-      spawnGoldSparks();
-      setTimeout(() => oldest.remove(), 700);
-    }
-
-    activeMsgs.forEach((m) => m.classList.add('is-older'));
-
-    const node = document.createElement('div');
-    node.className = `muneer-msg ${role === 'user' ? 'is-user' : 'is-bot'}`;
-    node.textContent = text;
-    stageEl.appendChild(node);
-
-    if (window.gsap && !reducedMotion) {
-      window.gsap.fromTo(node, { y: 16, opacity: 0, scale: 0.98 }, { y: 0, opacity: 1, scale: 1, duration: 0.38, ease: 'power3.out' });
-    }
-    return node;
-  }
-
-  function localFallbackReply(question) {
-    if (/واتساب|رقم|تواصل|ابدا|أبدأ/i.test(question)) {
-      return 'يمكنك بدء المحادثة مع Hadith Ai.BOT مباشرة عبر واتساب على الرقم +966 57 068 2492، وسيستجيب لك فورًا للتذكيرات والتلاوات.';
-    }
-    if (/تلاو|كهف|منشاوي|أذكار|تذكير/i.test(question)) {
-      return 'يرسل البوت تلاوات قرآنية كاملة كرسائل صوتية أصلية بصوت الشيخ محمد صديق المنشاوي والشيخ رعد الكردي، مع تذكيرات يومية لأذكار الصباح والجمعة.';
-    }
-    return 'Hadith Ai.BOT هو مساعد إسلامي ذكي على واتساب طوّرته مبادرة UNIRAL لمنظمة حديث الإسلامية التي أسسها طارق صلاح الفارس، وهو متكامل مع منصة سراجا منيرا.';
-  }
-
-  async function sendToMuneer(text) {
-    const clean = (text || '').trim();
-    if (!clean || isSending) return;
-    isSending = true;
-    if (sendBtn) sendBtn.disabled = true;
-
-    appendEphemeralMessage('user', clean);
-    chatHistory.push({ role: 'user', content: clean });
-    if (chatHistory.length > 10) chatHistory.splice(0, chatHistory.length - 10);
-
-    const typingEl = document.createElement('div');
-    typingEl.className = 'muneer-msg is-bot muneer-typing';
-    typingEl.innerHTML = '<span></span><span></span><span></span>';
-    if (stageEl) stageEl.appendChild(typingEl);
-
-    let replyText = '';
-    try {
-      const resp = await fetch('/api/muneer', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: chatHistory }),
+        gsap.set(spark, { visibility: 'visible', left: startX, top: startY, x: 0, y: 0, scale: 0.45, opacity: 0 });
+        tl.to(
+          spark,
+          {
+            keyframes: [
+              { opacity: 0.9, scale: 1, y: riseY * 0.45, x: driftX * 0.5, duration: 0.24 },
+              { opacity: 0, scale: 0.2, y: riseY, x: driftX, duration: 0.4 },
+            ],
+            ease: 'power1.out',
+          },
+          0.04 + i * 0.035
+        );
       });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
-      replyText = (data && data.reply) ? String(data.reply).trim() : localFallbackReply(clean);
-    } catch (_) {
-      replyText = localFallbackReply(clean);
-    } finally {
-      typingEl.remove();
-      appendEphemeralMessage('assistant', replyText);
-      chatHistory.push({ role: 'assistant', content: replyText });
-      isSending = false;
-      if (sendBtn) sendBtn.disabled = false;
+    }
+
+    function pushMessage(text, role) {
+      if (messagesEl.children.length >= MAX_VISIBLE) {
+        dissolveOldest(messagesEl.firstElementChild);
+      }
+      const article = document.createElement('article');
+      article.className = `muneer-msg muneer-msg--${role}`;
+      const p = document.createElement('p');
+      p.textContent = text;
+      article.appendChild(p);
+      messagesEl.appendChild(article);
+
+      if (!reducedMotion && typeof gsap !== 'undefined') {
+        gsap.fromTo(article, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'power2.out', clearProps: 'transform' });
+      }
+    }
+
+    function localFallbackReply(q) {
+      if (/الصباح|أذكار/.test(q)) {
+        return 'أذكارُ الصباحِ حصنٌ للمسلم وطمأنينةٌ لقلبه، ويُرسلها لكَ Hadith Ai.BOT يومياً في تمام الثامنة صباحاً بتوقيت مصر مع فائدةٍ مختصرة من السُّنة النبوية.';
+      }
+      if (/الجمعة|الكهف/.test(q)) {
+        return 'من سنن يوم الجمعة: الاغتسال والتطيّب، التبكير للصلاة، الإكثار من الصلاة على النبي ﷺ، وقراءة سورة الكهف؛ ويمكنك الاستماع إليها كاملةً عبر بوت واتساب الرسمي +966 57 068 2492.';
+      }
+      return 'أهلاً بكَ في مجلس مُنير؛ هذا مُعينٌ إسلاميٌّ يوميٌّ من منظمة حديث الإسلامية. يمكنك متابعة محادثتك الكاملة مباشرةً عبر واتساب الرسمي (+966 57 068 2492) أو زيارة منصة سراجا منيرا.';
+    }
+
+    async function handleSend(rawText) {
+      const query = rawText.trim();
+      if (!query) return;
+
+      pushMessage(query, 'user');
+      chatHistory.push({ role: 'user', content: query });
+      if (chamber) chamber.dataset.state = 'thinking';
+      if (statusLabel) statusLabel.textContent = 'يتدبّر الإجابة…';
+
+      let reply = '';
+      try {
+        const res = await fetch('/api/muneer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: chatHistory.slice(-6) }),
+        });
+        if (!res.ok) throw new Error('API unavailable');
+        const data = await res.json();
+        reply = data.reply || data.content || localFallbackReply(query);
+      } catch (_err) {
+        reply = localFallbackReply(query);
+      } finally {
+        if (chamber) chamber.dataset.state = 'idle';
+        if (statusLabel) statusLabel.textContent = 'حاضرٌ للبيان';
+      }
+
+      chatHistory.push({ role: 'assistant', content: reply });
+      pushMessage(reply, 'bot');
+    }
+
+    root.querySelectorAll('.muneer-chip').forEach((chip) => {
+      chip.addEventListener('click', () => handleSend(chip.dataset.prompt || chip.textContent));
+    });
+
+    if (form && input) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value;
+        input.value = '';
+        handleSend(val);
+      });
     }
   }
 
-  if (formEl && inputEl) {
-    formEl.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = inputEl.value;
-      inputEl.value = '';
-      sendToMuneer(val);
+  /* ------------------------------------------------------------------------
+     5. QR CODE, COPY PHONE, & FAQ ACCORDION
+     ------------------------------------------------------------------------ */
+  function initUtilities() {
+    const qrContainer = document.getElementById('qr-container');
+    if (qrContainer && typeof qrcode === 'function') {
+      const qr = qrcode(0, 'M');
+      qr.addData('https://wa.me/966570682492');
+      qr.make();
+      qrContainer.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0 });
+    }
+
+    const copyBtn = document.getElementById('copy-phone-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('+966570682492').then(() => {
+            showToast('تم نسخ رقم واتساب الرسمي: +966 57 068 2492');
+          }).catch(() => {
+            showToast('الرقم الرسمي: +966 57 068 2492');
+          });
+        } else {
+          showToast('الرقم الرسمي: +966 57 068 2492');
+        }
+      });
+    }
+
+    document.querySelectorAll('.faq-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        if (!item) return;
+        const willOpen = !item.classList.contains('is-open');
+        document.querySelectorAll('.faq-item').forEach((el) => {
+          el.classList.remove('is-open');
+          const tr = el.querySelector('.faq-trigger');
+          if (tr) tr.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
     });
   }
 
-  chipBtns.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const p = chip.getAttribute('data-prompt');
-      if (p) sendToMuneer(p);
-    });
+  document.addEventListener('DOMContentLoaded', () => {
+    initShowcaseAudio();
+    initMuneerSanctuary();
+    initUtilities();
+    initGsapJourney();
   });
-
-  /* 6. FAQ Accordion, Copy Phone & QR Code */
-  document.querySelectorAll('.faq-item').forEach((item) => {
-    const trigger = item.querySelector('.faq-trigger');
-    const body = item.querySelector('.faq-body');
-    if (!trigger || !body) return;
-    trigger.addEventListener('click', () => {
-      const isOpen = item.classList.toggle('open');
-      body.style.maxHeight = isOpen ? `${body.scrollHeight}px` : '0px';
-    });
-  });
-
-  const copyBtn = document.getElementById('copy-phone-btn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      const num = '+966570682492';
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(num).then(() => showToast('تم نسخ رقم البوت: +966 57 068 2492'));
-      } else {
-        showToast('رقم البوت: +966 57 068 2492');
-      }
-    });
-  }
-
-  const qrContainer = document.getElementById('qr-container');
-  if (qrContainer && typeof window.qrcode === 'function') {
-    const qr = window.qrcode(0, 'M');
-    qr.addData('https://wa.me/966570682492');
-    qr.make();
-    qrContainer.innerHTML = qr.createImgTag(5, 4);
-  }
 })();
