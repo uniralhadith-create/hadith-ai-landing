@@ -1,0 +1,987 @@
+/* ==========================================================================
+   Hadith Ai.BOT v5 — "عتبة النور" (Threshold of Light) & "مُنير" Sanctuary
+   GPU-Efficient 5-Act Cinema · Pre-Feathered Mist · Zero-Repaint Gold Glow
+   Liquid Glass (blur <= 14px) · Ephemeral 2-Message Golden-Mist Dissolve
+   ========================================================================== */
+
+.muneer-section {
+  --m-bg-void: var(--bg-void, #020403);
+  --m-bg-obsidian: var(--bg-obsidian, #050907);
+  --m-gold-specular: var(--gold-specular, #fff6dc);
+  --m-gold-luminous: var(--gold-luminous, #f4c864);
+  --m-gold-amber: var(--gold-amber, #d99536);
+  --m-emerald: var(--wa-emerald, #1fd66c);
+  --m-mint: var(--uniral-mint, #5eead4);
+  --m-ink-bright: var(--ink-bright, #fcfaf4);
+  --m-ink-body: var(--ink-body, #aebbb5);
+  --m-ink-subtle: var(--ink-subtle, #697871);
+  --m-ease-cinema: var(--ease-cinema, cubic-bezier(0.22, 1, 0.36, 1));
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(5.5rem, 10vw, 8.5rem) 0 clamp(5rem, 9vw, 8rem);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(2, 4, 3, 0.96) 0%,
+      rgba(5, 11, 8, 0.94) 50%,
+      rgba(2, 4, 3, 0.98) 100%
+    );
+  font-family: 'DG_Baysan', "IBM Plex Sans Arabic", system-ui, sans-serif;
+  color: var(--m-ink-bright);
+}
+
+.muneer-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Act I: Horizon Gold Hairline (scaleX: 0 -> 1)
+   ========================================================================== */
+.muneer-horizon-line {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 1px;
+  z-index: 6;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(244, 200, 100, 0) 0%,
+    rgba(217, 149, 54, 0.55) 22%,
+    rgba(255, 246, 220, 0.98) 50%,
+    rgba(217, 149, 54, 0.55) 78%,
+    rgba(244, 200, 100, 0) 100%
+  );
+  box-shadow: 0 0 18px rgba(244, 200, 100, 0.42);
+}
+
+/* ==========================================================================
+   Act III: 3 Pre-Feathered Radial-Gradient Mist Layers
+   ZERO heavy filter: blur(50px+) · ZERO WebGL · Idles at visibility: hidden
+   ========================================================================== */
+.muneer-mist-curtain {
+  position: absolute;
+  inset: -8% -18%;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.muneer-mist-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+}
+
+.muneer-mist-1 {
+  background:
+    radial-gradient(
+      ellipse 56% 48% at 62% 44%,
+      rgba(244, 200, 100, 0.28) 0%,
+      rgba(217, 149, 54, 0.14) 36%,
+      rgba(14, 52, 38, 0.08) 64%,
+      rgba(2, 4, 3, 0) 84%
+    ),
+    radial-gradient(
+      ellipse 42% 38% at 32% 58%,
+      rgba(255, 246, 220, 0.16) 0%,
+      rgba(244, 200, 100, 0.06) 48%,
+      rgba(2, 4, 3, 0) 78%
+    );
+}
+
+.muneer-mist-2 {
+  background:
+    radial-gradient(
+      ellipse 62% 52% at 48% 52%,
+      rgba(22, 86, 61, 0.34) 0%,
+      rgba(244, 200, 100, 0.18) 34%,
+      rgba(8, 28, 21, 0.1) 66%,
+      rgba(2, 4, 3, 0) 86%
+    );
+}
+
+.muneer-mist-3 {
+  background:
+    radial-gradient(
+      ellipse 50% 44% at 40% 42%,
+      rgba(255, 246, 220, 0.24) 0%,
+      rgba(217, 149, 54, 0.15) 38%,
+      rgba(16, 66, 46, 0.07) 68%,
+      rgba(2, 4, 3, 0) 86%
+    );
+}
+
+/* ==========================================================================
+   Act II: Tactile Micro-Tremor Stage (isolated from <body>)
+   ========================================================================== */
+.muneer-shake-stage {
+  position: relative;
+  z-index: 3;
+}
+
+/* ==========================================================================
+   Act IV: Radiant Obsidian-Emerald-Amber Dome & Hollow 'Rawaj_Outline' Watermark
+   ========================================================================== */
+.muneer-radiant-dome {
+  position: absolute;
+  top: -12%;
+  left: 50%;
+  width: min(1160px, 130vw);
+  height: min(680px, 85%);
+  transform: translate3d(-50%, 0, 0) scale(0.88);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse 58% 48% at 50% 24%,
+      rgba(244, 200, 100, 0.22) 0%,
+      rgba(217, 149, 54, 0.1) 28%,
+      rgba(18, 72, 50, 0.24) 56%,
+      rgba(5, 11, 8, 0.06) 76%,
+      rgba(2, 4, 3, 0) 92%
+    );
+}
+
+.muneer-watermark {
+  position: absolute;
+  top: clamp(0.6rem, 3vw, 2.2rem);
+  left: 50%;
+  transform: translate3d(-50%, 0, 0) scale(0.96);
+  font-family: 'Rawaj_Outline', 'GE_SS_Two_Bold', serif;
+  font-size: clamp(5.8rem, 16vw, 13.5rem);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(244, 200, 100, 0.82);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  text-shadow: 0 0 28px rgba(244, 200, 100, 0.12);
+}
+
+.muneer-container {
+  position: relative;
+  z-index: 4;
+  max-width: 920px;
+}
+
+/* ==========================================================================
+   Portal Header & 2-Layer Zero-Repaint Deep Glowing Arabic Typography
+   ========================================================================== */
+.muneer-portal-header {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4.5vw, 3.1rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.muneer-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 1.05rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(244, 200, 100, 0.26);
+  background: rgba(10, 22, 17, 0.68);
+  font-family: 'Kufi_Square', 'DG_Baysan', sans-serif;
+  font-size: 0.78rem;
+  color: var(--m-gold-luminous);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.14);
+}
+
+.muneer-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--m-gold-luminous);
+  box-shadow: 0 0 10px rgba(244, 200, 100, 0.85);
+}
+
+.muneer-title-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 1.3;
+  --muneer-wave-pos: 120%;
+}
+
+.muneer-title-base,
+.muneer-title-glow {
+  font-family: 'GE_SS_Two_Bold', 'DG_Baysan', serif;
+  font-size: clamp(2.05rem, 5vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.32;
+  margin: 0;
+}
+
+.muneer-title-base {
+  position: relative;
+  z-index: 1;
+  color: var(--m-ink-bright);
+  background: linear-gradient(
+    180deg,
+    #fffdf7 0%,
+    #f6e5bc 55%,
+    #d7ad5c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Zero-repaint glow layer: static text-shadow, animated ONLY via mask-position & opacity */
+.muneer-title-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  color: var(--m-gold-specular);
+  text-shadow:
+    0 0 14px rgba(255, 246, 220, 0.78),
+    0 0 32px rgba(244, 200, 100, 0.62),
+    0 0 56px rgba(217, 149, 54, 0.36);
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(
+    110deg,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.18) 36%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.18) 64%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  mask-image: linear-gradient(
+    110deg,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.18) 36%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.18) 64%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: var(--muneer-wave-pos) 0;
+  mask-position: var(--muneer-wave-pos) 0;
+}
+
+.muneer-subtitle {
+  max-width: 60ch;
+  font-family: 'Fouda', 'DG_Baysan', sans-serif;
+  font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+  line-height: 1.85;
+  color: var(--m-ink-body);
+}
+
+.muneer-subtitle strong {
+  color: var(--m-gold-specular);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Act V: Liquid Glass Sanctuary Chamber (backdrop-filter: blur(14px) max)
+   ========================================================================== */
+.muneer-chamber {
+  position: relative;
+  border-radius: var(--radius-card, 26px);
+  background:
+    linear-gradient(
+      165deg,
+      rgba(13, 27, 21, 0.72) 0%,
+      rgba(6, 13, 10, 0.84) 55%,
+      rgba(8, 16, 13, 0.78) 100%
+    );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(244, 200, 100, 0.22);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 246, 220, 0.18),
+    inset 0 -1px 0 rgba(31, 214, 108, 0.08);
+  padding: clamp(1.1rem, 2.6vw, 1.65rem);
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+}
+
+.muneer-chamber::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 14%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(244, 200, 100, 0) 0%,
+    rgba(255, 246, 220, 0.65) 50%,
+    rgba(244, 200, 100, 0) 100%
+  );
+}
+
+/* Chamber Header */
+.muneer-chamber-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(244, 200, 100, 0.12);
+}
+
+.muneer-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.muneer-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 30%, rgba(244, 200, 100, 0.2), rgba(7, 20, 15, 0.85));
+  box-shadow: 0 0 22px rgba(244, 200, 100, 0.18);
+  flex-shrink: 0;
+}
+
+.muneer-avatar svg {
+  width: 34px;
+  height: 34px;
+}
+
+.muneer-identity-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.muneer-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.muneer-name {
+  font-family: 'GE_SS_Two_Bold', 'DG_Baysan', sans-serif;
+  font-size: 1.15rem;
+  color: var(--m-gold-specular);
+  line-height: 1.2;
+}
+
+.muneer-role-pill {
+  font-family: 'Kufi_Square', 'DG_Baysan', sans-serif;
+  font-size: 0.68rem;
+  padding: 0.14rem 0.55rem;
+  border-radius: 9999px;
+  color: var(--m-gold-luminous);
+  background: rgba(244, 200, 100, 0.11);
+  border: 1px solid rgba(244, 200, 100, 0.22);
+}
+
+.muneer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.78rem;
+  color: var(--m-ink-body);
+}
+
+.muneer-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--m-emerald);
+  box-shadow: 0 0 8px rgba(31, 214, 108, 0.75);
+}
+
+.muneer-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.46rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(244, 200, 100, 0.24);
+  background: rgba(244, 200, 100, 0.07);
+  color: var(--m-gold-specular);
+  font-family: 'Kufi_Square', 'DG_Baysan', sans-serif;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms var(--m-ease-cinema);
+}
+
+.muneer-replay-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.muneer-replay-btn:hover,
+.muneer-replay-btn:focus-visible {
+  background: rgba(244, 200, 100, 0.16);
+  border-color: rgba(244, 200, 100, 0.5);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* ==========================================================================
+   Ephemeral 2-Message Stage & Upward Golden-Mist Dissolve Mask
+   ========================================================================== */
+.muneer-stage-wrap {
+  position: relative;
+  min-height: 224px;
+  padding: 1.2rem 0 0.7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: visible;
+}
+
+.muneer-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 156px;
+}
+
+.muneer-msg {
+  position: relative;
+  max-width: 86%;
+  padding: 0.92rem 1.15rem;
+  border-radius: 20px;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  word-wrap: break-word;
+  transform-origin: 50% 0%;
+  transition:
+    transform 420ms var(--m-ease-cinema),
+    opacity 320ms ease;
+}
+
+.muneer-msg--assistant {
+  align-self: flex-start;
+  background: linear-gradient(
+    145deg,
+    rgba(19, 39, 31, 0.82) 0%,
+    rgba(10, 21, 16, 0.9) 100%
+  );
+  border: 1px solid rgba(244, 200, 100, 0.2);
+  border-top-right-radius: 6px;
+  color: var(--m-ink-bright);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 246, 220, 0.1);
+}
+
+.muneer-msg--user {
+  align-self: flex-end;
+  background: linear-gradient(
+    135deg,
+    rgba(244, 200, 100, 0.2) 0%,
+    rgba(217, 149, 54, 0.13) 100%
+  );
+  border: 1px solid rgba(244, 200, 100, 0.34);
+  border-top-left-radius: 6px;
+  color: var(--m-gold-specular);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.muneer-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.28rem;
+  font-family: 'Kufi_Square', 'DG_Baysan', sans-serif;
+  font-size: 0.7rem;
+  color: var(--m-gold-luminous);
+  opacity: 0.88;
+}
+
+.muneer-msg--user .muneer-msg-meta {
+  justify-content: flex-end;
+  color: var(--m-gold-specular);
+  opacity: 0.78;
+}
+
+.muneer-msg-text {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.muneer-inline-link {
+  color: var(--m-gold-luminous);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(244, 200, 100, 0.55);
+  transition: color 180ms ease;
+}
+
+.muneer-inline-link:hover {
+  color: var(--m-gold-specular);
+}
+
+/* Message entrance */
+.muneer-msg--entering {
+  animation: muneerMsgEnter 440ms var(--m-ease-cinema) both;
+}
+
+@keyframes muneerMsgEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Ephemeral Upward Golden-Mist Dissolve (650ms) */
+.muneer-msg--dissolving {
+  pointer-events: none;
+  z-index: 4;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.35) 38%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.35) 38%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  -webkit-mask-size: 100% 240%;
+  mask-size: 100% 240%;
+  animation: muneerMsgDissolve 650ms cubic-bezier(0.32, 0.04, 0.24, 1) forwards;
+}
+
+@keyframes muneerMsgDissolve {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+  45% {
+    opacity: 0.72;
+    transform: translate3d(0, -24px, 0) scale(0.98);
+    -webkit-mask-position: 0 42%;
+    mask-position: 0 42%;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -52px, 0) scale(0.96);
+    -webkit-mask-position: 0 0%;
+    mask-position: 0 0%;
+  }
+}
+
+/* ==========================================================================
+   Pooled Golden Mist Puff & 5 Pooled Pure-CSS Gold Spark Nodes (650ms)
+   ========================================================================== */
+.muneer-dissolve-fx {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.muneer-dissolve-fx.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.muneer-dissolve-puff {
+  position: absolute;
+  inset: -12px -20px;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 64% 58% at 50% 56%,
+    rgba(255, 246, 220, 0.34) 0%,
+    rgba(244, 200, 100, 0.22) 34%,
+    rgba(217, 149, 54, 0.08) 64%,
+    rgba(2, 4, 3, 0) 84%
+  );
+}
+
+.muneer-dissolve-fx.is-active .muneer-dissolve-puff {
+  animation: muneerPuffRise 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes muneerPuffRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.74);
+  }
+  30% {
+    opacity: 0.9;
+    transform: translate3d(0, -14px, 0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -48px, 0) scale(1.24);
+  }
+}
+
+.muneer-spark {
+  position: absolute;
+  bottom: 24%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, #fff6dc 0%, #f4c864 60%, rgba(217, 149, 54, 0) 100%);
+  box-shadow: 0 0 8px rgba(244, 200, 100, 0.85);
+}
+
+.muneer-spark-1 { left: 16%; --sx: -12px; --sy: -54px; --sd: 0ms; }
+.muneer-spark-2 { left: 34%; --sx: 8px; --sy: -64px; --sd: 55ms; width: 4px; height: 4px; }
+.muneer-spark-3 { left: 52%; --sx: -6px; --sy: -72px; --sd: 95ms; width: 6px; height: 6px; }
+.muneer-spark-4 { left: 68%; --sx: 14px; --sy: -58px; --sd: 40ms; width: 4px; height: 4px; }
+.muneer-spark-5 { left: 82%; --sx: -10px; --sy: -62px; --sd: 120ms; }
+
+.muneer-dissolve-fx.is-active .muneer-spark {
+  animation: muneerSparkDrift 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--sd, 0ms) forwards;
+}
+
+@keyframes muneerSparkDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4);
+  }
+  25% {
+    opacity: 0.95;
+    transform: translate3d(calc(var(--sx) * 0.35), calc(var(--sy) * 0.3), 0) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx), var(--sy), 0) scale(0.25);
+  }
+}
+
+/* ==========================================================================
+   Typing Indicator (3 Softly Pulsing Gold Dots)
+   ========================================================================== */
+.muneer-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(17, 35, 28, 0.76);
+  border: 1px solid rgba(244, 200, 100, 0.22);
+  font-size: 0.8rem;
+  color: var(--m-gold-specular);
+}
+
+.muneer-typing[hidden] {
+  display: none;
+}
+
+.muneer-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.muneer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--m-gold-luminous);
+  opacity: 0.35;
+  animation: muneerDotPulse 1.15s ease-in-out infinite;
+}
+
+.muneer-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.muneer-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes muneerDotPulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.84);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* ==========================================================================
+   3 Quick-Ask Starter Chips
+   ========================================================================== */
+.muneer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.75rem 0 1rem;
+}
+
+.muneer-chip {
+  padding: 0.52rem 0.98rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(244, 200, 100, 0.24);
+  background: rgba(15, 31, 24, 0.68);
+  color: var(--m-gold-specular);
+  font-family: 'DG_Baysan', "IBM Plex Sans Arabic", sans-serif;
+  font-size: 0.84rem;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 220ms var(--m-ease-cinema),
+    box-shadow 220ms ease;
+}
+
+.muneer-chip.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.muneer-chip:hover,
+.muneer-chip:focus-visible {
+  background: rgba(244, 200, 100, 0.16);
+  border-color: rgba(244, 200, 100, 0.52);
+  box-shadow: 0 6px 18px rgba(244, 200, 100, 0.14);
+  transform: translate3d(0, -1px, 0);
+  outline: none;
+}
+
+.muneer-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Composer & Footer
+   ========================================================================== */
+.muneer-composer {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem;
+  border-radius: 18px;
+  background: rgba(4, 9, 7, 0.82);
+  border: 1px solid rgba(244, 200, 100, 0.22);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.muneer-composer:focus-within {
+  border-color: rgba(244, 200, 100, 0.56);
+  box-shadow: 0 0 0 3px rgba(244, 200, 100, 0.12);
+}
+
+.muneer-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0.68rem 0.85rem;
+  color: var(--m-ink-bright);
+  font-family: 'DG_Baysan', "IBM Plex Sans Arabic", sans-serif;
+  font-size: 0.94rem;
+  outline: none;
+}
+
+.muneer-input::placeholder {
+  color: var(--m-ink-subtle);
+}
+
+.muneer-send-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.25rem;
+  border-radius: 14px;
+  border: 0;
+  background: linear-gradient(135deg, #f8d883 0%, #d99536 100%);
+  color: var(--ink-on-gold, #060b08);
+  font-family: 'GE_SS_Two_Bold', 'DG_Baysan', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 200ms var(--m-ease-cinema), filter 200ms ease, opacity 200ms ease;
+}
+
+.muneer-send-btn svg {
+  width: 16px;
+  height: 16px;
+  transform: scaleX(-1);
+}
+
+.muneer-send-btn:hover:not(:disabled),
+.muneer-send-btn:focus-visible:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.muneer-send-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.muneer-chamber-footer {
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(244, 200, 100, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.muneer-footnote {
+  font-size: 0.78rem;
+  color: var(--m-ink-subtle);
+}
+
+.muneer-footnote strong {
+  color: var(--m-ink-body);
+}
+
+.muneer-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(31, 214, 108, 0.11);
+  border: 1px solid rgba(31, 214, 108, 0.28);
+  color: var(--m-emerald);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.muneer-wa-link:hover,
+.muneer-wa-link:focus-visible {
+  background: rgba(31, 214, 108, 0.2);
+  border-color: rgba(31, 214, 108, 0.52);
+  outline: none;
+}
+
+.muneer-wa-num {
+  font-family: 'Kufi_Square', monospace;
+  font-size: 0.74rem;
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 640px) {
+  .muneer-chamber {
+    padding: 1rem;
+    border-radius: 22px;
+  }
+
+  .muneer-chamber-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .muneer-msg {
+    max-width: 94%;
+    font-size: 0.92rem;
+    padding: 0.82rem 0.98rem;
+  }
+
+  .muneer-composer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .muneer-send-btn {
+    justify-content: center;
+  }
+
+  .muneer-chamber-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .muneer-horizon-line {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  .muneer-mist-curtain,
+  .muneer-dissolve-fx {
+    display: none !important;
+  }
+
+  .muneer-radiant-dome {
+    opacity: 0.85;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+
+  .muneer-watermark {
+    opacity: 0.08;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+
+  .muneer-title-glow {
+    opacity: 0.45;
+    -webkit-mask-position: 50% 0;
+    mask-position: 50% 0;
+  }
+
+  .muneer-chamber,
+  .muneer-chip {
+    opacity: 1;
+    transform: none;
+  }
+
+  .muneer-msg--entering,
+  .muneer-msg--dissolving,
+  .muneer-dot {
+    animation: none !important;
+  }
+}
