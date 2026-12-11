@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Hadith Ai.BOT v3 — Zero-Heat Native-Smooth Motion & 3D iPhone 16 Pro Max
-   Zero WebGL Loop · Passive Scroll Listeners · Compositor-Only Transforms
+   Hadith Ai.BOT v4 — Cinema Editorial Motion Engine
+   Gliding Pill Nav · Cinematic Top-Edge Exit Dissolve · Cool-Running 120Hz
    ========================================================================== */
 
 (() => {
@@ -21,18 +21,26 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Passive Scroll UI (Dynamic Island + Progress Bar — Zero Idle RAF Loop)
+     2. Gliding Cinema Pill Navigation + Mobile Dock + Progress Hairline
      ------------------------------------------------------------------------ */
-  const dynamicNav = document.getElementById("dynamic-nav");
+  const navCenter = document.getElementById("nav-pill-center");
+  const navGlider = document.getElementById("nav-glider");
+  const navLinks = document.querySelectorAll("#nav-pill-center a[data-nav]");
+  const dockLinks = document.querySelectorAll("#mobile-dock a[data-nav]");
   const navProgress = document.getElementById("nav-progress");
-  const circuitFill = document.getElementById("circuit-fill");
-  const activeChapterLabel = document.getElementById("active-chapter-label");
-  const navLinks = document.querySelectorAll(".nav-links a");
   const sections = document.querySelectorAll("section[data-chapter]");
 
-  let lastScrollY = 0;
-  let ticking = false;
+  function moveGlider(activeLink) {
+    if (!navGlider || !navCenter || !activeLink) return;
+    const parentRect = navCenter.getBoundingClientRect();
+    const rect = activeLink.getBoundingClientRect();
+    if (rect.width === 0) return;
+    navGlider.style.left = `${rect.left - parentRect.left}px`;
+    navGlider.style.width = `${rect.width}px`;
+    navGlider.style.opacity = "1";
+  }
 
+  let ticking = false;
   function updateScrollUI() {
     ticking = false;
     const scrollY = window.scrollY || 0;
@@ -40,28 +48,25 @@
     const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
 
     if (navProgress) navProgress.style.transform = `scaleX(${progress})`;
-    if (circuitFill) circuitFill.style.transform = `scaleY(${progress})`;
 
-    if (dynamicNav) {
-      if (scrollY > 180 && scrollY > lastScrollY) {
-        dynamicNav.classList.add("is-compact");
-      } else if (scrollY < 140 || scrollY < lastScrollY - 12) {
-        dynamicNav.classList.remove("is-compact");
-      }
-    }
-    lastScrollY = scrollY;
-
-    let current = sections[0];
-    const probe = scrollY + window.innerHeight * 0.38;
+    let currentId = "hero";
+    const probe = scrollY + window.innerHeight * 0.36;
     sections.forEach((sec) => {
-      if (sec.offsetTop <= probe) current = sec;
+      if (sec.offsetTop <= probe) currentId = sec.getAttribute("id") || currentId;
     });
-    if (current) {
-      const label = current.getAttribute("data-chapter");
-      const id = current.getAttribute("id");
-      if (activeChapterLabel && label) activeChapterLabel.textContent = label;
-      navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("data-nav") === id));
-    }
+
+    // Map intermediate sections cleanly to nav items
+    const navMap = { portal: "hero", faq: "story", cta: "connect" };
+    const mappedId = navMap[currentId] || currentId;
+
+    let activeNavEl = null;
+    navLinks.forEach((a) => {
+      const isAct = a.getAttribute("data-nav") === mappedId;
+      a.classList.toggle("active", isAct);
+      if (isAct) activeNavEl = a;
+    });
+    dockLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("data-nav") === mappedId));
+    if (activeNavEl) moveGlider(activeNavEl);
   }
 
   window.addEventListener(
@@ -74,9 +79,14 @@
     },
     { passive: true }
   );
+  window.addEventListener("resize", updateScrollUI);
 
   /* ------------------------------------------------------------------------
-     3. Lightweight GSAP ScrollTrigger Choreography (No Continuous Tickers)
+     3. GSAP Cinema Choreography:
+        - Smooth Hero Entrance
+        - Creative Top-Edge Dissolve as Headings Pass Above the Header
+        - Manifesto Word-by-Word Reveal
+        - 3D iPhone 16 Pro Max Emergence from Below
      ------------------------------------------------------------------------ */
   if (typeof gsap !== "undefined" && !prefersReduced) {
     if (typeof ScrollTrigger !== "undefined") {
@@ -85,22 +95,38 @@
     }
 
     gsap.from(".reveal-hero", {
-      y: 26,
+      y: 28,
       opacity: 0,
-      duration: 0.85,
+      duration: 0.9,
       stagger: 0.08,
       ease: "power3.out",
       clearProps: "transform",
     });
 
     if (typeof ScrollTrigger !== "undefined") {
-      // Chapter 2: Manifesto word-by-word golden reveal
+      // Creative Top-Edge Cinematic Exit Dissolve (gentle upward scale-down + fade as text passes header)
+      gsap.utils.toArray(".cinema-exit").forEach((block) => {
+        gsap.to(block, {
+          opacity: 0.08,
+          y: -36,
+          scale: 0.94,
+          ease: "none",
+          scrollTrigger: {
+            trigger: block,
+            start: "top 14%",
+            end: "bottom 4%",
+            scrub: true,
+          },
+        });
+      });
+
+      // Manifesto word-by-word golden reveal
       const words = gsap.utils.toArray(".manifesto-word");
       if (words.length) {
         ScrollTrigger.create({
           trigger: "#portal-stage",
           start: "top 80%",
-          end: "bottom 45%",
+          end: "bottom 46%",
           scrub: true,
           onUpdate: (self) => {
             const litCount = Math.floor(self.progress * (words.length + 1));
@@ -109,18 +135,12 @@
         });
       }
 
-      // Chapter 3: Smooth 3D Emergence of iPhone 16 Pro Max from below on scroll
+      // 3D Emergence of iPhone 16 Pro Max from below
       const phone3d = document.getElementById("iphone16-3d");
       if (phone3d) {
         gsap.fromTo(
           phone3d,
-          {
-            y: 120,
-            rotateX: 26,
-            rotateY: -16,
-            scale: 0.84,
-            opacity: 0.45,
-          },
+          { y: 120, rotateX: 26, rotateY: -16, scale: 0.84, opacity: 0.42 },
           {
             y: 0,
             rotateX: 0,
@@ -130,20 +150,20 @@
             ease: "power3.out",
             scrollTrigger: {
               trigger: "#showcase",
-              start: "top 85%",
+              start: "top 86%",
               end: "center 52%",
-              scrub: 0.8,
+              scrub: 0.85,
             },
           }
         );
       }
 
-      // Clean 3D lift reveals for cards (run once, then stop)
+      // Smooth card reveals
       gsap.utils.toArray(".reveal-3d").forEach((el, idx) => {
         gsap.from(el, {
           y: 34,
           opacity: 0,
-          duration: 0.72,
+          duration: 0.75,
           delay: (idx % 3) * 0.05,
           ease: "power3.out",
           clearProps: "transform",
@@ -158,19 +178,17 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Desktop-Only Pointer Effects (Zero Overhead on Phones)
+     4. Desktop-Only Specular Light Tracking & Gentle 3D Tilt (Zero Mobile Heat)
      ------------------------------------------------------------------------ */
   if (!isTouch && !prefersReduced) {
-    document.querySelectorAll(".liquid-glass").forEach((card) => {
+    document.querySelectorAll(".cinema-card").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
         card.style.setProperty("--my", `${e.clientY - rect.top}px`);
         card.style.setProperty("--glow-o", "1");
       });
-      card.addEventListener("pointerleave", () => {
-        card.style.setProperty("--glow-o", "0");
-      });
+      card.addEventListener("pointerleave", () => card.style.setProperty("--glow-o", "0"));
     });
 
     if (typeof gsap !== "undefined") {
@@ -179,13 +197,10 @@
         const ry = gsap.quickTo(el, "rotateY", { duration: 0.4, ease: "power3.out" });
         el.addEventListener("pointermove", (e) => {
           const r = el.getBoundingClientRect();
-          rx(-((e.clientY - r.top) / r.height - 0.5) * 7);
-          ry(((e.clientX - r.left) / r.width - 0.5) * 9);
+          rx(-((e.clientY - r.top) / r.height - 0.5) * 6.5);
+          ry(((e.clientX - r.left) / r.width - 0.5) * 8.5);
         });
-        el.addEventListener("pointerleave", () => {
-          rx(0);
-          ry(0);
-        });
+        el.addEventListener("pointerleave", () => { rx(0); ry(0); });
       });
 
       const phone3d = document.getElementById("iphone16-3d");
@@ -197,10 +212,7 @@
           rx(-((e.clientY - r.top) / r.height - 0.5) * 12);
           ry(((e.clientX - r.left) / r.width - 0.5) * 16);
         });
-        phone3d.addEventListener("pointerleave", () => {
-          rx(0);
-          ry(-4);
-        });
+        phone3d.addEventListener("pointerleave", () => { rx(0); ry(-4); });
       }
     }
   }
@@ -292,9 +304,7 @@
         osc.start(now + i * 0.08);
         osc.stop(now + i * 0.08 + 1.2);
       });
-    } catch {
-      /* ignore audio block */
-    }
+    } catch { /* ignore */ }
   }
 
   function renderWaveform() {
@@ -378,11 +388,10 @@
     btn?.addEventListener("click", () => {
       const open = item.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", String(open));
-      if (body) {
-        body.style.maxHeight = open ? `${body.scrollHeight + 24}px` : "0px";
-      }
+      if (body) body.style.maxHeight = open ? `${body.scrollHeight + 24}px` : "0px";
     });
   });
 
-  updateScrollUI();
+  // Initial sync after fonts settle
+  setTimeout(updateScrollUI, 120);
 })();
