@@ -739,18 +739,22 @@ main, header, footer {
    ========================================================================== */
 .manifesto-section {
   position: relative;
-  min-height: 92svh;
-  display: grid;
-  place-items: center;
-  padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 3.5rem);
+  min-height: 185svh;
+  padding: 0 clamp(1.25rem, 5vw, 3.5rem);
   z-index: 4;
 }
 
 .manifesto-pin-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
   width: min(100%, 58rem);
+  margin-inline: auto;
+  padding-block: calc(var(--header-h) + 2rem) 3rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 2.2rem;
   text-align: center;
 }
@@ -1264,6 +1268,7 @@ main, header, footer {
   inset: 0;
   pointer-events: none;
   z-index: 4;
+  display: none;
 }
 
 #muneer-sanctuary .muneer-horizon-rift {
@@ -2073,22 +2078,27 @@ main, header, footer {
 /* Footer with Monumental Rawaj_Outline Watermark */
 .site-footer {
   position: relative;
-  overflow: hidden;
-  padding: 4.5rem 0 3rem;
+  overflow: visible;
+  padding: 4.5rem 0 2.5rem;
   border-top: 1px solid rgba(250, 227, 167, 0.14);
   background: linear-gradient(180deg, rgba(3, 6, 5, 0.4) 0%, #020504 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .footer-watermark {
-  position: absolute;
-  inset-inline: 0;
-  bottom: -1.4rem;
+  position: relative;
+  order: 2;
+  width: 100%;
   text-align: center;
   font-family: var(--font-outline);
-  font-size: clamp(6rem, 22vw, 16rem);
-  line-height: 0.9;
-  color: rgba(230, 186, 92, 0.055);
-  -webkit-text-stroke: 1px rgba(230, 186, 92, 0.11);
+  font-size: clamp(5.2rem, 18vw, 13.5rem);
+  line-height: 1.38;
+  padding: 0.08em 0 0.22em;
+  color: rgba(230, 186, 92, 0.075);
+  -webkit-text-stroke: 1px rgba(230, 186, 92, 0.16);
   pointer-events: none;
   user-select: none;
 }
