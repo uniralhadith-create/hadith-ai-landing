@@ -1,0 +1,1378 @@
+/* ==========================================================================
+   Hadith Ai.BOT V5 — iPhone 16 Pro Max (Desert Titanium) & WhatsApp Showcase
+   Modular Stylesheet: modules/iphone16-showcase.css
+   Typography: GE_SS_Two_Bold (Headlines) · DG_Baysan (UI/Body) · Kufi_Square (Badges)
+   ========================================================================== */
+
+.showcase-section {
+  --sc-bg-void: var(--bg-void, #020403);
+  --sc-ink-bright: var(--ink-bright, #fcfaf4);
+  --sc-ink-body: var(--ink-body, #aebbb5);
+  --sc-gold: var(--gold-luminous, #f4c864);
+  --sc-gold-soft: rgba(244, 200, 100, 0.16);
+  --sc-wa-green: #1fd66c;
+  --sc-wa-teal: #00a884;
+  --sc-titanium-light: #e5d7c6;
+  --sc-titanium-mid: #d8c7b2;
+  --sc-titanium-warm: #b69f84;
+  --sc-titanium-deep: #8b745a;
+  --sc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 2.5rem);
+  font-family: "DG_Baysan", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  color: var(--sc-ink-bright);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+.showcase-container {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Header & Typography
+   -------------------------------------------------------------------------- */
+.showcase-header {
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+  margin-bottom: 1.75rem;
+}
+
+.showcase-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(216, 199, 178, 0.1);
+  border: 1px solid rgba(216, 199, 178, 0.28);
+  color: var(--sc-titanium-light);
+  font-family: "Kufi_Square", "DG_Baysan", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  margin-bottom: 0.9rem;
+}
+
+.showcase-title {
+  font-family: "GE_SS_Two_Bold", "DG_Baysan", sans-serif;
+  font-size: clamp(1.85rem, 4vw, 2.85rem);
+  line-height: 1.28;
+  color: var(--sc-ink-bright);
+  margin-bottom: 0.75rem;
+}
+
+.showcase-title-accent {
+  background: linear-gradient(120deg, #fff6dc 0%, #f4c864 55%, #d8c7b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.showcase-subtitle {
+  font-family: "DG_Baysan", sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.06rem);
+  color: var(--sc-ink-body);
+  line-height: 1.75;
+}
+
+/* --------------------------------------------------------------------------
+   Segmented Pill Mode Toggle
+   -------------------------------------------------------------------------- */
+.showcase-controls {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.showcase-pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.38rem;
+  border-radius: 9999px;
+  background: rgba(12, 19, 16, 0.88);
+  border: 1px solid rgba(216, 199, 178, 0.22);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.showcase-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.2rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sc-ink-body);
+  font-family: "DG_Baysan", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.28s var(--sc-ease), color 0.28s var(--sc-ease),
+    border-color 0.28s var(--sc-ease), box-shadow 0.28s var(--sc-ease);
+}
+
+.showcase-mode-btn:hover {
+  color: var(--sc-ink-bright);
+}
+
+.showcase-mode-btn.is-active {
+  background: linear-gradient(135deg, rgba(244, 200, 100, 0.22), rgba(31, 214, 108, 0.16));
+  border-color: rgba(244, 200, 100, 0.48);
+  color: #fffaf0;
+  box-shadow: 0 0 22px rgba(244, 200, 100, 0.18);
+}
+
+.mode-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sc-wa-green);
+  box-shadow: 0 0 0 0 rgba(31, 214, 108, 0.7);
+  animation: scPulseDot 2s infinite;
+}
+
+.mode-moon-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--sc-gold);
+}
+
+@keyframes scPulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(31, 214, 108, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(31, 214, 108, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(31, 214, 108, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   Showcase Layout Grid
+   -------------------------------------------------------------------------- */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4rem);
+}
+
+/* --------------------------------------------------------------------------
+   iPhone 16 Pro Max (Desert Titanium) Hardware Chassis
+   -------------------------------------------------------------------------- */
+.iphone16-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1400px;
+  padding-block: 0.5rem;
+}
+
+.iphone16-ambient-glow {
+  position: absolute;
+  width: 340px;
+  height: 460px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(216, 199, 178, 0.24) 0%, transparent 62%),
+    radial-gradient(circle at 50% 72%, rgba(31, 214, 108, 0.16) 0%, transparent 65%);
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.iphone16-device {
+  position: relative;
+  z-index: 1;
+  width: 348px;
+  height: 716px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  user-select: none;
+}
+
+/* Outer Brushed Desert Titanium Rim */
+.iphone16-chassis {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 56px;
+  padding: 5px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      rgba(0, 0, 0, 0.03) 1px,
+      rgba(0, 0, 0, 0.03) 2px
+    ),
+    linear-gradient(
+      142deg,
+      #e5d7c6 0%,
+      #d8c7b2 18%,
+      #b69f84 42%,
+      #8b745a 64%,
+      #c9b399 82%,
+      #e5d7c6 100%
+    );
+  box-shadow:
+    0 34px 72px -16px rgba(0, 0, 0, 0.85),
+    0 14px 32px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1.5px rgba(255, 250, 242, 0.88),
+    inset 0 -1.5px 2px rgba(72, 56, 40, 0.85),
+    inset 1.5px 0 2px rgba(242, 230, 214, 0.65),
+    inset -1.5px 0 2px rgba(102, 82, 62, 0.72);
+}
+
+/* Subtle Antenna Band Lines on Titanium Rim */
+.antenna-band {
+  position: absolute;
+  background: rgba(94, 78, 60, 0.58);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.antenna-band--tl,
+.antenna-band--tr {
+  top: 76px;
+  width: 5px;
+  height: 4px;
+}
+
+.antenna-band--tl { left: 0; }
+.antenna-band--tr { right: 0; }
+
+.antenna-band--bl,
+.antenna-band--br {
+  bottom: 76px;
+  width: 5px;
+  height: 4px;
+}
+
+.antenna-band--bl { left: 0; }
+.antenna-band--br { right: 0; }
+
+/* Physical Side Hardware Buttons */
+.hw-btn {
+  position: absolute;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    #e5d7c6 0%,
+    #cbb69e 35%,
+    #967f64 75%,
+    #d8c7b2 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 242, 0.85),
+    0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+/* Left Side: Action Button + Volume Up + Volume Down */
+.hw-btn--action {
+  left: -3.5px;
+  top: 122px;
+  width: 4px;
+  height: 28px;
+  border-radius: 3px 0 0 3px;
+}
+
+.hw-btn--vol-up {
+  left: -3.5px;
+  top: 168px;
+  width: 4px;
+  height: 52px;
+  border-radius: 3px 0 0 3px;
+}
+
+.hw-btn--vol-down {
+  left: -3.5px;
+  top: 232px;
+  width: 4px;
+  height: 52px;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Right Side: Power Button + Recessed Camera Control Button */
+.hw-btn--power {
+  right: -3.5px;
+  top: 184px;
+  width: 4px;
+  height: 78px;
+  border-radius: 0 3px 3px 0;
+}
+
+.hw-btn--camera {
+  right: -2.2px;
+  top: 432px;
+  width: 2.8px;
+  height: 56px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(
+    180deg,
+    #7f6a52 0%,
+    #52463a 28%,
+    #3d352e 55%,
+    #8b745a 100%
+  );
+  box-shadow:
+    inset 1px 0 1px rgba(255, 245, 230, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Ultra-Thin Uniform Jet-Black Screen Bezel (~7px) */
+.iphone16-bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 51px;
+  padding: 7px;
+  background: #050505;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 246, 232, 0.14),
+    inset 0 0 8px rgba(0, 0, 0, 0.95);
+}
+
+/* Active Screen Container */
+.iphone16-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 44px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #efeae2;
+  transition: background-color 0.32s var(--sc-ease);
+}
+
+/* Diagonal Glass Specular Sheen Overlay */
+.iphone16-glass-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    126deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 22%,
+    rgba(255, 255, 255, 0) 44%,
+    rgba(255, 255, 255, 0) 76%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   iOS Status Bar & Dynamic Island
+   -------------------------------------------------------------------------- */
+.ios-status-bar {
+  position: relative;
+  z-index: 20;
+  height: 46px;
+  padding: 10px 20px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "DG_Baysan", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.ios-time {
+  width: 54px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.dynamic-island {
+  position: relative;
+  width: 106px;
+  height: 29px;
+  border-radius: 9999px;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 11px;
+  box-shadow: inset 0 0 0 0.7px rgba(255, 255, 255, 0.09);
+  transition: width 0.35s var(--sc-ease);
+}
+
+.iphone16-device.is-audio-playing .dynamic-island {
+  width: 118px;
+}
+
+/* Sapphire/Indigo Front Camera Lens Glint */
+.dynamic-island-lens {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: auto;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(125, 165, 255, 0.95) 0%, rgba(44, 62, 138, 0.9) 38%, #070b1a 72%, #000 100%);
+  box-shadow:
+    inset 0 0 2px rgba(178, 206, 255, 0.7),
+    0 0 0 1px rgba(42, 54, 92, 0.6);
+}
+
+/* Subtle Dynamic Island Equalizer when Audio Plays */
+.dynamic-island-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.iphone16-device.is-audio-playing .dynamic-island-eq {
+  opacity: 1;
+}
+
+.dynamic-island-eq i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: #34d399;
+}
+
+.iphone16-device.is-audio-playing .dynamic-island-eq i:nth-child(1) {
+  animation: scEqBar 0.75s ease-in-out infinite alternate;
+}
+.iphone16-device.is-audio-playing .dynamic-island-eq i:nth-child(2) {
+  animation: scEqBar 0.55s ease-in-out 0.15s infinite alternate;
+}
+.iphone16-device.is-audio-playing .dynamic-island-eq i:nth-child(3) {
+  animation: scEqBar 0.68s ease-in-out 0.3s infinite alternate;
+}
+
+@keyframes scEqBar {
+  from { height: 3px; }
+  to { height: 10px; }
+}
+
+.ios-indicators {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 72px;
+  justify-content: flex-end;
+}
+
+.ios-icon-signal {
+  width: 15px;
+  height: 10px;
+}
+
+.ios-network {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ios-battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+}
+
+.ios-battery-body {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ios-battery-fill {
+  position: absolute;
+  inset: 1px auto 1px 1px;
+  width: 82%;
+  border-radius: 1.5px;
+  background: currentColor;
+  opacity: 0.92;
+}
+
+.ios-battery-pct {
+  position: relative;
+  z-index: 1;
+  font-size: 7.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ios-battery-cap {
+  width: 1.8px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+/* --------------------------------------------------------------------------
+   WhatsApp Header
+   -------------------------------------------------------------------------- */
+.wa-header {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px 9px;
+  border-bottom: 1px solid transparent;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.wa-header-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.wa-back-btn {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #007aff;
+}
+
+.wa-back-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.wa-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(0, 168, 132, 0.35);
+  background: #07120e;
+  flex-shrink: 0;
+}
+
+.wa-contact-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wa-contact-name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wa-contact-name {
+  font-family: "DG_Baysan", system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wa-verified-badge {
+  width: 14px;
+  height: 14px;
+  color: #00a884;
+  flex-shrink: 0;
+}
+
+.wa-contact-status {
+  font-size: 10.5px;
+  line-height: 1.25;
+  opacity: 0.74;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wa-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #007aff;
+}
+
+.wa-header-actions svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   WhatsApp Chat Canvas & Bubbles
+   -------------------------------------------------------------------------- */
+.wa-chat-body {
+  position: relative;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: none;
+}
+
+.wa-chat-body::-webkit-scrollbar {
+  display: none;
+}
+
+.wa-chat-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: waPanelFade 0.28s var(--sc-ease);
+}
+
+.wa-chat-panel[hidden] {
+  display: none;
+}
+
+@keyframes waPanelFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wa-date-chip {
+  align-self: center;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.08);
+}
+
+/* Listen Cue Pill */
+.wa-listen-cue {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(0, 168, 132, 0.14);
+  border: 1px solid rgba(0, 168, 132, 0.34);
+  color: #06634f;
+  font-size: 10.5px;
+  font-weight: 700;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.wa-listen-cue.is-hidden {
+  opacity: 0.45;
+}
+
+.wa-listen-cue-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00a884;
+  animation: scPulseDot 1.8s infinite;
+}
+
+/* Shared Bubble Geometry */
+.wa-bubble {
+  position: relative;
+  border-radius: 13px;
+  border-top-right-radius: 4px;
+  padding: 8px 10px 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  max-width: 97%;
+  user-select: text;
+}
+
+/* --------------------------------------------------------------------------
+   Voice-Note Bubble & Waveform Player
+   -------------------------------------------------------------------------- */
+.wa-voice-bubble {
+  padding: 9px 10px 8px;
+}
+
+.wa-voice-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.wa-voice-play-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #00a884;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 168, 132, 0.35);
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.wa-voice-play-btn:hover {
+  transform: scale(1.06);
+  background: #029676;
+}
+
+.wa-voice-play-btn:active {
+  transform: scale(0.95);
+}
+
+.wa-voice-play-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.wa-voice-play-btn .wa-icon-pause,
+.wa-voice-play-btn .wa-spinner {
+  display: none;
+}
+
+.wa-voice-play-btn.is-playing .wa-icon-play {
+  display: none;
+}
+.wa-voice-play-btn.is-playing .wa-icon-pause {
+  display: block;
+}
+
+.wa-voice-play-btn.is-loading .wa-icon-play,
+.wa-voice-play-btn.is-loading .wa-icon-pause {
+  display: none;
+}
+
+.wa-voice-play-btn.is-loading .wa-spinner {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  border-top-color: #ffffff;
+  animation: scSpin 0.7s linear infinite;
+}
+
+@keyframes scSpin {
+  to { transform: rotate(360deg); }
+}
+
+.wa-voice-track-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wa-waveform {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  padding-block: 2px;
+}
+
+.wa-waveform span {
+  flex: 1 1 0;
+  height: var(--h, 50%);
+  min-height: 4px;
+  border-radius: 9999px;
+  background: rgba(102, 119, 129, 0.34);
+  transition: background-color 0.15s ease, transform 0.18s ease;
+}
+
+.wa-waveform span.is-played {
+  background: #00a884;
+}
+
+.iphone16-device.is-audio-playing .wa-waveform span.is-current {
+  background: #1fd66c;
+  transform: scaleY(1.18);
+}
+
+.wa-voice-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wa-voice-time {
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.wa-voice-right-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wa-speed-btn {
+  padding: 1.5px 6px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(102, 119, 129, 0.18);
+  color: inherit;
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wa-speed-btn:hover {
+  background: rgba(0, 168, 132, 0.22);
+  color: #008069;
+}
+
+.wa-msg-time {
+  font-size: 9px;
+  opacity: 0.65;
+}
+
+.wa-voice-avatar-wrap {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.wa-voice-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #07120e;
+}
+
+.wa-voice-mic-dot {
+  position: absolute;
+  bottom: -2px;
+  left: -3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #00a884;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 1.5px #ffffff;
+}
+
+.wa-voice-mic-dot svg {
+  width: 9px;
+  height: 9px;
+}
+
+.wa-audio-status {
+  margin-top: 4px;
+  font-size: 9.5px;
+  color: #008069;
+  min-height: 0;
+  text-align: right;
+}
+
+.wa-audio-status:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Surah Al-Kahf & Adhkar Text Card Bubbles
+   -------------------------------------------------------------------------- */
+.wa-card-bubble {
+  font-size: 11.4px;
+  line-height: 1.58;
+}
+
+.wa-card-heading {
+  font-family: "GE_SS_Two_Bold", "DG_Baysan", sans-serif;
+  font-size: 12.2px;
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
+.wa-card-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  margin-bottom: 7px;
+  font-size: 10.8px;
+}
+
+.wa-quran-verse {
+  margin: 0 0 8px;
+  padding: 7px 9px;
+  border-right: 3px solid #00a884;
+  border-radius: 6px;
+  font-size: 11.4px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.wa-adhkar-intro {
+  margin-bottom: 7px;
+  padding: 6px 8px;
+  border-right: 3px solid var(--sc-gold);
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.62;
+}
+
+.wa-adhkar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 8px;
+  font-size: 10.6px;
+  line-height: 1.55;
+}
+
+.wa-adhkar-list li {
+  position: relative;
+  padding-right: 12px;
+}
+
+.wa-adhkar-list li::before {
+  content: "•";
+  position: absolute;
+  right: 0;
+  color: #00a884;
+  font-weight: 900;
+}
+
+.wa-card-footer {
+  padding-top: 6px;
+  border-top: 1px dashed rgba(128, 128, 128, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+}
+
+.wa-brand-line {
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.wa-siraj-link {
+  color: #027eb5;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+.wa-bubble-timestamp {
+  position: absolute;
+  bottom: 5px;
+  left: 9px;
+  font-size: 9px;
+  opacity: 0.62;
+}
+
+/* --------------------------------------------------------------------------
+   WhatsApp Bottom Input Bar & iOS Home Indicator
+   -------------------------------------------------------------------------- */
+.wa-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px 14px;
+  flex-shrink: 0;
+  border-top: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.wa-input-plus {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: #007aff;
+  padding-inline: 2px;
+}
+
+.wa-input-field {
+  flex: 1 1 auto;
+  height: 29px;
+  border-radius: 9999px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.wa-input-placeholder {
+  opacity: 0.45;
+}
+
+.wa-input-sticker svg,
+.wa-input-cam svg,
+.wa-input-mic svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.wa-input-cam,
+.wa-input-mic {
+  color: #007aff;
+}
+
+.ios-home-indicator {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 118px;
+  height: 4.5px;
+  border-radius: 9999px;
+  z-index: 30;
+  pointer-events: none;
+  transition: background-color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   WhatsApp LIGHT MODE Theme (Default — Surah Al-Kahf)
+   -------------------------------------------------------------------------- */
+.iphone16-device[data-theme="light"] .iphone16-screen {
+  background-color: #efeae2;
+  background-image:
+    radial-gradient(rgba(138, 125, 107, 0.09) 1px, transparent 1px),
+    radial-gradient(rgba(138, 125, 107, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  color: #111b21;
+}
+
+.iphone16-device[data-theme="light"] .ios-status-bar {
+  background: #f6f6f6;
+  color: #111b21;
+}
+
+.iphone16-device[data-theme="light"] .ios-battery-pct {
+  color: #ffffff;
+}
+
+.iphone16-device[data-theme="light"] .wa-header {
+  background: #f6f6f6;
+  border-bottom-color: rgba(17, 27, 33, 0.09);
+  color: #111b21;
+}
+
+.iphone16-device[data-theme="light"] .wa-date-chip {
+  background: rgba(255, 255, 255, 0.92);
+  color: #54656f;
+}
+
+.iphone16-device[data-theme="light"] .wa-bubble {
+  background: #ffffff;
+  color: #111b21;
+}
+
+.iphone16-device[data-theme="light"] .wa-card-specs {
+  background: #f4f7f6;
+  color: #24343d;
+}
+
+.iphone16-device[data-theme="light"] .wa-quran-verse {
+  background: rgba(0, 168, 132, 0.07);
+  color: #0c3b2e;
+}
+
+.iphone16-device[data-theme="light"] .wa-input-bar {
+  background: #f6f6f6;
+  border-top-color: rgba(17, 27, 33, 0.08);
+  color: #54656f;
+}
+
+.iphone16-device[data-theme="light"] .wa-input-field {
+  background: #ffffff;
+  border: 1px solid rgba(17, 27, 33, 0.12);
+}
+
+.iphone16-device[data-theme="light"] .ios-home-indicator {
+  background: rgba(17, 27, 33, 0.82);
+}
+
+/* --------------------------------------------------------------------------
+   WhatsApp DARK MODE Theme (Morning Adhkar Reminder)
+   -------------------------------------------------------------------------- */
+.iphone16-device[data-theme="dark"] .iphone16-screen {
+  background-color: #0b141a;
+  background-image:
+    radial-gradient(rgba(233, 237, 239, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(233, 237, 239, 0.03) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  color: #e9edef;
+}
+
+.iphone16-device[data-theme="dark"] .ios-status-bar {
+  background: #141d23;
+  color: #f8fafc;
+}
+
+.iphone16-device[data-theme="dark"] .ios-battery-pct {
+  color: #0b141a;
+}
+
+.iphone16-device[data-theme="dark"] .wa-header {
+  background: #141d23;
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+  color: #e9edef;
+}
+
+.iphone16-device[data-theme="dark"] .wa-back-btn,
+.iphone16-device[data-theme="dark"] .wa-header-actions,
+.iphone16-device[data-theme="dark"] .wa-input-plus,
+.iphone16-device[data-theme="dark"] .wa-input-cam,
+.iphone16-device[data-theme="dark"] .wa-input-mic {
+  color: #53bdeb;
+}
+
+.iphone16-device[data-theme="dark"] .wa-date-chip {
+  background: #182229;
+  color: #8696a0;
+}
+
+.iphone16-device[data-theme="dark"] .wa-bubble {
+  background: #1f2c34;
+  color: #e9edef;
+}
+
+.iphone16-device[data-theme="dark"] .wa-adhkar-intro {
+  background: rgba(244, 200, 100, 0.08);
+  color: #fdf6e3;
+}
+
+.iphone16-device[data-theme="dark"] .wa-siraj-link {
+  color: #53bdeb;
+}
+
+.iphone16-device[data-theme="dark"] .wa-input-bar {
+  background: #141d23;
+  border-top-color: rgba(255, 255, 255, 0.07);
+  color: #8696a0;
+}
+
+.iphone16-device[data-theme="dark"] .wa-input-field {
+  background: #2a3942;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.iphone16-device[data-theme="dark"] .ios-home-indicator {
+  background: rgba(248, 250, 252, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   Companion Side Panel & CTAs
+   -------------------------------------------------------------------------- */
+.showcase-side-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase-feature-card {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(12, 22, 18, 0.92), rgba(6, 11, 9, 0.96));
+  border: 1px solid rgba(216, 199, 178, 0.18);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+}
+
+.showcase-card-badge {
+  display: inline-block;
+  padding: 0.3rem 0.78rem;
+  border-radius: 9999px;
+  background: var(--sc-gold-soft);
+  border: 1px solid rgba(244, 200, 100, 0.34);
+  color: var(--sc-gold);
+  font-family: "Kufi_Square", "DG_Baysan", sans-serif;
+  font-size: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.showcase-card-title {
+  font-family: "GE_SS_Two_Bold", "DG_Baysan", sans-serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  line-height: 1.38;
+  color: var(--sc-ink-bright);
+  margin-bottom: 0.8rem;
+}
+
+.showcase-card-desc {
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--sc-ink-body);
+  margin-bottom: 1.35rem;
+}
+
+.showcase-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  margin-bottom: 1.75rem;
+}
+
+.showcase-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #dce6e1;
+}
+
+.highlight-icon {
+  color: var(--sc-gold);
+  font-size: 0.85rem;
+  margin-top: 0.18rem;
+  flex-shrink: 0;
+}
+
+.showcase-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.showcase-wa-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.92rem 1.4rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+  color: #03150a;
+  font-family: "GE_SS_Two_Bold", "DG_Baysan", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(31, 214, 108, 0.28);
+  transition: transform 0.22s var(--sc-ease), box-shadow 0.22s var(--sc-ease), filter 0.22s ease;
+}
+
+.showcase-wa-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(31, 214, 108, 0.38);
+  filter: brightness(1.05);
+}
+
+.showcase-wa-cta-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.showcase-portal-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.72rem 1.2rem;
+  border-radius: 9999px;
+  background: rgba(216, 199, 178, 0.07);
+  border: 1px solid rgba(216, 199, 178, 0.24);
+  color: var(--sc-titanium-light);
+  font-family: "DG_Baysan", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.showcase-portal-hint:hover {
+  background: rgba(244, 200, 100, 0.14);
+  border-color: rgba(244, 200, 100, 0.45);
+  color: #fffaf0;
+}
+
+.portal-hint-arrow {
+  display: inline-block;
+  transition: transform 0.22s ease;
+}
+
+.showcase-portal-hint:hover .portal-hint-arrow {
+  transform: translateY(3px);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Scaling (Clean Mobile Fit Without Clipping)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .showcase-side-panel {
+    max-width: 560px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .iphone16-device {
+    width: min(340px, 90vw);
+    height: min(700px, calc(90vw * 2.05));
+  }
+
+  .iphone16-chassis {
+    border-radius: 48px;
+  }
+
+  .iphone16-bezel {
+    border-radius: 43px;
+  }
+
+  .iphone16-screen {
+    border-radius: 37px;
+  }
+
+  .showcase-pill-group {
+    border-radius: 22px;
+    width: 100%;
+  }
+
+  .showcase-mode-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-live-dot,
+  .wa-listen-cue-pulse,
+  .dynamic-island-eq i {
+    animation: none !important;
+  }
+}
