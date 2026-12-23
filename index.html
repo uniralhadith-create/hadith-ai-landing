@@ -6,13 +6,15 @@
   <title>Hadith Ai.BOT — سكينةُ الذِّكرِ ونورُ التلاوة على واتساب</title>
   <meta name="description" content="مساعدٌ إسلاميٌّ ذكيٌّ عبر واتساب من منظمة حديث الإسلامية وتطوير UNIRAL: أذكار الصباح، تلاوات القرآن الصوتية الكاملة، تذكير الجمعة، ومجلس مُنير." />
   <meta name="theme-color" content="#030605" />
+  <link rel="icon" href="/assets/brand/logo-hadith-ai.png" type="image/png" />
 
-  <!-- Preload all 5 Custom Arabic Fonts -->
+  <!-- Preload all 5 Custom Arabic Fonts + Key Cinematic Islamic Artwork -->
   <link rel="preload" href="/assets/fonts/ge-ss-two-bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/fouda.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/dg-baysan-regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/rawaj-outline.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/kufi-square.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/artwork/islamic-sanctuary-3d.webp" as="image" type="image/webp" />
 
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -26,6 +28,9 @@
     <div class="emerald-veil emerald-veil--core"></div>
     <div class="emerald-veil emerald-veil--gold-breath"></div>
   </div>
+
+  <!-- Real-Time 3D WebGL Islamic Sanctuary Scroll Stage (Three.js) -->
+  <canvas id="sanctuary-3d-canvas" aria-hidden="true"></canvas>
 
   <!-- Fixed Top-Edge Emerald-Obsidian Optical Veil -->
   <div class="top-edge-veil" aria-hidden="true"></div>
@@ -59,22 +64,27 @@
 
   <main>
     <!-- ====================================================================
-         STATION 1 — بوابة الفجر (HERO + MIHRAB CRESCENT ECLIPSE)
+         STATION 1 — بوابة الفجر (HERO + 3D MIHRAB ARCHITECTURAL SANCTUARY)
          ==================================================================== -->
     <section id="hero" class="hero-sanctuary">
+      <div class="hero-sanctuary-backdrop" aria-hidden="true">
+        <img src="/assets/artwork/islamic-sanctuary-3d.webp" alt="" class="hero-sanctuary-img" />
+        <div class="hero-sanctuary-vignette"></div>
+      </div>
+
       <div class="mihrab-eclipse-stage" aria-hidden="true">
         <div class="eclipse-horizon-bloom"></div>
         <svg class="mihrab-arch-frame" viewBox="0 0 800 960" fill="none" preserveAspectRatio="xMidYMin slice">
           <defs>
             <linearGradient id="mihrabGoldFade" x1="400" y1="40" x2="400" y2="860" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fae3a7" stop-opacity="0.54" />
-              <stop offset="32%" stop-color="#e6ba5c" stop-opacity="0.22" />
-              <stop offset="70%" stop-color="#10b981" stop-opacity="0.12" />
+              <stop offset="0%" stop-color="#fae3a7" stop-opacity="0.62" />
+              <stop offset="32%" stop-color="#e6ba5c" stop-opacity="0.28" />
+              <stop offset="70%" stop-color="#10b981" stop-opacity="0.14" />
               <stop offset="100%" stop-color="#030605" stop-opacity="0" />
             </linearGradient>
           </defs>
-          <path d="M 110 920 L 110 470 C 110 275 238 135 400 58 C 562 135 690 275 690 470 L 690 920" stroke="url(#mihrabGoldFade)" stroke-width="1" />
-          <path d="M 142 900 L 142 478 C 142 302 256 174 400 104 C 544 174 658 302 658 478 L 658 900" stroke="url(#mihrabGoldFade)" stroke-width="0.6" opacity="0.55" />
+          <path d="M 110 920 L 110 470 C 110 275 238 135 400 58 C 562 135 690 275 690 470 L 690 920" stroke="url(#mihrabGoldFade)" stroke-width="1.15" />
+          <path d="M 142 900 L 142 478 C 142 302 256 174 400 104 C 544 174 658 302 658 478 L 658 900" stroke="url(#mihrabGoldFade)" stroke-width="0.65" opacity="0.6" />
         </svg>
         <div class="eclipse-celestial-disc">
           <span class="eclipse-crescent-rim"></span>
@@ -91,8 +101,11 @@
 
         <div class="scroll-exit-veil" data-top-exit="hero" data-exit-y="-42">
           <div class="entrance-inner station-kicker" data-hero-enter>
-            <span class="kicker-dot" aria-hidden="true"></span>
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span class="kicker-star" aria-hidden="true">✦</span>
             <span>المقام الأوّل · بوابة الفجر — رحلةٌ إيمانيةٌ عبر واتساب</span>
+            <span class="kicker-star" aria-hidden="true">✦</span>
+            <span class="kicker-rule" aria-hidden="true"></span>
           </div>
         </div>
 
@@ -138,12 +151,19 @@
          ==================================================================== -->
     <section id="manifesto" class="manifesto-section" aria-label="مقامُ الكلمة والنور">
       <div class="manifesto-pin-stage">
-        <div class="station-kicker">
-          <span class="kicker-dot" aria-hidden="true"></span>
-          <span>المقام الثاني · مقامُ الكلمة والنور</span>
+        <div class="manifesto-astrolabe-wrap" aria-hidden="true">
+          <img src="/assets/artwork/sacred-astrolabe-3d.webp" alt="" class="manifesto-astrolabe-img" loading="lazy" />
         </div>
 
-        <div class="scroll-exit-veil" data-top-exit="section">
+        <div class="station-kicker">
+          <span class="kicker-rule" aria-hidden="true"></span>
+          <span class="kicker-star" aria-hidden="true">✦</span>
+          <span>المقام الثاني · مقامُ الكلمة والنور</span>
+          <span class="kicker-star" aria-hidden="true">✦</span>
+          <span class="kicker-rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="manifesto-text-frame">
           <p class="manifesto-copy" data-word-reveal="manifesto">
             في زحامِ الأيامِ وتدافُعِ الرسائل، يفتحُ
             <span class="hl-gold" dir="ltr">Hadith Ai.BOT</span>
@@ -165,15 +185,28 @@
       </div>
     </section>
 
+    <div class="islamic-divider" aria-hidden="true">
+      <span class="islamic-divider__line"></span>
+      <svg class="islamic-divider__star" viewBox="0 0 28 28" fill="none">
+        <rect x="6" y="6" width="16" height="16" stroke="currentColor" stroke-width="1" />
+        <rect x="6" y="6" width="16" height="16" transform="rotate(45 14 14)" stroke="currentColor" stroke-width="1" />
+        <circle cx="14" cy="14" r="2" fill="currentColor" />
+      </svg>
+      <span class="islamic-divider__line"></span>
+    </div>
+
     <!-- ====================================================================
          STATION 3 — مقام التلاوة والذِّكر (DESERT TITANIUM IPHONE 16 PRO MAX)
          ==================================================================== -->
     <section id="showcase" class="station-section" aria-labelledby="showcase-title">
       <div class="container">
-        <header class="station-header scroll-exit-veil" data-top-exit="section">
+        <header class="station-header" data-reveal-header>
           <div class="station-kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span class="kicker-star" aria-hidden="true">✦</span>
             <span>المقام الثالث · السكينة اليومية</span>
+            <span class="kicker-star" aria-hidden="true">✦</span>
+            <span class="kicker-rule" aria-hidden="true"></span>
           </div>
           <h2 id="showcase-title" class="station-title">
             مقامُ التلاوةِ <span class="station-title-accent">والذِّكر</span>
@@ -305,24 +338,67 @@
     </section>
 
     <!-- ====================================================================
-         STATION 4 — عتبة النور — مجلس مُنير (#muneer-sanctuary)
+         STATION 4 — بوابة مُنير · عتبة النور (#muneer-sanctuary)
          ==================================================================== -->
     <section id="muneer-sanctuary" class="muneer-sanctuary" dir="rtl" aria-labelledby="muneer-verse">
       <div class="muneer-watermark" aria-hidden="true">مُنير</div>
 
-      <div class="muneer-portal-stage" aria-hidden="true">
-        <div class="muneer-veil muneer-veil--right"></div>
-        <div class="muneer-veil muneer-veil--left"></div>
+      <!-- 3D Architectural Double-Leaf Islamic Gate -->
+      <div class="muneer-portal-stage" id="muneer-gate-stage" aria-hidden="true">
+        <div class="muneer-gate-arch-crown">
+          <svg viewBox="0 0 1200 180" fill="none" preserveAspectRatio="none">
+            <path d="M0 180 L0 120 Q300 120 600 12 Q900 120 1200 120 L1200 180" stroke="url(#muneerCrownGold)" stroke-width="1.5" fill="none" />
+            <defs>
+              <linearGradient id="muneerCrownGold" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#e6ba5c" stop-opacity="0" />
+                <stop offset="30%" stop-color="#e6ba5c" stop-opacity="0.45" />
+                <stop offset="50%" stop-color="#fae3a7" stop-opacity="0.95" />
+                <stop offset="70%" stop-color="#e6ba5c" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#e6ba5c" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="muneer-gate-doors">
+          <div class="muneer-door muneer-door--right">
+            <div class="muneer-door-artwork"></div>
+            <div class="muneer-door-bevel"></div>
+            <div class="muneer-door-shade"></div>
+          </div>
+          <div class="muneer-door muneer-door--left">
+            <div class="muneer-door-artwork"></div>
+            <div class="muneer-door-bevel"></div>
+            <div class="muneer-door-shade"></div>
+          </div>
+        </div>
+
+        <div class="muneer-seam-light"></div>
+        <div class="muneer-horizon-rift"></div>
         <div class="muneer-mist muneer-mist--emerald"></div>
         <div class="muneer-mist muneer-mist--amber"></div>
-        <div class="muneer-horizon-rift"></div>
+
+        <button type="button" class="muneer-gate-seal" id="muneer-gate-seal-btn" aria-label="افتح بوابة مُنير">
+          <span class="muneer-seal-ring muneer-seal-ring--outer"></span>
+          <span class="muneer-seal-ring muneer-seal-ring--inner"></span>
+          <svg class="muneer-seal-star" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <rect x="16" y="16" width="48" height="48" stroke="currentColor" stroke-width="1.6" />
+            <rect x="16" y="16" width="48" height="48" transform="rotate(45 40 40)" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="40" cy="40" r="10" stroke="currentColor" stroke-width="1.2" opacity="0.85" />
+            <circle cx="40" cy="40" r="3.5" fill="currentColor" />
+          </svg>
+          <span class="muneer-seal-caption">افتح بوابة مُنير</span>
+        </button>
       </div>
 
       <div class="muneer-tremor-stage">
         <header class="muneer-header">
           <div class="station-kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            <span>المقام الرابع · عتبة النور — مجلس مُنير</span>
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span class="kicker-star" aria-hidden="true">✦</span>
+            <span>المقام الرابع · بوابة مُنير — عتبة النور</span>
+            <span class="kicker-star" aria-hidden="true">✦</span>
+            <span class="kicker-rule" aria-hidden="true"></span>
           </div>
           <h2 id="muneer-verse" class="muneer-verse">كلُّ سؤالٍ يبدأُ بنور.</h2>
           <p class="muneer-subtitle">
@@ -341,7 +417,7 @@
             </div>
             <div class="muneer-head-actions">
               <span class="muneer-badge">مجلسٌ حيّ</span>
-              <button type="button" class="muneer-replay-btn" id="muneer-replay-btn">إعادة العتبة</button>
+              <button type="button" class="muneer-replay-btn" id="muneer-replay-btn">إعادة فتح البوابة</button>
             </div>
           </div>
 
@@ -398,10 +474,13 @@
          ==================================================================== -->
     <section id="features" class="station-section" aria-labelledby="features-heading">
       <div class="container">
-        <header class="station-header scroll-exit-veil" data-top-exit="section">
+        <header class="station-header" data-reveal-header>
           <div class="station-kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span class="kicker-star" aria-hidden="true">✦</span>
             <span>المقام الخامس · مقام الإتقان</span>
+            <span class="kicker-star" aria-hidden="true">✦</span>
+            <span class="kicker-rule" aria-hidden="true"></span>
           </div>
           <h2 id="features-heading" class="station-title">
             ست ركائز مصممة لتكون <span class="station-title-accent">رفيقك الإسلامي اليومي</span>
@@ -572,10 +651,13 @@
          ==================================================================== -->
     <section id="ecosystem" class="station-section" aria-labelledby="ecosystem-title">
       <div class="container">
-        <header class="station-header scroll-exit-veil" data-top-exit="section">
+        <header class="station-header" data-reveal-header>
           <div class="station-kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span class="kicker-star" aria-hidden="true">✦</span>
             <span>المقام السادس · درع الحماية والمنظومة</span>
+            <span class="kicker-star" aria-hidden="true">✦</span>
+            <span class="kicker-rule" aria-hidden="true"></span>
           </div>
           <h2 id="ecosystem-title" class="station-title">
             أمانٌ أخلاقيٌّ <span class="station-title-accent">وتكاملٌ معرفي</span>
@@ -644,6 +726,16 @@
       </div>
     </section>
 
+    <div class="islamic-divider" aria-hidden="true">
+      <span class="islamic-divider__line"></span>
+      <svg class="islamic-divider__star" viewBox="0 0 28 28" fill="none">
+        <rect x="6" y="6" width="16" height="16" stroke="currentColor" stroke-width="1" />
+        <rect x="6" y="6" width="16" height="16" transform="rotate(45 14 14)" stroke="currentColor" stroke-width="1" />
+        <circle cx="14" cy="14" r="2" fill="currentColor" />
+      </svg>
+      <span class="islamic-divider__line"></span>
+    </div>
+
     <!-- ====================================================================
          STATION 7 — باب الوصل (DIRECT WHATSAPP + QR + FAQ)
          ==================================================================== -->
@@ -651,9 +743,10 @@
       <div class="container">
         <div class="connect-panel">
           <div>
-            <div class="station-kicker" style="margin-bottom:1rem;">
-              <span class="kicker-dot" aria-hidden="true"></span>
+            <div class="station-kicker station-kicker--start" style="margin-bottom:1rem;">
+              <span class="kicker-star" aria-hidden="true">✦</span>
               <span>المقام السابع · باب الوصل</span>
+              <span class="kicker-rule" aria-hidden="true"></span>
             </div>
             <h2 id="connect-title" class="station-title" style="margin-bottom:0.9rem;">
               اجعل الذِّكرَ والقرآنَ <span class="station-title-accent">أقربَ إليكَ كلّ يوم</span>
@@ -736,10 +829,12 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Lightweight CDN Libraries (GSAP + ScrollTrigger + QRCode) -->
+  <!-- Lightweight CDN Libraries (Three.js + GSAP + ScrollTrigger + QRCode) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="/sanctuary-3d.js" defer></script>
   <script src="/app.js" defer></script>
 </body>
 </html>

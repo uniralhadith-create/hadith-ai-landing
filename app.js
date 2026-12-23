@@ -187,6 +187,27 @@
     }
 
     const heroSection = document.getElementById('hero');
+    const heroBackdropImg = document.querySelector('.hero-sanctuary-img');
+    if (heroSection && heroBackdropImg) {
+      gsap.fromTo(
+        heroBackdropImg,
+        { scale: 1.02, y: 0, opacity: 0.44 },
+        {
+          scale: 1.2,
+          y: 72,
+          opacity: 0.14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    }
+
     gsap.utils.toArray('[data-top-exit="hero"]').forEach((wrapper) => {
       const exitY = Number(wrapper.dataset.exitY || -36);
       gsap.fromTo(
@@ -201,7 +222,7 @@
           scrollTrigger: {
             trigger: heroSection,
             start: 'top top',
-            end: 'bottom 34%',
+            end: 'bottom 28%',
             scrub: 0.48,
             invalidateOnRefresh: true,
           },
@@ -209,31 +230,34 @@
       );
     });
 
-    gsap.utils.toArray('[data-top-exit="section"]').forEach((wrapper) => {
-      if (wrapper.closest('#manifesto')) return;
+    // Dignified cinematic entrance for section headers (never prematurely hides text)
+    gsap.utils.toArray('[data-reveal-header]').forEach((headerEl) => {
+      const children = Array.from(headerEl.children);
+      if (!children.length) return;
       gsap.fromTo(
-        wrapper,
-        { opacity: 1, y: 0 },
+        children,
+        { opacity: 0.01, y: 22 },
         {
-          opacity: 0,
-          y: -22,
-          ease: 'none',
-          immediateRender: false,
+          opacity: 1,
+          y: 0,
+          duration: 0.72,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: wrapper,
-            start: 'bottom 22%',
-            end: 'bottom -2%',
-            scrub: 0.45,
-            invalidateOnRefresh: true,
+            trigger: headerEl,
+            start: 'top 86%',
+            once: true,
           },
         }
       );
     });
 
-    // C) Word-by-Word Scroll Illumination (#manifesto — Native CSS Sticky, Zero Pin-Spacing Shift)
+    // C) Word-by-Word Scroll Illumination (#manifesto — Native CSS Sticky + 3D Astrolabe)
     const manifestoSection = document.getElementById('manifesto');
     const manifestoText = document.querySelector('[data-word-reveal="manifesto"]');
     const progressFill = document.querySelector('.manifesto-progress-fill');
+    const astrolabeImg = document.querySelector('.manifesto-astrolabe-img');
 
     if (manifestoSection && manifestoText) {
       const words = splitElementByArabicWords(manifestoText);
@@ -241,8 +265,8 @@
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: manifestoSection,
-          start: 'top 35%',
-          end: 'bottom 92%',
+          start: 'top 30%',
+          end: 'bottom 90%',
           pin: false,
           scrub: 0.55,
           invalidateOnRefresh: true,
@@ -254,14 +278,23 @@
 
       tl.fromTo(
         words,
-        { opacity: 0.16 },
-        { opacity: 1, duration: 0.9, stagger: 0.18, ease: 'none' },
+        { opacity: 0.18 },
+        { opacity: 1, duration: 0.9, stagger: 0.16, ease: 'none' },
         0
       );
 
+      if (astrolabeImg) {
+        tl.fromTo(
+          astrolabeImg,
+          { rotation: -12, scale: 0.92 },
+          { rotation: 48, scale: 1.08, duration: Math.max(2, words.length * 0.16), ease: 'none' },
+          0
+        );
+      }
+
       words.forEach((word, idx) => {
         if (word.classList.contains('word-unit--gold') || word.classList.contains('word-unit--emerald')) {
-          tl.to(word, { '--glow-strength': 1, duration: 0.9, ease: 'power1.out' }, idx * 0.18 + 0.12);
+          tl.to(word, { '--glow-strength': 1, duration: 0.9, ease: 'power1.out' }, idx * 0.16 + 0.12);
         }
       });
     }
@@ -474,16 +507,20 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. SURREAL EMERALD-GOLD MUNEER PORTAL & EPHEMERAL 2-MESSAGE GROQ CHAT
+     4. 3D ARCHITECTURAL MUNEER GATE & EPHEMERAL 2-MESSAGE GROQ CHAT
      ------------------------------------------------------------------------ */
   function initMuneerSanctuary() {
     const root = document.getElementById('muneer-sanctuary');
     if (!root) return;
 
     const portalStage = root.querySelector('.muneer-portal-stage');
+    const doorRight = root.querySelector('.muneer-door--right');
+    const doorLeft = root.querySelector('.muneer-door--left');
+    const archCrown = root.querySelector('.muneer-gate-arch-crown');
+    const sealBtn = document.getElementById('muneer-gate-seal-btn');
+    const sealStar = root.querySelector('.muneer-seal-star');
+    const seamLight = root.querySelector('.muneer-seam-light');
     const rift = root.querySelector('.muneer-horizon-rift');
-    const veilRight = root.querySelector('.muneer-veil--right');
-    const veilLeft = root.querySelector('.muneer-veil--left');
     const mistEmerald = root.querySelector('.muneer-mist--emerald');
     const mistAmber = root.querySelector('.muneer-mist--amber');
     const tremorStage = root.querySelector('.muneer-tremor-stage');
@@ -491,65 +528,161 @@
     const header = root.querySelector('.muneer-header');
     const chamber = document.getElementById('muneer-chamber');
 
+    let gateOpened = false;
+    let isAnimatingGate = false;
+
     function playMuneerPortal(fromButton) {
+      if (isAnimatingGate) return;
       if (reducedMotion || typeof gsap === 'undefined') {
-        if (portalStage) portalStage.style.display = 'none';
+        if (portalStage) {
+          portalStage.classList.add('is-opened');
+          portalStage.style.display = 'none';
+        }
+        gateOpened = true;
         return;
       }
 
-      if (portalStage) portalStage.style.display = 'block';
-      gsap.killTweensOf([rift, veilRight, veilLeft, mistEmerald, mistAmber, tremorStage, watermark, header, chamber]);
+      isAnimatingGate = true;
+      gateOpened = true;
+      if (portalStage) {
+        portalStage.style.display = 'block';
+        portalStage.classList.remove('is-opened');
+      }
 
+      const targets = [
+        doorRight,
+        doorLeft,
+        archCrown,
+        sealBtn,
+        sealStar,
+        seamLight,
+        rift,
+        mistEmerald,
+        mistAmber,
+        tremorStage,
+        watermark,
+        header,
+        chamber,
+      ].filter(Boolean);
+
+      gsap.killTweensOf(targets);
+
+      // Reset to sealed 3D Islamic palace gate state
+      gsap.set(doorRight, { rotationY: 0, opacity: 1, z: 0 });
+      gsap.set(doorLeft, { rotationY: 0, opacity: 1, z: 0 });
+      gsap.set(archCrown, { opacity: 0.92, y: 0 });
+      gsap.set(sealBtn, { autoAlpha: 1, scale: 1 });
+      gsap.set(sealStar, { rotation: 0 });
+      gsap.set(seamLight, { opacity: 0, scaleY: 0, scaleX: 1 });
       gsap.set(rift, { opacity: 0, scaleX: 0 });
-      gsap.set(veilRight, { xPercent: 0, opacity: 0.94 });
-      gsap.set(veilLeft, { xPercent: 0, opacity: 0.94 });
-      gsap.set([mistEmerald, mistAmber], { opacity: 0, scale: 0.7, x: 0 });
-      gsap.set([header, chamber], { autoAlpha: 0, y: 24 });
-      gsap.set(watermark, { autoAlpha: 0, scale: 1.06 });
+      gsap.set([mistEmerald, mistAmber], { opacity: 0, scale: 0.72, x: 0 });
+      gsap.set(watermark, { autoAlpha: 0, scale: 1.08 });
+      gsap.set(header, { autoAlpha: 0, y: 26 });
+      gsap.set(chamber, { autoAlpha: 0, y: 34, scale: 0.94 });
 
       const tl = gsap.timeline({
         defaults: { ease: 'power3.out' },
         onComplete: () => {
-          if (portalStage) portalStage.style.display = 'none';
-          gsap.set([rift, veilRight, veilLeft, mistEmerald, mistAmber, tremorStage, watermark, header, chamber], {
-            clearProps: 'willChange',
-          });
+          isAnimatingGate = false;
+          if (portalStage) {
+            portalStage.classList.add('is-opened');
+            portalStage.style.display = 'none';
+          }
+          gsap.set(targets, { clearProps: 'willChange' });
           gsap.set(tremorStage, { clearProps: 'transform' });
         },
       });
 
-      tl.to(rift, { opacity: 1, scaleX: 1, duration: 0.42, ease: 'expo.out' }, 0)
+      // Act I: Rub el Hizb Seal Unlock + Rotation
+      tl.to(sealStar, { rotation: 90, duration: 0.42, ease: 'power2.inOut' }, 0)
+        .to(
+          sealBtn,
+          {
+            scale: 1.18,
+            autoAlpha: 0,
+            duration: 0.4,
+            ease: 'power2.in',
+          },
+          0.22
+        )
+        // Act II: Vertical Molten-Gold Seam Light + Horizontal Rift + WebGL Surge
+        .to(
+          seamLight,
+          {
+            opacity: 1,
+            scaleY: 1,
+            duration: 0.42,
+            ease: 'expo.out',
+            onStart: () => {
+              window.dispatchEvent(new CustomEvent('muneer:gate-open'));
+              if (fromButton && navigator.vibrate) navigator.vibrate([12, 20, 12]);
+            },
+          },
+          0.26
+        )
+        .to(rift, { opacity: 0.85, scaleX: 1, duration: 0.45, ease: 'expo.out' }, 0.32)
         .to(
           tremorStage,
           {
             keyframes: [
-              { x: 2.2, y: -1.3, duration: 0.06 },
-              { x: -1.8, y: 1.2, duration: 0.07 },
-              { x: 1.1, y: -0.6, duration: 0.08 },
+              { x: 2.0, y: -1.1, duration: 0.06 },
+              { x: -1.6, y: 1.0, duration: 0.07 },
+              { x: 0.9, y: -0.5, duration: 0.08 },
               { x: 0, y: 0, duration: 0.09 },
             ],
             ease: 'sine.inOut',
-            onStart: () => {
-              if (fromButton && navigator.vibrate) navigator.vibrate([12, 22, 10]);
-            },
           },
-          0.18
+          0.34
         )
-        .fromTo(mistEmerald, { opacity: 0, scale: 0.72, x: 0 }, { opacity: 0.95, scale: 1.28, x: -70, duration: 0.95, ease: 'power2.out' }, 0.22)
-        .fromTo(mistAmber, { opacity: 0, scale: 0.68, x: 0 }, { opacity: 0.85, scale: 1.24, x: 75, duration: 1.0, ease: 'power2.out' }, 0.26)
-        .to([mistEmerald, mistAmber, rift], { opacity: 0, duration: 0.45, ease: 'power1.in' }, 0.92)
-        .to(veilRight, { xPercent: 106, opacity: 0.15, duration: 0.84, ease: 'power3.inOut' }, 0.26)
-        .to(veilLeft, { xPercent: -106, opacity: 0.15, duration: 0.84, ease: 'power3.inOut' }, 0.26)
-        .to(watermark, { autoAlpha: 1, scale: 1, duration: 0.9, ease: 'power2.out' }, 0.46)
-        .to(header, { autoAlpha: 1, y: 0, duration: 0.68 }, 0.54)
-        .to(chamber, { autoAlpha: 1, y: 0, duration: 0.82, ease: 'power3.out' }, 0.78);
+        // Act III: 3D Double-Leaf Carved Islamic Doors Swing Open in True Perspective
+        .to(
+          doorRight,
+          {
+            rotationY: 106,
+            opacity: 0.06,
+            duration: 1.25,
+            ease: 'power3.inOut',
+          },
+          0.42
+        )
+        .to(
+          doorLeft,
+          {
+            rotationY: -106,
+            opacity: 0.06,
+            duration: 1.25,
+            ease: 'power3.inOut',
+          },
+          0.42
+        )
+        .to(archCrown, { opacity: 0, y: -18, duration: 0.75, ease: 'power2.inOut' }, 0.65)
+        .to(seamLight, { scaleX: 10, opacity: 0, duration: 0.72, ease: 'power2.out' }, 0.52)
+        .fromTo(
+          mistEmerald,
+          { opacity: 0, scale: 0.72, x: 0 },
+          { opacity: 0.95, scale: 1.32, x: -70, duration: 1.05, ease: 'power2.out' },
+          0.44
+        )
+        .fromTo(
+          mistAmber,
+          { opacity: 0, scale: 0.68, x: 0 },
+          { opacity: 0.88, scale: 1.26, x: 75, duration: 1.1, ease: 'power2.out' },
+          0.48
+        )
+        .to([mistEmerald, mistAmber, rift], { opacity: 0, duration: 0.55, ease: 'power1.in' }, 1.15)
+        // Act IV: Sanctuary Chamber Emerges Forward into Light
+        .to(watermark, { autoAlpha: 1, scale: 1, duration: 0.95, ease: 'power2.out' }, 0.68)
+        .to(header, { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power3.out' }, 0.76)
+        .to(chamber, { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, ease: 'power3.out' }, 0.92);
+    }
+
+    if (sealBtn) {
+      sealBtn.addEventListener('click', () => playMuneerPortal(true));
     }
 
     if (!reducedMotion && typeof gsap !== 'undefined') {
-      let portalPlayed = false;
       const triggerOnce = () => {
-        if (portalPlayed) return;
-        portalPlayed = true;
+        if (gateOpened) return;
         playMuneerPortal(false);
       };
       if ('IntersectionObserver' in window) {
@@ -557,10 +690,11 @@
           (entries) => {
             if (entries.some((e) => e.isIntersecting)) {
               io.disconnect();
-              triggerOnce();
+              // Brief dramatic pause so visitor sees the carved 3D gate before it swings open
+              setTimeout(triggerOnce, 320);
             }
           },
-          { threshold: 0.16 }
+          { threshold: 0.32 }
         );
         io.observe(root);
       } else {
@@ -577,7 +711,7 @@
     if (jumpBtn) {
       jumpBtn.addEventListener('click', () => {
         root.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => playMuneerPortal(true), 520);
+        setTimeout(() => playMuneerPortal(true), 560);
       });
     }
 
