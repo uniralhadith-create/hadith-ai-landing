@@ -161,7 +161,7 @@ main, header, footer {
   isolation: isolate;
 }
 
-/* Real-Time 3D WebGL Islamic Sanctuary Scroll Stage */
+/* 60fps 3D Scroll-Scrubbed Islamic Sanctuary Video Canvas */
 #sanctuary-3d-canvas {
   position: fixed;
   inset: 0;
@@ -169,7 +169,18 @@ main, header, footer {
   height: 100vh;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.88;
+  opacity: 0.94;
+}
+
+/* Chiaroscuro Obsidian-Emerald Cinema Veil (keeps Arabic copy razor-sharp over 3D video) */
+.sanctuary-cinema-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 62% at 50% 44%, rgba(3, 6, 5, 0.32) 0%, rgba(3, 6, 5, 0.64) 64%, rgba(2, 5, 4, 0.88) 100%),
+    linear-gradient(180deg, rgba(3, 6, 5, 0.56) 0%, rgba(3, 6, 5, 0.24) 40%, rgba(3, 6, 5, 0.62) 100%);
 }
 
 .emerald-veil {
@@ -611,10 +622,10 @@ main, header, footer {
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   transform: translate3d(-50%, 0, 0);
-  background: radial-gradient(circle at 50% 24%, rgba(6, 18, 14, 0.72) 0%, rgba(3, 6, 5, 0.84) 56%, rgba(2, 4, 3, 0.92) 100%);
+  background: radial-gradient(circle at 50% 24%, rgba(6, 18, 14, 0.34) 0%, rgba(3, 6, 5, 0.48) 56%, rgba(2, 4, 3, 0.58) 100%);
   box-shadow:
-    0 48px 110px -28px rgba(4, 47, 36, 0.62),
-    inset 0 -24px 56px -18px rgba(6, 78, 59, 0.28);
+    0 48px 110px -28px rgba(4, 47, 36, 0.5),
+    inset 0 -24px 56px -18px rgba(6, 78, 59, 0.24);
 }
 
 .eclipse-crescent-rim {

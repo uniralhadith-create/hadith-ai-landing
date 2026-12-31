@@ -14,7 +14,7 @@
   <link rel="preload" href="/assets/fonts/dg-baysan-regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/rawaj-outline.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/kufi-square.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/artwork/islamic-sanctuary-3d.webp" as="image" type="image/webp" />
+  <link rel="preload" href="/assets/video/frames/frame_001.webp" as="image" type="image/webp" />
 
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -29,8 +29,9 @@
     <div class="emerald-veil emerald-veil--gold-breath"></div>
   </div>
 
-  <!-- Real-Time 3D WebGL Islamic Sanctuary Scroll Stage (Three.js) -->
+  <!-- 60fps 3D Scroll-Scrubbed Islamic Sanctuary Video Canvas -->
   <canvas id="sanctuary-3d-canvas" aria-hidden="true"></canvas>
+  <div class="sanctuary-cinema-veil" aria-hidden="true"></div>
 
   <!-- Fixed Top-Edge Emerald-Obsidian Optical Veil -->
   <div class="top-edge-veil" aria-hidden="true"></div>
@@ -67,11 +68,6 @@
          STATION 1 — بوابة الفجر (HERO + 3D MIHRAB ARCHITECTURAL SANCTUARY)
          ==================================================================== -->
     <section id="hero" class="hero-sanctuary">
-      <div class="hero-sanctuary-backdrop" aria-hidden="true">
-        <img src="/assets/artwork/islamic-sanctuary-3d.webp" alt="" class="hero-sanctuary-img" />
-        <div class="hero-sanctuary-vignette"></div>
-      </div>
-
       <div class="mihrab-eclipse-stage" aria-hidden="true">
         <div class="eclipse-horizon-bloom"></div>
         <svg class="mihrab-arch-frame" viewBox="0 0 800 960" fill="none" preserveAspectRatio="xMidYMin slice">
@@ -829,8 +825,7 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Lightweight CDN Libraries (Three.js + GSAP + ScrollTrigger + QRCode) -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <!-- Lightweight CDN Libraries (GSAP + ScrollTrigger + QRCode) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
