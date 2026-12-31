@@ -179,8 +179,8 @@ main, header, footer {
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 68% 62% at 50% 44%, rgba(3, 6, 5, 0.32) 0%, rgba(3, 6, 5, 0.64) 64%, rgba(2, 5, 4, 0.88) 100%),
-    linear-gradient(180deg, rgba(3, 6, 5, 0.56) 0%, rgba(3, 6, 5, 0.24) 40%, rgba(3, 6, 5, 0.62) 100%);
+    radial-gradient(ellipse 72% 66% at 50% 45%, rgba(3, 6, 5, 0.2) 0%, rgba(3, 6, 5, 0.52) 66%, rgba(2, 5, 4, 0.8) 100%),
+    linear-gradient(180deg, rgba(3, 6, 5, 0.42) 0%, rgba(3, 6, 5, 0.16) 42%, rgba(3, 6, 5, 0.48) 100%);
 }
 
 .emerald-veil {

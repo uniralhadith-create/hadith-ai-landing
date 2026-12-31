@@ -43,7 +43,6 @@
       canvas.width = Math.round(viewW * dpr);
       canvas.height = Math.round(viewH * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      lastDrawnKey = '';
     }
 
     resize();
@@ -98,7 +97,6 @@
         img.onload = () => {
           frames[idx] = img;
           loaded[idx] = 1;
-          if (idx === 0) lastDrawnKey = '';
           resolve();
         };
         img.onerror = () => resolve();
@@ -150,7 +148,6 @@
     let smoothPtrX = 0;
     let smoothPtrY = 0;
     let gateSurge = 0;
-    let lastDrawnKey = '';
 
     function updateScroll() {
       const maxScroll = Math.max(
